@@ -26,6 +26,21 @@ PPM_STEPS=[0,100,200,300,400,500,600]
 PPM_COLS=['#7f1d1d','#c62828','#ef6c00','#9ccc65','#43a047','#1b5e20']
 PPM_CMAP=matplotlib.colors.ListedColormap(PPM_COLS); PPM_CMAP.set_bad('#c9ccd1')
 PPM_NORM=matplotlib.colors.BoundaryNorm(PPM_STEPS,PPM_CMAP.N)
+MODLBL={'FLO':'IS FLO','IMAGER':'IMAGER','RX':'IS RX','MW1':'MW1','MW2':'MW2'}
+import matplotlib.patheffects as pe
+def modlabels(a,shelves=True):
+    """Name the instruments on a y-z cut, so the reader can find them."""
+    if not shelves: return
+    for k,lab in MODLBL.items():
+        b=g['modules'][k]                      # [x0,x1,y0,y1,z0,z1] mm
+        cy=(b[2]+b[3])/2; cz=(b[4]+b[5])/2
+        if k=='MW1': cz=b[5]+95
+        if k=='MW2': cz=b[5]+95; cy=b[3]+40
+        a.text(cy,cz,lab,ha='center',va='center',fontsize=9.5,color='w',weight='bold',zorder=11,
+               path_effects=[pe.withStroke(linewidth=2.6,foreground='#1b2430')])
+    a.text(349,434,'Incubator\nSide Chamber',ha='center',va='center',fontsize=8,color='w',weight='bold',zorder=11,
+           path_effects=[pe.withStroke(linewidth=2.6,foreground='#1b2430')])
+
 def frame(a,title):
     a.set_facecolor('#c9ccd1'); a.set_xlabel('y, along the cabinets (mm)'); a.set_ylabel('z, height (mm)')
     a.set_title(title,fontsize=11)
@@ -38,7 +53,7 @@ def ppm_fig(case,label,snap=1800,mesh='a'):
     for a,(x,t) in zip(ax,SEC):
         i=np.argmin(abs(xs-x))
         im=a.imshow(np.clip(V[i],0,599).T,origin='lower',extent=[ys[0],ys[-1],zs[0],zs[-1]],cmap=PPM_CMAP,norm=PPM_NORM,interpolation='nearest')
-        frame(a,f'{label} - H2O2 at 30 min. {t}')
+        frame(a,f'{label} - H2O2 at 30 min. {t}'); modlabels(a,x<-100)
         cb=plt.colorbar(im,ax=a,fraction=0.022,pad=0.01,ticks=PPM_STEPS)
         cb.set_label('ppm'); cb.ax.set_yticklabels(['0','100','200','300','400','500','600+'])
     fig.text(0.5,0.005,'Reds and orange are below the 300 ppm requirement; greens are above it. Grey = solid.',ha='center',fontsize=9)
@@ -56,7 +71,7 @@ def flow_fig(case,label,src=None,mesh='a'):
                     norm=matplotlib.colors.LogNorm(vmin=1,vmax=1000),interpolation='nearest')
         uy=np.nan_to_num(UY[i]).T; uz=np.nan_to_num(UZ[i]).T
         a.streamplot(ys,zs,uy,uz,color='w',density=2.2,linewidth=0.55,arrowsize=0.7)
-        frame(a,f'{label} - air speed and direction. {t}')
+        frame(a,f'{label} - air speed and direction. {t}'); modlabels(a,x<-100)
         plt.colorbar(im,ax=a,fraction=0.022,pad=0.01).set_label('mm/s (log scale)')
     fig.text(0.5,0.005,'White lines follow the air. Dark blue = nearly still air, which is where vapour fails to arrive.',ha='center',fontsize=9)
     plt.tight_layout(rect=[0,0.03,1,1]); plt.savefig(f'{OUT}/{case}_flow.png',dpi=85,bbox_inches='tight'); plt.close()
@@ -68,7 +83,7 @@ def setup_fig(case,label,note,mesh='a'):
     env=occ.any(axis=0).astype(float)              # anywhere in depth there is air
     shelf=occ[np.argmin(abs(xs+450))].astype(float) # the shelves at x = -450
     a.imshow((env+shelf).T,origin='lower',extent=[ys[0],ys[-1],zs[0],zs[-1]],cmap=matplotlib.colors.ListedColormap(['#c9ccd1','#e6eaf0','#aab6c6']),interpolation='nearest',vmin=0,vmax=2)
-    frame(a,f'{label} - setup. {note}')
+    frame(a,f'{label} - setup. {note}'); modlabels(a)
     ins={u[0] for u in cfg['units']}; outs={u[1] for u in cfg['units']}
     for p,(y,z) in PORTS.items():
         col='#c026d3' if p in ins else ('#0891b2' if p in outs else '#94a3b8')

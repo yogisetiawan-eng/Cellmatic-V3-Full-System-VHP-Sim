@@ -93,7 +93,7 @@ The test plan puts the FLO's exhaust at 0.5 sccm, which is 3 × 10⁻⁵ m³/h a
 
 ### How to read the figures
 
-Each experiment has three. The **setup** drawing shows the ports (magenta = supply, cyan = return, grey = plugged), each Puroxia as a coloured box with its two hoses, and every added fan as a green square with an arrow for its direction. The **airflow** figure shows air speed on a log scale with white streamlines. The **H₂O₂** figure shows concentration at 30 minutes on the same 0–600 ppm scale in every experiment, with a cyan mark at 300 ppm on the colour bar. Both are cut twice: through the instrument shelves at x = −600 mm, and through the STACK corridor at x = 0.
+Each experiment has three. The **setup** drawing shows the ports (magenta = supply, cyan = return, grey = plugged), each Puroxia as a coloured box with its two hoses, and every added fan as a green square with an arrow for its direction. The **airflow** figure shows air speed on a log scale with white streamlines. The **H₂O₂** figure shows concentration at 30 minutes on the same 0–600 ppm scale in every experiment, with a cyan mark at 300 ppm on the colour bar. Both are cut twice: through the instrument shelves at x = −600 mm, and through the STACK corridor at x = 0. **On the instrument-shelf cut each enclosure is named on the figure** — IS FLO, IMAGER, IS RX, MW1, MW2 and the Incubator Side Chamber — so you can see which block is which.
 
 In every drawing, **green means a fan the proposal adds and blue a fan the machine already has** — the two media-warmer rear fans.
 
