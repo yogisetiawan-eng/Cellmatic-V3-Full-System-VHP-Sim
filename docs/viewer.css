@@ -3,8 +3,8 @@
 .v3-tools{border-bottom:0;border-top:1px solid var(--line)}
 .viewer3d button{font:inherit;font-size:12.5px;padding:4px 9px;border:1px solid #cbd5e0;background:#fff;
  color:#39485a;border-radius:6px;cursor:pointer}
-.viewer3d button:hover{border-color:var(--accent);color:var(--accent)}
-.viewer3d button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.viewer3d button:hover{border-color:var(--acc);color:var(--acc)}
+.viewer3d button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .v3-group{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4c5c6e}
 .v3-group+.v3-group{margin-left:14px}
 .v3-sl{display:flex;align-items:center;gap:4px}

@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-"""Build docs/index.html (the GitHub Pages journal) from JOURNAL.md.
+"""Build docs/index.html from JOURNAL.md.
 
-Usage: python mkpage.py            # run from the repository root
+The page deliberately copies the layout and stylesheet of the INCV6 heater
+journal (yogisetiawan-eng-incv6-heater-play/journal), so that both journals read
+the same way: a sticky Contents rail on the left, numbered h1 sections, plain
+full-width figures with an italic caption underneath, and bordered tables.
+
+Usage: python scripts/mkpage.py      (from the repository root)
 Needs: pip install markdown
 """
 import html
@@ -13,130 +18,126 @@ import markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "JOURNAL.md"
 OUT = ROOT / "docs" / "index.html"
+REV = "rev 3 · 18 December 2026"
+
+# The heater journal's stylesheet, verbatim, plus the rules the 3D view needs.
+CSS = """
+:root{--ink:#1f2d3d;--mut:#5b6b7b;--line:#d5dde5;--head:#e6eef6;--acc:#1f5fa8}
+*{box-sizing:border-box}
+body{font-family:Calibri,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.55;margin:0;background:#fbfcfd}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 14px 40px 18px;border-right:1px solid var(--line);background:#fff;font-size:.9em}
+aside b{display:block;margin-bottom:8px;font-size:1.05em}
+aside a{display:block;color:var(--ink);text-decoration:none;padding:2px 0}
+aside a.l2{padding-left:14px;color:var(--mut);font-size:.95em}
+aside a:hover{color:var(--acc)}
+main{padding:26px 40px 90px;max-width:980px;background:#fff}
+h1{font-size:1.55em;margin:1.9em 0 .5em;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h1:first-of-type{margin-top:.2em;font-size:1.9em}
+h2{font-size:1.22em;margin:1.6em 0 .4em;color:#24476b}
+p{margin:.4em 0 .7em}
+img{max-width:100%;height:auto;display:block;margin:12px auto;border:1px solid #eef1f4}
+table{border-collapse:collapse;margin:12px 0 4px;font-size:.95em;width:100%}
+td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--head);font-weight:bold}
+tbody tr:nth-child(even) td{background:#f7f9fb}
+em{color:var(--mut);font-size:.93em}
+.viewer{margin:10px 0 26px}
+.hint{font-size:.85em;color:var(--mut);margin:4px 0}
+a{color:var(--acc)}
+code{background:#eef2f6;padding:0 4px;border-radius:3px;font-size:.92em}
+pre{background:#f4f7fa;border:1px solid var(--line);padding:12px 14px;overflow:auto;font-size:.9em}
+pre code{background:none;padding:0}
+button.see3d{font:inherit;font-size:.62em;vertical-align:middle;margin-left:10px;padding:2px 9px;
+ border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:20px;cursor:pointer}
+button.see3d:hover{background:var(--acc);color:#fff}
+@media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
+"""
+
+VIEWER = """<div class="viewer"><div class="viewer3d" id="explore"></div></div>
+<p class="hint">Drag to turn, scroll to zoom, right-drag to pan; the buttons at the top switch
+experiment and the three sliders cut the machine along x, y and z. Each Puroxia has its own colour
+&mdash; unit 1 orange, unit 2 violet &mdash; shared by its cabinet, its two hoses and the two ports
+it uses, labelled IN and OUT; grey balls are the plugged ports. Every added fan is a green disc with
+an arrow for the way it blows. Where a Puroxia stands on the floor is indicative; what the
+simulation contains is the two ports it is connected to.</p>
+<p><em>Fig. 2 &mdash; every experiment in 3D: H&#8322;O&#8322; at 30 minutes, or air speed, on three
+movable cuts.</em></p>"""
+
+CASES = ["A", "B", "F1", "F2", "F3", "F4", "F5", "F6"]
 
 text = SRC.read_text(encoding="utf-8")
-
-# Title and lead come from the top of the document; the page renders its own header.
 lines = text.split("\n")
 title = lines[0].lstrip("# ").strip()
 body_md = "\n".join(lines[1:])
+# The markdown carries its own revision line; the page writes its own.
+body_md = re.sub(r"^\*Research journal[^\n]*\*\n", "", body_md, flags=re.M)
 
-md = markdown.Markdown(extensions=["tables", "attr_list", "toc"],
+md = markdown.Markdown(extensions=["tables", "md_in_html", "toc"],
                        extension_configs={"toc": {"permalink": False}})
 body = md.convert(body_md)
 
-# Figures: wrap each image in a <figure> with its alt text as the caption.
-def figure(m):
-    src, alt = m.group("src"), m.group("alt")
-    return ('<figure><a href="%s"><img src="%s" alt="%s" loading="lazy"></a>'
-            '<figcaption>%s</figcaption></figure>' % (src, src, alt, html.escape(alt)))
+# Section levels: the reference journal numbers its sections with h1 and its
+# subsections with h2, so everything shifts up one.
+body = re.sub(r"<(/?)h2(\s|>)", r"<\1H1\2", body)
+body = re.sub(r"<(/?)h3(\s|>)", r"<\1H2\2", body)
+body = body.replace("<H1", "<h1").replace("</H1>", "</h1>")
+body = body.replace("<H2", "<h2").replace("</H2>", "</h2>")
 
-IMG = r'<img alt="(?P<alt>[^"]*)" src="(?P<src>[^"]*)"\s*/?>'
-
-def figblock(m):
-    """A paragraph of one or more images becomes a row of figures."""
-    figs = [figure(f) for f in re.finditer(IMG, m.group(0))]
-    if len(figs) == 1:
-        return figs[0]
-    return '<div class="figrow">' + "".join(figs) + '</div>'
-
-body = re.sub(r'<p>(?:\s*' + IMG + r')+\s*</p>', figblock, body)
-
-VIEWER = """
-<div class="viewer3d" id="explore"></div>
-<p class="caption"><em>Fig. 2 &mdash; the same results in 3D. Pick an experiment, drag to turn,
-scroll to zoom, and move the three sliders to cut through the machine. Each Puroxia has its own
-colour &mdash; unit 1 orange, unit 2 violet &mdash; shared by its cabinet, its two hoses and the two
-ports it uses, labelled IN and OUT; grey balls are the plugged ports. Every added fan is a green
-disc with an arrow for the way it blows. Where each Puroxia stands on the floor is indicative; what
-the simulation contains is the two ports it is connected to.</em></p>
-"""
 body = body.replace("<!--VIEWER-->", VIEWER)
 
-# A small button on each experiment heading that loads that case into the 3D view.
-CASES = ["A", "B", "F1", "F2", "F3", "F4", "F5", "F6"]
+# Fig. 1 is the region map and already captioned in the markdown; Fig. 2 is the
+# 3D view; the experiment figures run on from 3.
+fig = [2]
+
+
+def figures(m):
+    """Images become full-width pictures; a trio gets one numbered caption."""
+    imgs = re.findall(r'<img alt="(?P<alt>[^"]*)" src="(?P<src>[^"]*)"\s*/?>', m.group(0))
+    out = "".join(f'<a href="{src}"><img src="{src}" alt="{alt}" loading="lazy"></a>'
+                  for alt, src in imgs)
+    if len(imgs) == 1:
+        return out
+    fig[0] += 1
+    who = imgs[0][0].rsplit(" ", 1)[0]
+    what = ", ".join(a.rsplit(" ", 1)[-1].replace("H2O2", "H\u2082O\u2082 at 30 min")
+                     for a, _ in imgs)
+    return f'{out}<p><em>Fig. {fig[0]} &mdash; {html.escape(who)}: {what}.</em></p>'
+
+
+body = re.sub(r'<p>(?:\s*<img alt="[^"]*" src="[^"]*"\s*/?>)+\s*</p>', figures, body)
+
+
+# Contents rail, from the headings in order.
+nav = []
+for lvl, hid, txt in re.findall(r'<h([12]) id="([^"]+)">(.*?)</h[12]>', body, re.S):
+    label = html.escape(re.sub(r"<[^>]+>", "", txt)).strip()
+    nav.append(f'<a class="l{lvl}" href="#{hid}">{label}</a>')
+nav = "\n".join(nav)
+
+
 def expbtn(m):
     n = int(m.group("n"))
-    return (m.group(0)[:-5] +
-            f' <button class="see3d" data-case="{CASES[n-1]}">see in 3D</button></h3>')
-body = re.sub(r'<h3 id="[^"]*">Experiment (?P<n>\d+)[^<]*</h3>', expbtn, body)
+    return m.group(0)[:-5] + f' <button class="see3d" data-case="{CASES[n-1]}">see in 3D</button></h2>'
 
-# Numbered captions under the figures of each experiment.
-counter = [2]
-def numbered(m):
-    counter[0] += 1
-    return m.group(0).replace("<figcaption>", f"<figcaption>Fig. {counter[0]} &mdash; ", 1)
-body = re.sub(r'<div class="figrow">.*?</div>', numbered, body, flags=re.S)
 
-# Side navigation from the level-2 headings.
-nav = "\n".join(
-    '<a href="#%s">%s</a>' % (i, html.escape(re.sub(r"<[^>]+>", "", t)))
-    for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
-
-CSS = """
-:root{--ink:#16202c;--mut:#5d6b7a;--line:#dde3ea;--bg:#fbfcfd;--card:#fff;--accent:#257de0;--warn:#b4530a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
- font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
- -webkit-font-smoothing:antialiased}
-header.top{background:#11212f;color:#fff;padding:44px 24px 38px}
-header.top .in{max-width:1240px;margin:0 auto}
-header.top h1{margin:0 0 10px;font-size:30px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
-header.top p{margin:0;color:#a9bdd0;max-width:760px}
-header.top .meta{margin-top:16px;font-size:13px;color:#7f98ae}
-header.top a{color:#8fc3ff}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:210px 1fr;gap:40px}
-nav{position:sticky;top:0;align-self:start;padding:28px 0;font-size:13.5px;max-height:100vh;overflow:auto}
-nav a{display:block;color:var(--mut);text-decoration:none;padding:5px 10px;border-left:2px solid transparent;border-radius:0 4px 4px 0}
-nav a:hover{color:var(--accent);border-left-color:var(--accent);background:#f0f6fd}
-main{padding:28px 0 90px;min-width:0}
-h2{margin:46px 0 14px;font-size:22px;font-weight:650;letter-spacing:-.01em;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
-h3{margin:34px 0 10px;font-size:17.5px;font-weight:650;scroll-margin-top:16px}
-p,li{color:#28384a}
-a{color:var(--accent)}
-hr{border:0;border-top:1px solid var(--line);margin:40px 0}
-table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;background:var(--card);
- border:1px solid var(--line);border-radius:8px;overflow:hidden}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f2f6fa;font-weight:620;font-size:13.5px}
-tbody tr:last-child td{border-bottom:0}
-code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:13.5px}
-pre{background:#11212f;color:#dde8f2;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13.5px}
-pre code{background:none;color:inherit;padding:0}
-blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--warn);background:#fff8f0;color:#5b4530}
-figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
-figure img{width:100%;height:auto;display:block;border-radius:6px}
-figcaption{font-size:13px;color:var(--mut);padding:8px 4px 2px}
-p.caption{font-size:13px;color:var(--mut);margin:-6px 0 22px}
-button.see3d{font:inherit;font-size:12px;vertical-align:middle;margin-left:10px;padding:2px 9px;
- border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:20px;cursor:pointer}
-button.see3d:hover{background:var(--accent);color:#fff}
-.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:14px;margin:18px 0}
-.figrow figure{margin:0}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:0}nav{position:static;max-height:none;
- border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px}nav a{border-left:0}}
-"""
+body = re.sub(r'<h2 id="[^"]*">Experiment (?P<n>\d+)[^<]*</h2>', expbtn, body)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(
-    "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-    "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
-    "<link rel=\"stylesheet\" href=\"viewer.css\">\n"
-    "<script type=\"importmap\">{\"imports\":{\"three\":\"./lib/three.module.min.js\"}}</script>\n"
-    "<title>%s</title>\n<style>%s</style>\n</head>\n<body>\n"
-    "<header class=\"top\"><div class=\"in\"><h1>%s</h1>\n"
-    "<p>Hydrogen peroxide vapour through the whole CCS10 \u2014 all four cabinets, the Instrument "
-    "Shelf FLO and the Instrument Shelf RX \u2014 sterilised as one open chamber.</p>\n"
-    "<div class=\"meta\">Eight simulated experiments. Every number comes from a run in "
-    "<a href=\"https://github.com/yogisetiawan-eng/Cellmatic-V3-Full-System-VHP-Sim\">this "
-    "repository</a>; nothing is illustrative.</div></div></header>\n"
-    "<div class=\"wrap\">\n<nav>%s</nav>\n<main>\n%s\n</main>\n</div>\n"
-    "<script type=\"module\" src=\"viewer.js\"></script>\n"
+    f"<!DOCTYPE html><html lang=en><head><meta charset=utf-8>"
+    f"<meta name=viewport content='width=device-width,initial-scale=1'>"
+    f"<title>{html.escape(title)}</title>\n"
+    f'<link rel="stylesheet" href="viewer.css">\n'
+    f'<script type="importmap">{{"imports":{{"three":"./lib/three.module.min.js"}}}}</script>\n'
+    f"<style>{CSS}</style></head><body><div class=wrap>"
+    f"<aside><b>Contents</b>\n{nav}</aside>\n<main>\n"
+    f"<p><em>Research journal &middot; {REV}</em></p>\n{body}\n</main></div>\n"
+    '<script type="module" src="viewer.js"></script>\n'
     "<script>document.addEventListener('click', e => {\n"
     "  const b = e.target.closest('.see3d'); if (!b) return;\n"
     "  document.getElementById('explore').scrollIntoView({behavior:'smooth', block:'start'});\n"
-    "  document.querySelector(`#explore button[data-c=\"${b.dataset.case}\"]`)?.click();\n"
-    "});</script>\n</body>\n</html>\n"
-    % (html.escape(title), CSS, html.escape(title), nav, body),
+    '  document.querySelector(`#explore button[data-c="${b.dataset.case}"]`)?.click();\n'
+    "});</script>\n</body></html>\n",
     encoding="utf-8")
 print("wrote", OUT, OUT.stat().st_size, "bytes")

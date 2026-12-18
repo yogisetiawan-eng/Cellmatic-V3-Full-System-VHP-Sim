@@ -1,71 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Cellmatic V3 (CCS10) full-system VHP simulation</title>
 <link rel="stylesheet" href="viewer.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<title>Cellmatic V3 (CCS10) full-system VHP simulation</title>
 <style>
-:root{--ink:#16202c;--mut:#5d6b7a;--line:#dde3ea;--bg:#fbfcfd;--card:#fff;--accent:#257de0;--warn:#b4530a}
+:root{--ink:#1f2d3d;--mut:#5b6b7b;--line:#d5dde5;--head:#e6eef6;--acc:#1f5fa8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
- font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
- -webkit-font-smoothing:antialiased}
-header.top{background:#11212f;color:#fff;padding:44px 24px 38px}
-header.top .in{max-width:1240px;margin:0 auto}
-header.top h1{margin:0 0 10px;font-size:30px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
-header.top p{margin:0;color:#a9bdd0;max-width:760px}
-header.top .meta{margin-top:16px;font-size:13px;color:#7f98ae}
-header.top a{color:#8fc3ff}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:210px 1fr;gap:40px}
-nav{position:sticky;top:0;align-self:start;padding:28px 0;font-size:13.5px;max-height:100vh;overflow:auto}
-nav a{display:block;color:var(--mut);text-decoration:none;padding:5px 10px;border-left:2px solid transparent;border-radius:0 4px 4px 0}
-nav a:hover{color:var(--accent);border-left-color:var(--accent);background:#f0f6fd}
-main{padding:28px 0 90px;min-width:0}
-h2{margin:46px 0 14px;font-size:22px;font-weight:650;letter-spacing:-.01em;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
-h3{margin:34px 0 10px;font-size:17.5px;font-weight:650;scroll-margin-top:16px}
-p,li{color:#28384a}
-a{color:var(--accent)}
-hr{border:0;border-top:1px solid var(--line);margin:40px 0}
-table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px;background:var(--card);
- border:1px solid var(--line);border-radius:8px;overflow:hidden}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f2f6fa;font-weight:620;font-size:13.5px}
-tbody tr:last-child td{border-bottom:0}
-code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:13.5px}
-pre{background:#11212f;color:#dde8f2;padding:16px 18px;border-radius:8px;overflow:auto;font-size:13.5px}
-pre code{background:none;color:inherit;padding:0}
-blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--warn);background:#fff8f0;color:#5b4530}
-figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
-figure img{width:100%;height:auto;display:block;border-radius:6px}
-figcaption{font-size:13px;color:var(--mut);padding:8px 4px 2px}
-p.caption{font-size:13px;color:var(--mut);margin:-6px 0 22px}
-button.see3d{font:inherit;font-size:12px;vertical-align:middle;margin-left:10px;padding:2px 9px;
- border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:20px;cursor:pointer}
-button.see3d:hover{background:var(--accent);color:#fff}
-.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:14px;margin:18px 0}
-.figrow figure{margin:0}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:0}nav{position:static;max-height:none;
- border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px}nav a{border-left:0}}
-</style>
-</head>
-<body>
-<header class="top"><div class="in"><h1>Cellmatic V3 (CCS10) full-system VHP simulation</h1>
-<p>Hydrogen peroxide vapour through the whole CCS10 — all four cabinets, the Instrument Shelf FLO and the Instrument Shelf RX — sterilised as one open chamber.</p>
-<div class="meta">Eight simulated experiments. Every number comes from a run in <a href="https://github.com/yogisetiawan-eng/Cellmatic-V3-Full-System-VHP-Sim">this repository</a>; nothing is illustrative.</div></div></header>
-<div class="wrap">
-<nav><a href="#1-what-has-to-be-achieved">1. What has to be achieved</a>
-<a href="#2-the-machine">2. The machine</a>
-<a href="#3-how-the-simulation-works">3. How the simulation works</a>
-<a href="#4-the-experiments">4. The experiments</a>
-<a href="#5-why-it-fails-today-and-what-fixed-it">5. Why it fails today, and what fixed it</a>
-<a href="#6-the-recommended-setup">6. The recommended setup</a>
-<a href="#7-what-is-still-below-300-ppm">7. What is still below 300 ppm</a>
-<a href="#8-what-to-check-on-the-real-machine">8. What to check on the real machine</a>
-<a href="#9-reproducing-it">9. Reproducing it</a></nav>
+body{font-family:Calibri,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.55;margin:0;background:#fbfcfd}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 14px 40px 18px;border-right:1px solid var(--line);background:#fff;font-size:.9em}
+aside b{display:block;margin-bottom:8px;font-size:1.05em}
+aside a{display:block;color:var(--ink);text-decoration:none;padding:2px 0}
+aside a.l2{padding-left:14px;color:var(--mut);font-size:.95em}
+aside a:hover{color:var(--acc)}
+main{padding:26px 40px 90px;max-width:980px;background:#fff}
+h1{font-size:1.55em;margin:1.9em 0 .5em;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h1:first-of-type{margin-top:.2em;font-size:1.9em}
+h2{font-size:1.22em;margin:1.6em 0 .4em;color:#24476b}
+p{margin:.4em 0 .7em}
+img{max-width:100%;height:auto;display:block;margin:12px auto;border:1px solid #eef1f4}
+table{border-collapse:collapse;margin:12px 0 4px;font-size:.95em;width:100%}
+td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--head);font-weight:bold}
+tbody tr:nth-child(even) td{background:#f7f9fb}
+em{color:var(--mut);font-size:.93em}
+.viewer{margin:10px 0 26px}
+.hint{font-size:.85em;color:var(--mut);margin:4px 0}
+a{color:var(--acc)}
+code{background:#eef2f6;padding:0 4px;border-radius:3px;font-size:.92em}
+pre{background:#f4f7fa;border:1px solid var(--line);padding:12px 14px;overflow:auto;font-size:.9em}
+pre code{background:none;padding:0}
+button.see3d{font:inherit;font-size:.62em;vertical-align:middle;margin-left:10px;padding:2px 9px;
+ border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:20px;cursor:pointer}
+button.see3d:hover{background:var(--acc);color:#fff}
+@media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
+</style></head><body><div class=wrap><aside><b>Contents</b>
+<a class="l1" href="#1-what-has-to-be-achieved">1. What has to be achieved</a>
+<a class="l1" href="#2-the-machine">2. The machine</a>
+<a class="l2" href="#the-eight-ports">The eight ports</a>
+<a class="l2" href="#what-the-test-plan-says-the-machine-does-today">What the test plan says the machine does today</a>
+<a class="l1" href="#3-how-the-simulation-works">3. How the simulation works</a>
+<a class="l2" href="#how-to-read-the-figures">How to read the figures</a>
+<a class="l1" href="#4-the-experiments">4. The experiments</a>
+<a class="l2" href="#experiment-1-the-cycle-as-it-runs-now">Experiment 1 — the cycle as it runs now</a>
+<a class="l2" href="#experiment-2-feed-a-bay-instead-of-the-corridor">Experiment 2 — feed a bay instead of the corridor</a>
+<a class="l2" href="#experiment-3-two-units-four-circulation-fans-more-liquid">Experiment 3 — two units, four circulation fans, more liquid</a>
+<a class="l2" href="#experiment-4-open-the-blowers">Experiment 4 — open the blowers</a>
+<a class="l2" href="#experiment-5-feed-fans-with-the-blowers-left-low">Experiment 5 — feed fans with the blowers left low</a>
+<a class="l2" href="#experiment-6-the-right-blower-with-the-right-fans">Experiment 6 — the right blower with the right fans</a>
+<a class="l2" href="#experiment-7-all-four-feed-fans-at-once">Experiment 7 — all four feed fans at once</a>
+<a class="l2" href="#experiment-8-the-recommendation">Experiment 8 — the recommendation</a>
+<a class="l1" href="#5-why-it-fails-today-and-what-fixed-it">5. Why it fails today, and what fixed it</a>
+<a class="l1" href="#6-the-recommended-setup">6. The recommended setup</a>
+<a class="l2" href="#puroxia">Puroxia</a>
+<a class="l2" href="#fans">Fans</a>
+<a class="l1" href="#7-what-is-still-below-300-ppm">7. What is still below 300 ppm</a>
+<a class="l1" href="#8-what-to-check-on-the-real-machine">8. What to check on the real machine</a>
+<a class="l1" href="#9-reproducing-it">9. Reproducing it</a></aside>
 <main>
-<p><em>Research journal · rev 2 · 18 December 2026</em></p>
+<p><em>Research journal &middot; rev 3 · 18 December 2026</em></p>
 <table>
 <thead>
 <tr>
@@ -109,7 +100,7 @@ button.see3d:hover{background:var(--accent);color:#fff}
 </tbody>
 </table>
 <hr />
-<h2 id="1-what-has-to-be-achieved">1. What has to be achieved</h2>
+<h1 id="1-what-has-to-be-achieved">1. What has to be achieved</h1>
 <p><strong>Every part of the chamber, inside the instruments included, must hold at least 300 ppm of H₂O₂ for at least 90 minutes.</strong> That is roughly 22,500 ppm·min at every point.</p>
 <table>
 <thead>
@@ -139,9 +130,9 @@ button.see3d:hover{background:var(--accent);color:#fff}
 </table>
 <p>300 ppm for 90 min sits above the EPA label with margin, so it is the target used throughout.</p>
 <p><strong>A warning about the indicator.</strong> BT96 is made for STERRAD and V-PRO cycles at 2 mg/L (about 1,500 ppm) and 50 °C — five times the concentration and twice the temperature of this cycle. At 300 ppm and 25 °C the same kill takes on the order of an hour rather than 15 minutes. That mismatch is a likely reason why strips and BIs have disagreed in the CCS10 tests, and an indicator meant for room decontamination would be a better match.</p>
-<h2 id="2-the-machine">2. The machine</h2>
+<h1 id="2-the-machine">2. The machine</h1>
 <p>The chamber is one connected volume of 5.108 m³. Coordinates are the model's own, in millimetres: <strong>y</strong> runs along the four cabinets, <strong>x</strong> is depth (0 at the corridor centre, negative towards the instrument shelves), <strong>z</strong> is height.</p>
-<figure><a href="figs/regions.png"><img src="figs/regions.png" alt="Named regions" loading="lazy"></a><figcaption>Named regions</figcaption></figure>
+<a href="figs/regions.png"><img src="figs/regions.png" alt="Named regions" loading="lazy"></a>
 <p><em>Fig. 1 — the regions used throughout this journal, and where they sit in the machine.</em></p>
 <table>
 <thead>
@@ -189,7 +180,7 @@ button.see3d:hover{background:var(--accent);color:#fff}
 </tr>
 </tbody>
 </table>
-<h3 id="the-eight-ports">The eight ports</h3>
+<h2 id="the-eight-ports">The eight ports</h2>
 <p>All eight are 31 mm through-holes and any of them can be a supply or a return.</p>
 <table>
 <thead>
@@ -242,9 +233,9 @@ button.see3d:hover{background:var(--accent);color:#fff}
 </tr>
 </tbody>
 </table>
-<h3 id="what-the-test-plan-says-the-machine-does-today">What the test plan says the machine does today</h3>
+<h2 id="what-the-test-plan-says-the-machine-does-today">What the test plan says the machine does today</h2>
 <p>All STACK, IS RX and IS FLO fans off, the waste storage opening sealed, the FLO still running under negative pressure with its exhaust on the backpack HEPA. Past single-module tests: STACK frame passed, Instrument Shelf FLO failed twice ("inlet and outlet position is blocked by FLO"), Instrument Shelf RX failed and then passed only with extra tubing.</p>
-<h2 id="3-how-the-simulation-works">3. How the simulation works</h2>
+<h1 id="3-how-the-simulation-works">3. How the simulation works</h1>
 <ol>
 <li><strong>Geometry.</strong> The STEP file is voxelised at 15 mm into 1,513,523 air cells. The five instrument shells are hollowed and given their openings.</li>
 <li><strong>Airflow.</strong> OpenFOAM <code>simpleFoam</code>, steady RANS with k-ω SST, 800 iterations. Each Puroxia is a pair of patches, supply and return. Each added fan is a small cell zone with a fixed velocity.</li>
@@ -259,10 +250,10 @@ button.see3d:hover{background:var(--accent);color:#fff}
 <li>Buoyancy is not modelled.</li>
 <li>Fans are modelled as a forced velocity in a block of cells, not as blades.</li>
 </ul>
-<h3 id="how-to-read-the-figures">How to read the figures</h3>
+<h2 id="how-to-read-the-figures">How to read the figures</h2>
 <p>Each experiment has three. The <strong>setup</strong> drawing shows the ports (magenta = supply, cyan = return, grey = plugged), each Puroxia as a coloured box with its two hoses, and every added fan as a green square with an arrow for its direction. The <strong>airflow</strong> figure shows air speed on a log scale with white streamlines. The <strong>H₂O₂</strong> figure shows concentration at 30 minutes on the same 0–600 ppm scale in every experiment, with a cyan mark at 300 ppm on the colour bar. Both are cut twice: through the instrument shelves at x = −600 mm, and through the STACK corridor at x = 0.</p>
 <p>The web version adds a <strong>3D view</strong> of the same data that can be sliced along x, y and z.</p>
-<h2 id="4-the-experiments">4. The experiments</h2>
+<h1 id="4-the-experiments">4. The experiments</h1>
 <table>
 <thead>
 <tr>
@@ -360,17 +351,17 @@ button.see3d:hover{background:var(--accent);color:#fff}
 </tbody>
 </table>
 <p><em>Table 2 — mean ppm at 30 minutes. Bold is the recommendation.</em></p>
+<div class="viewer"><div class="viewer3d" id="explore"></div></div>
+<p class="hint">Drag to turn, scroll to zoom, right-drag to pan; the buttons at the top switch
+experiment and the three sliders cut the machine along x, y and z. Each Puroxia has its own colour
+&mdash; unit 1 orange, unit 2 violet &mdash; shared by its cabinet, its two hoses and the two ports
+it uses, labelled IN and OUT; grey balls are the plugged ports. Every added fan is a green disc with
+an arrow for the way it blows. Where a Puroxia stands on the floor is indicative; what the
+simulation contains is the two ports it is connected to.</p>
+<p><em>Fig. 2 &mdash; every experiment in 3D: H&#8322;O&#8322; at 30 minutes, or air speed, on three
+movable cuts.</em></p>
 
-<div class="viewer3d" id="explore"></div>
-<p class="caption"><em>Fig. 2 &mdash; the same results in 3D. Pick an experiment, drag to turn,
-scroll to zoom, and move the three sliders to cut through the machine. Each Puroxia has its own
-colour &mdash; unit 1 orange, unit 2 violet &mdash; shared by its cabinet, its two hoses and the two
-ports it uses, labelled IN and OUT; grey balls are the plugged ports. Every added fan is a green
-disc with an arrow for the way it blows. Where each Puroxia stands on the floor is indicative; what
-the simulation contains is the two ports it is connected to.</em></p>
-
-
-<h3 id="experiment-1-the-cycle-as-it-runs-now">Experiment 1 — the cycle as it runs now <button class="see3d" data-case="A">see in 3D</button></h3>
+<h2 id="experiment-1-the-cycle-as-it-runs-now">Experiment 1 — the cycle as it runs now <button class="see3d" data-case="A">see in 3D</button></h2>
 <p><strong>Setup.</strong> One Puroxia, supply <code>STL_lo</code>, return <code>STR_hi</code>, blower 10 m³/h, 0.7 mL/min for 3000 s then 0.5 mL/min. No added fans.</p>
 <table>
 <thead>
@@ -390,13 +381,13 @@ the simulation contains is the two ports it is connected to.</em></p>
 </tr>
 </tbody>
 </table>
-<div class="figrow"><figure><a href="figs/A_setup.png"><img src="figs/A_setup.png" alt="Experiment 1 setup" loading="lazy"></a><figcaption>Fig. 3 &mdash; Experiment 1 setup</figcaption></figure><figure><a href="figs/A_flow.png"><img src="figs/A_flow.png" alt="Experiment 1 airflow" loading="lazy"></a><figcaption>Experiment 1 airflow</figcaption></figure><figure><a href="figs/A_ppm.png"><img src="figs/A_ppm.png" alt="Experiment 1 H2O2" loading="lazy"></a><figcaption>Experiment 1 H2O2</figcaption></figure></div>
+<a href="figs/A_setup.png"><img src="figs/A_setup.png" alt="Experiment 1 setup" loading="lazy"></a><a href="figs/A_flow.png"><img src="figs/A_flow.png" alt="Experiment 1 airflow" loading="lazy"></a><a href="figs/A_ppm.png"><img src="figs/A_ppm.png" alt="Experiment 1 H2O2" loading="lazy"></a><p><em>Fig. 3 &mdash; Experiment 1: setup, airflow, H₂O₂ at 30 min.</em></p>
 <p><strong>Result.</strong> The chamber settles at <strong>183 ppm</strong> and stays there: 98% of the open volume is below 300 ppm, and the instruments are essentially untreated — FLO 10 ppm, imager 32, RX 0. Only 1.5 g condenses. The vapour is consumed by 52 m² of internal surface as fast as it arrives, so a longer dwell cannot help: this is a balance point, not a slow fill.</p>
-<h3 id="experiment-2-feed-a-bay-instead-of-the-corridor">Experiment 2 — feed a bay instead of the corridor <button class="see3d" data-case="B">see in 3D</button></h3>
+<h2 id="experiment-2-feed-a-bay-instead-of-the-corridor">Experiment 2 — feed a bay instead of the corridor <button class="see3d" data-case="B">see in 3D</button></h2>
 <p><strong>Change.</strong> Same single unit, moved to <code>RX_lo</code> → <code>FLO_hi</code> so that it blows into a bay rather than along the corridor.</p>
-<div class="figrow"><figure><a href="figs/B_setup.png"><img src="figs/B_setup.png" alt="Experiment 2 setup" loading="lazy"></a><figcaption>Fig. 4 &mdash; Experiment 2 setup</figcaption></figure><figure><a href="figs/B_flow.png"><img src="figs/B_flow.png" alt="Experiment 2 airflow" loading="lazy"></a><figcaption>Experiment 2 airflow</figcaption></figure><figure><a href="figs/B_ppm.png"><img src="figs/B_ppm.png" alt="Experiment 2 H2O2" loading="lazy"></a><figcaption>Experiment 2 H2O2</figcaption></figure></div>
+<a href="figs/B_setup.png"><img src="figs/B_setup.png" alt="Experiment 2 setup" loading="lazy"></a><a href="figs/B_flow.png"><img src="figs/B_flow.png" alt="Experiment 2 airflow" loading="lazy"></a><a href="figs/B_ppm.png"><img src="figs/B_ppm.png" alt="Experiment 2 H2O2" loading="lazy"></a><p><em>Fig. 4 &mdash; Experiment 2: setup, airflow, H₂O₂ at 30 min.</em></p>
 <p><strong>Result.</strong> Slightly worse overall, 163 ppm. The RX bay rises to 251 ppm but cabinet 1 falls to 93. One unit cannot cover a 4.3 m machine wherever it is pointed, which settles the question of port choice alone.</p>
-<h3 id="experiment-3-two-units-four-circulation-fans-more-liquid">Experiment 3 — two units, four circulation fans, more liquid <button class="see3d" data-case="F1">see in 3D</button></h3>
+<h2 id="experiment-3-two-units-four-circulation-fans-more-liquid">Experiment 3 — two units, four circulation fans, more liquid <button class="see3d" data-case="F1">see in 3D</button></h2>
 <p><strong>Change.</strong> Two Puroxia units at opposite ends, four 150 mm fans added, liquid raised to 1.7 / 1.4 mL/min per unit. Blowers still 10 m³/h.</p>
 <table>
 <thead>
@@ -422,17 +413,17 @@ the simulation contains is the two ports it is connected to.</em></p>
 </tr>
 </tbody>
 </table>
-<div class="figrow"><figure><a href="figs/F1_setup.png"><img src="figs/F1_setup.png" alt="Experiment 3 setup" loading="lazy"></a><figcaption>Fig. 5 &mdash; Experiment 3 setup</figcaption></figure><figure><a href="figs/F1_flow.png"><img src="figs/F1_flow.png" alt="Experiment 3 airflow" loading="lazy"></a><figcaption>Experiment 3 airflow</figcaption></figure><figure><a href="figs/F1_ppm.png"><img src="figs/F1_ppm.png" alt="Experiment 3 H2O2" loading="lazy"></a><figcaption>Experiment 3 H2O2</figcaption></figure></div>
+<a href="figs/F1_setup.png"><img src="figs/F1_setup.png" alt="Experiment 3 setup" loading="lazy"></a><a href="figs/F1_flow.png"><img src="figs/F1_flow.png" alt="Experiment 3 airflow" loading="lazy"></a><a href="figs/F1_ppm.png"><img src="figs/F1_ppm.png" alt="Experiment 3 H2O2" loading="lazy"></a><p><em>Fig. 5 &mdash; Experiment 3: setup, airflow, H₂O₂ at 30 min.</em></p>
 <p><strong>Result.</strong> The open chamber jumps to 532 ppm and the Incubator Side Chamber to 384. But the instruments barely move — imager 50 ppm — and <strong>78 g of liquid condenses</strong>, most of it as a film at the two ports. The extra liquid is not reaching the chamber.</p>
-<h3 id="experiment-4-open-the-blowers">Experiment 4 — open the blowers <button class="see3d" data-case="F2">see in 3D</button></h3>
+<h2 id="experiment-4-open-the-blowers">Experiment 4 — open the blowers <button class="see3d" data-case="F2">see in 3D</button></h2>
 <p><strong>Change.</strong> Nothing added. The two blowers go from 10 to 50 m³/h, same liquid.</p>
-<div class="figrow"><figure><a href="figs/F2_setup.png"><img src="figs/F2_setup.png" alt="Experiment 4 setup" loading="lazy"></a><figcaption>Fig. 6 &mdash; Experiment 4 setup</figcaption></figure><figure><a href="figs/F2_flow.png"><img src="figs/F2_flow.png" alt="Experiment 4 airflow" loading="lazy"></a><figcaption>Experiment 4 airflow</figcaption></figure><figure><a href="figs/F2_ppm.png"><img src="figs/F2_ppm.png" alt="Experiment 4 H2O2" loading="lazy"></a><figcaption>Experiment 4 H2O2</figcaption></figure></div>
+<a href="figs/F2_setup.png"><img src="figs/F2_setup.png" alt="Experiment 4 setup" loading="lazy"></a><a href="figs/F2_flow.png"><img src="figs/F2_flow.png" alt="Experiment 4 airflow" loading="lazy"></a><a href="figs/F2_ppm.png"><img src="figs/F2_ppm.png" alt="Experiment 4 H2O2" loading="lazy"></a><p><em>Fig. 6 &mdash; Experiment 4: setup, airflow, H₂O₂ at 30 min.</em></p>
 <p><strong>Result.</strong> The imager goes <strong>50 → 373 ppm</strong> with no fan added anywhere near it, and condensate falls from 78 to 71 g. The carrier air, not the liquid, was the limit: at 10 m³/h the stream leaving a 31 mm port is already past saturation, so the extra liquid condenses at the port instead of travelling. Open chamber 576 ppm — now too rich, which experiments 6 to 8 trade back for less condensation.</p>
-<h3 id="experiment-5-feed-fans-with-the-blowers-left-low">Experiment 5 — feed fans with the blowers left low <button class="see3d" data-case="F3">see in 3D</button></h3>
+<h2 id="experiment-5-feed-fans-with-the-blowers-left-low">Experiment 5 — feed fans with the blowers left low <button class="see3d" data-case="F3">see in 3D</button></h2>
 <p><strong>Change.</strong> A 60 mm fan into the imager's rear slot and one into the FLO backpack, blowers deliberately kept at 10 m³/h to separate the two effects.</p>
-<div class="figrow"><figure><a href="figs/F3_setup.png"><img src="figs/F3_setup.png" alt="Experiment 5 setup" loading="lazy"></a><figcaption>Fig. 7 &mdash; Experiment 5 setup</figcaption></figure><figure><a href="figs/F3_flow.png"><img src="figs/F3_flow.png" alt="Experiment 5 airflow" loading="lazy"></a><figcaption>Experiment 5 airflow</figcaption></figure><figure><a href="figs/F3_ppm.png"><img src="figs/F3_ppm.png" alt="Experiment 5 H2O2" loading="lazy"></a><figcaption>Experiment 5 H2O2</figcaption></figure></div>
+<a href="figs/F3_setup.png"><img src="figs/F3_setup.png" alt="Experiment 5 setup" loading="lazy"></a><a href="figs/F3_flow.png"><img src="figs/F3_flow.png" alt="Experiment 5 airflow" loading="lazy"></a><a href="figs/F3_ppm.png"><img src="figs/F3_ppm.png" alt="Experiment 5 H2O2" loading="lazy"></a><p><em>Fig. 7 &mdash; Experiment 5: setup, airflow, H₂O₂ at 30 min.</em></p>
 <p><strong>Result.</strong> The imager reaches 882 ppm and the FLO 319, but the open chamber falls to 316 and <strong>130 g condenses</strong> — the worst of any experiment. A feed fan moves vapour from the bay into one box; it does not make more of it. Fans and blower are not interchangeable.</p>
-<h3 id="experiment-6-the-right-blower-with-the-right-fans">Experiment 6 — the right blower with the right fans <button class="see3d" data-case="F4">see in 3D</button></h3>
+<h2 id="experiment-6-the-right-blower-with-the-right-fans">Experiment 6 — the right blower with the right fans <button class="see3d" data-case="F4">see in 3D</button></h2>
 <p><strong>Change.</strong> Blowers at 50 m³/h, feed fans into the FLO and the <strong>RX</strong> (not the imager), liquid reduced to 1.0 / 0.8 mL/min.</p>
 <table>
 <thead>
@@ -503,15 +494,15 @@ the simulation contains is the two ports it is connected to.</em></p>
 </tr>
 </tbody>
 </table>
-<div class="figrow"><figure><a href="figs/F4_setup.png"><img src="figs/F4_setup.png" alt="Experiment 6 setup" loading="lazy"></a><figcaption>Fig. 8 &mdash; Experiment 6 setup</figcaption></figure><figure><a href="figs/F4_flow.png"><img src="figs/F4_flow.png" alt="Experiment 6 airflow" loading="lazy"></a><figcaption>Experiment 6 airflow</figcaption></figure><figure><a href="figs/F4_ppm.png"><img src="figs/F4_ppm.png" alt="Experiment 6 H2O2" loading="lazy"></a><figcaption>Experiment 6 H2O2</figcaption></figure></div>
+<a href="figs/F4_setup.png"><img src="figs/F4_setup.png" alt="Experiment 6 setup" loading="lazy"></a><a href="figs/F4_flow.png"><img src="figs/F4_flow.png" alt="Experiment 6 airflow" loading="lazy"></a><a href="figs/F4_ppm.png"><img src="figs/F4_ppm.png" alt="Experiment 6 H2O2" loading="lazy"></a><p><em>Fig. 8 &mdash; Experiment 6: setup, airflow, H₂O₂ at 30 min.</em></p>
 <p><strong>Result.</strong> RX climbs 145 → 240 ppm and condensate drops to 18 g, but the imager falls 373 → 261: the RX fan takes the bay air that used to pass the imager's slot. Everything is close to 300 but little of it clears it. The liquid was cut too far.</p>
-<h3 id="experiment-7-all-four-feed-fans-at-once">Experiment 7 — all four feed fans at once <button class="see3d" data-case="F5">see in 3D</button></h3>
+<h2 id="experiment-7-all-four-feed-fans-at-once">Experiment 7 — all four feed fans at once <button class="see3d" data-case="F5">see in 3D</button></h2>
 <p><strong>Change.</strong> Imager, RX, FLO and a blind-slot fan, all together, liquid 1.3 / 1.1 mL/min.</p>
-<div class="figrow"><figure><a href="figs/F5_setup.png"><img src="figs/F5_setup.png" alt="Experiment 7 setup" loading="lazy"></a><figcaption>Fig. 9 &mdash; Experiment 7 setup</figcaption></figure><figure><a href="figs/F5_flow.png"><img src="figs/F5_flow.png" alt="Experiment 7 airflow" loading="lazy"></a><figcaption>Experiment 7 airflow</figcaption></figure><figure><a href="figs/F5_ppm.png"><img src="figs/F5_ppm.png" alt="Experiment 7 H2O2" loading="lazy"></a><figcaption>Experiment 7 H2O2</figcaption></figure></div>
+<a href="figs/F5_setup.png"><img src="figs/F5_setup.png" alt="Experiment 7 setup" loading="lazy"></a><a href="figs/F5_flow.png"><img src="figs/F5_flow.png" alt="Experiment 7 airflow" loading="lazy"></a><a href="figs/F5_ppm.png"><img src="figs/F5_ppm.png" alt="Experiment 7 H2O2" loading="lazy"></a><p><em>Fig. 9 &mdash; Experiment 7: setup, airflow, H₂O₂ at 30 min.</em></p>
 <p><strong>Result.</strong> The imager collapses to <strong>167 ppm</strong> — worse than with no imager fan at all. Four fans divide one bay's airflow four ways. The blind-slot fan caught no air cell at all (the 30 mm gap is narrower than the fan), so it did nothing. This experiment is the proof that more fans is not better.</p>
-<h3 id="experiment-8-the-recommendation">Experiment 8 — the recommendation <button class="see3d" data-case="F6">see in 3D</button></h3>
+<h2 id="experiment-8-the-recommendation">Experiment 8 — the recommendation <button class="see3d" data-case="F6">see in 3D</button></h2>
 <p><strong>Change.</strong> Experiment 6's hardware exactly, with the liquid raised to 1.35 / 1.15 mL/min per unit.</p>
-<div class="figrow"><figure><a href="figs/F6_setup.png"><img src="figs/F6_setup.png" alt="Experiment 8 setup" loading="lazy"></a><figcaption>Fig. 10 &mdash; Experiment 8 setup</figcaption></figure><figure><a href="figs/F6_flow.png"><img src="figs/F6_flow.png" alt="Experiment 8 airflow" loading="lazy"></a><figcaption>Experiment 8 airflow</figcaption></figure><figure><a href="figs/F6_ppm.png"><img src="figs/F6_ppm.png" alt="Experiment 8 H2O2" loading="lazy"></a><figcaption>Experiment 8 H2O2</figcaption></figure></div>
+<a href="figs/F6_setup.png"><img src="figs/F6_setup.png" alt="Experiment 8 setup" loading="lazy"></a><a href="figs/F6_flow.png"><img src="figs/F6_flow.png" alt="Experiment 8 airflow" loading="lazy"></a><a href="figs/F6_ppm.png"><img src="figs/F6_ppm.png" alt="Experiment 8 H2O2" loading="lazy"></a><p><em>Fig. 10 &mdash; Experiment 8: setup, airflow, H₂O₂ at 30 min.</em></p>
 <p><strong>Result.</strong> Every region mean clears 300 ppm.</p>
 <table>
 <thead>
@@ -568,14 +559,14 @@ the simulation contains is the two ports it is connected to.</em></p>
 </tbody>
 </table>
 <p>Condensate 41 g over the chamber's 52 m², and the two Puroxia sensors read 473 and 398 ppm against a 466 ppm chamber — honest, with room below the 1000 ppm cut-out.</p>
-<h2 id="5-why-it-fails-today-and-what-fixed-it">5. Why it fails today, and what fixed it</h2>
+<h1 id="5-why-it-fails-today-and-what-fixed-it">5. Why it fails today, and what fixed it</h1>
 <ol>
 <li><strong>One unit cannot overcome the wall loss.</strong> 52 m² of surface consumes peroxide as fast as 0.7 mL/min supplies it, which pins the machine at 183 ppm however long the dwell runs. Experiments 1 and 2.</li>
 <li><strong>The blower, not the liquid rate, is the ceiling.</strong> At 10 m³/h the vapour leaving a 31 mm port is already supersaturated, so extra liquid condenses at the port. Opening the blower to 50 m³/h lifted the imager from 50 to 373 ppm with no other change. Experiments 3 and 4.</li>
 <li><strong>Feed fans compete for the same bay air.</strong> The RX fan cost the imager 112 ppm; adding an imager fan on top cost it another 94. Experiments 5, 6 and 7.</li>
 </ol>
-<h2 id="6-the-recommended-setup">6. The recommended setup</h2>
-<h3 id="puroxia">Puroxia</h3>
+<h1 id="6-the-recommended-setup">6. The recommended setup</h1>
+<h2 id="puroxia">Puroxia</h2>
 <table>
 <thead>
 <tr>
@@ -626,7 +617,7 @@ the simulation contains is the two ports it is connected to.</em></p>
 </tr>
 </tbody>
 </table>
-<h3 id="fans">Fans</h3>
+<h2 id="fans">Fans</h2>
 <table>
 <thead>
 <tr>
@@ -691,7 +682,7 @@ the simulation contains is the two ports it is connected to.</em></p>
 </table>
 <p><em>Table 3 — every added fan. The centre is the middle of the fan's cell zone in model coordinates; "blows towards" is the direction the air leaves it.</em></p>
 <p>Also: <strong>no imager fan</strong> — the imager is served by the bay flow once the blower is open, and a fan there makes it worse. Keep the MW1 and MW2 rear fans running. STACK, RX and FLO instrument fans stay off and sealed, as in the present procedure.</p>
-<h2 id="7-what-is-still-below-300-ppm">7. What is still below 300 ppm</h2>
+<h1 id="7-what-is-still-below-300-ppm">7. What is still below 300 ppm</h1>
 <table>
 <thead>
 <tr>
@@ -728,14 +719,14 @@ the simulation contains is the two ports it is connected to.</em></p>
 </tr>
 </tbody>
 </table>
-<h2 id="8-what-to-check-on-the-real-machine">8. What to check on the real machine</h2>
+<h1 id="8-what-to-check-on-the-real-machine">8. What to check on the real machine</h1>
 <ol>
 <li><strong>Can the Puroxia blower reach 50 m³/h?</strong> The whole recommendation rests on it. If the maximum is lower, a third unit substitutes for the missing carrier air.</li>
 <li><strong>Where are the real openings</strong> in the FLO, imager and RX? Every interior number is conditional on the assumed ones.</li>
 <li><strong>One calibration cycle.</strong> A logged ppm trace from the sealed empty chamber would fix the wall-loss coefficient and turn these numbers from comparisons into predictions.</li>
 <li><strong>An indicator matched to the cycle</strong>, rather than BT96.</li>
 </ol>
-<h2 id="9-reproducing-it">9. Reproducing it</h2>
+<h1 id="9-reproducing-it">9. Reproducing it</h1>
 <p><code>JOURNAL.md          this document
 docs/               the web version, with the sliceable 3D view
 figs/               three figures per experiment, plus the region map
@@ -743,13 +734,11 @@ scripts/            voxelisation, meshing, flow setup, transport solver, figures
 results/            summary.json and each experiment's history
 geometry/, notes/   the air-void surface, the layout figure, the kill-target research</code></p>
 <p><code>scripts/voxelise15.py</code> builds the air mask, <code>scripts/mkbase.py</code> and <code>scripts/mkmesh.sh</code> build the mesh, <code>scripts/mkflow.py NAME '&lt;json config&gt;'</code> writes the flow case, <code>scripts/solve.sh NAME</code> runs it, and <code>scripts/vhp_ccs.py case/NAME TIME res/NAME</code> runs the vapour transport. <code>scripts/figs.py</code> redraws the figures, <code>scripts/export_web.py</code> the 3D data and <code>scripts/mkpage.py</code> the web page. Every experiment's configuration is in <code>results/summary.json</code>.</p>
-</main>
-</div>
+</main></div>
 <script type="module" src="viewer.js"></script>
 <script>document.addEventListener('click', e => {
   const b = e.target.closest('.see3d'); if (!b) return;
   document.getElementById('explore').scrollIntoView({behavior:'smooth', block:'start'});
   document.querySelector(`#explore button[data-c="${b.dataset.case}"]`)?.click();
 });</script>
-</body>
-</html>
+</body></html>
