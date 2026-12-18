@@ -40,8 +40,9 @@ Three findings drive it:
 
 ```
 JOURNAL.md          the full write-up: requirement, references, architecture, experiments 1-8
-docs/               the same document as a GitHub Pages site, plus the sliceable 3D view
-docs/data/          the 30 mm ppm and air-speed volumes the 3D view reads
+index.html          the web version of the journal, with the sliceable 3D view
+viewer.js, lib/     the 3D view and its copy of three.js
+data/               the 30 mm ppm and air-speed volumes the 3D view reads
 figs/               every figure - setup, airflow and H2O2 map for each experiment
 scripts/            geometry, meshing, flow setup, transport solver, figure generators
 geometry/           the air-void surface and the layout section figure

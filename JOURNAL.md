@@ -273,7 +273,7 @@ Also: **no imager fan** — the imager is served by the bay flow once the blower
 
 ```
 JOURNAL.md          this document
-docs/               the web version, with the sliceable 3D view
+index.html          the web version, with the sliceable 3D view (scripts/mkpage.py)
 figs/               three figures per experiment, plus the region map
 scripts/            voxelisation, meshing, flow setup, transport solver, figures
 results/            summary.json and each experiment's history
