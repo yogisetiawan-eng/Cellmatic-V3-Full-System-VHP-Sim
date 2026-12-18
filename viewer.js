@@ -1,34 +1,38 @@
-// Sliceable 3D view of the CCS10 chamber: H2O2 concentration or air speed on
-// three movable cut planes, with the ports and the added fans drawn in place.
+// The CCS10 chamber in 3D: H2O2 concentration or air speed, as a solid block of
+// air with a corner cut away, as three flat cuts, or as only the places that
+// miss 300 ppm. Ports, Puroxia units and fans are drawn where they sit.
 import * as THREE from './lib/three.module.min.js';
 import {OrbitControls} from './lib/OrbitControls.js';
 
 const DATA = 'data/';
-const S = 0.001;                      // millimetres -> scene units (metres)
-
-// ---------------------------------------------------------------- colour maps
-function magma(t) {                   // ppm: black -> purple -> orange -> cream
-  const c = [[0,0,4],[40,11,84],[101,21,110],[159,42,99],[212,72,66],
-             [245,125,21],[252,193,57],[252,253,191]];
-  const x = Math.max(0, Math.min(0.999, t)) * (c.length - 1), i = Math.floor(x), f = x - i;
-  return [0,1,2].map(k => c[i][k] + (c[i+1][k] - c[i][k]) * f);
-}
-function viridis(t) {                 // air speed
-  const c = [[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];
-  const x = Math.max(0, Math.min(0.999, t)) * (c.length - 1), i = Math.floor(x), f = x - i;
-  return [0,1,2].map(k => c[i][k] + (c[i+1][k] - c[i][k]) * f);
-}
-const SOLID = [205, 208, 212];        // anything that is not air
+const S = 0.001;                                   // millimetres -> scene metres
 const UNIT_COLOUR = [0xe8590c, 0x7048e8, 0x0b7285];   // Puroxia 1, 2, 3
+const ADDED = 0x12a150;                            // a fan the proposal adds
+const EXISTING = 0x1f5fa8;                         // a fan the machine already has
 const hex = c => '#' + c.toString(16).padStart(6, '0');
 
-// Which way a port faces: the chamber wall it sits on.
-function outward(p, lo, hi) {
-  const d = [[p[0] - lo[0], [-1, 0, 0]], [hi[0] - p[0], [1, 0, 0]],
-             [p[1] - lo[1], [0, -1, 0]], [hi[1] - p[1], [0, 1, 0]],
-             [p[2] - lo[2], [0, 0, -1]], [hi[2] - p[2], [0, 0, 1]]];
-  d.sort((a, b) => a[0] - b[0]);
-  return d[0][1];
+// H2O2: six steps, red below the 300 ppm requirement, green above it.
+const PPM_BANDS = [
+  [0, 100, [127, 29, 29], 'under 100'],
+  [100, 200, [198, 40, 40], '100-200'],
+  [200, 300, [239, 108, 0], '200-300'],
+  [300, 400, [156, 204, 101], '300-400'],
+  [400, 500, [67, 160, 71], '400-500'],
+  [500, 1e9, [27, 94, 32], 'over 500'],
+];
+const SPEED_BANDS = [
+  [0, 3, [49, 54, 149], 'under 3'],
+  [3, 10, [69, 117, 180], '3-10'],
+  [10, 30, [116, 173, 209], '10-30'],
+  [30, 100, [254, 224, 144], '30-100'],
+  [100, 300, [244, 109, 67], '100-300'],
+  [300, 1e9, [165, 0, 38], 'over 300'],
+];
+const SOLID = [205, 208, 212];
+
+function bandColour(bands, v) {
+  for (const b of bands) if (v < b[1]) return b[2];
+  return bands[bands.length - 1][2];
 }
 
 function makeLabel(text, colour) {
@@ -39,16 +43,25 @@ function makeLabel(text, colour) {
   c.height = f + pad * 2;
   const h = c.getContext('2d');
   h.font = `600 ${f}px -apple-system,Segoe UI,Roboto,sans-serif`;
-  h.fillStyle = 'rgba(255,255,255,.86)';
+  h.fillStyle = 'rgba(255,255,255,.88)';
   h.strokeStyle = colour; h.lineWidth = 2;
   h.beginPath(); h.roundRect(1, 1, c.width - 2, c.height - 2, 8); h.fill(); h.stroke();
   h.fillStyle = colour; h.textBaseline = 'middle';
   h.fillText(text, pad, c.height / 2 + 2);
-  const t = new THREE.CanvasTexture(c);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({map: t, depthTest: false, transparent: true}));
+  const s = new THREE.Sprite(new THREE.SpriteMaterial(
+    {map: new THREE.CanvasTexture(c), depthTest: false, transparent: true}));
   s.scale.set(c.width / 1000 * 1.05, c.height / 1000 * 1.05, 1);
   s.renderOrder = 10;
   return s;
+}
+
+// Which way a port faces: the chamber wall it sits on.
+function outward(p, lo, hi) {
+  const d = [[p[0] - lo[0], [-1, 0, 0]], [hi[0] - p[0], [1, 0, 0]],
+             [p[1] - lo[1], [0, -1, 0]], [hi[1] - p[1], [0, 1, 0]],
+             [p[2] - lo[2], [0, 0, -1]], [hi[2] - p[2], [0, 0, 1]]];
+  d.sort((a, b) => a[0] - b[0]);
+  return d[0][1];
 }
 
 class Viewer {
@@ -56,7 +69,7 @@ class Viewer {
     this.host = host;
     this.cache = new Map();
     this.field = 'ppm';
-    this.show = {x: true, y: true, z: true};
+    this.mode = 'cut';
     this.showFans = true;
     this.showLabels = true;
     this.build();
@@ -64,18 +77,22 @@ class Viewer {
 
   async start() {
     this.meta = await (await fetch(DATA + 'grid.json')).json();
-    const [nx, ny, nz] = this.meta.N;
+    [this.nx, this.ny, this.nz] = this.meta.N;
     this.air = new Uint8Array(await (await fetch(DATA + 'air.bin')).arrayBuffer());
     this.lo = this.meta.LO; this.P = this.meta.P;
-    this.hi = [this.lo[0] + nx * this.P, this.lo[1] + ny * this.P, this.lo[2] + nz * this.P];
-    this.idx = [Math.round(nx * 0.35), Math.round(ny * 0.5), Math.round(nz * 0.55)];
+    this.hi = [this.lo[0] + this.nx * this.P, this.lo[1] + this.ny * this.P,
+               this.lo[2] + this.nz * this.P];
+    this.idx = [Math.round(this.nx * 0.55), Math.round(this.ny * 0.45),
+                Math.round(this.nz * 0.45)];
+    this.airList = [];
+    for (let n = 0; n < this.air.length; n++) if (this.air[n] >= 32) this.airList.push(n);
+    this.airList = Int32Array.from(this.airList);
     this.scene3d();
     this.controlsUI();
     await this.setCase(this.meta.cases.at(-1).case);
     this.animate();
   }
 
-  // ------------------------------------------------------------- DOM scaffold
   build() {
     this.host.innerHTML = `
       <div class="v3-bar v3-cases"></div>
@@ -84,9 +101,14 @@ class Viewer {
         <div class="v3-hint">drag to turn &middot; scroll to zoom &middot; right-drag to pan</div>
       </div>
       <div class="v3-bar v3-tools">
-        <span class="v3-group v3-field">
-          <button data-f="ppm" class="on">H&#8322;O&#8322; ppm</button><button data-f="spd">air speed</button>
+        <span class="v3-group v3-mode">
+          <button data-m="cut" class="on">cut-away block</button><button data-m="slices">flat cuts</button><button data-m="fail">only below 300 ppm</button>
         </span>
+        <span class="v3-group v3-field">
+          <button data-f="ppm" class="on">H&#8322;O&#8322;</button><button data-f="spd">air speed</button>
+        </span>
+      </div>
+      <div class="v3-bar v3-tools">
         <span class="v3-group v3-sliders"></span>
         <span class="v3-group">
           <label><input type="checkbox" class="v3-fans" checked> fans, ports &amp; Puroxia</label>
@@ -110,17 +132,23 @@ class Viewer {
          <span>${a}</span>
          <input type="range" data-r="${a}" min="0" max="${this.meta.N[i] - 1}" value="${this.idx[i]}">
          <output data-o="${a}"></output></label>`).join('');
+    this.show = {x: true, y: true, z: true};
     sl.oninput = e => {
       const t = e.target;
-      if (t.dataset.r) { this.idx['xyz'.indexOf(t.dataset.r)] = +t.value; this.refresh(); }
-      if (t.dataset.s) { this.show[t.dataset.s] = t.checked; this.refresh(); }
+      if (t.dataset.r) this.idx['xyz'.indexOf(t.dataset.r)] = +t.value;
+      if (t.dataset.s) this.show[t.dataset.s] = t.checked;
+      this.refreshSoon();
+    };
+    this.host.querySelector('.v3-mode').onclick = e => {
+      if (!e.target.dataset.m) return;
+      this.mode = e.target.dataset.m;
+      this.host.querySelectorAll('.v3-mode button')
+        .forEach(b => b.classList.toggle('on', b.dataset.m === this.mode));
+      if (this.mode === 'fail') this.setField('ppm');
+      this.refresh();
     };
     this.host.querySelector('.v3-field').onclick = e => {
-      if (!e.target.dataset.f) return;
-      this.field = e.target.dataset.f;
-      this.host.querySelectorAll('.v3-field button')
-        .forEach(b => b.classList.toggle('on', b.dataset.f === this.field));
-      this.setCase(this.case);
+      if (e.target.dataset.f) this.setField(e.target.dataset.f);
     };
     this.host.querySelector('.v3-fans').onchange = e => {
       this.showFans = e.target.checked; this.fanGroup.visible = this.showFans;
@@ -133,21 +161,34 @@ class Viewer {
     this.host.querySelector('.v3-reset').onclick = () => this.resetView();
   }
 
-  // ------------------------------------------------------------- three.js set-up
+  async setField(f) {
+    this.field = f;
+    this.host.querySelectorAll('.v3-field button')
+      .forEach(b => b.classList.toggle('on', b.dataset.f === f));
+    this.vol = await this.volume(this.case, f);
+    this.legend();
+    this.refresh();
+  }
+
+  // ------------------------------------------------------------------ scene
   scene3d() {
-    const r = this.renderer = new THREE.WebGLRenderer({canvas: this.canvas, antialias: true});
-    r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer = new THREE.WebGLRenderer({canvas: this.canvas, antialias: true});
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0xf4f7fa);
+    this.scene.add(new THREE.AmbientLight(0xffffff, 1.45));
+    const k = new THREE.DirectionalLight(0xffffff, 1.1); k.position.set(-1, -1.4, 1.6);
+    this.scene.add(k);
+    const f = new THREE.DirectionalLight(0xffffff, 0.5); f.position.set(1.2, 0.8, -0.6);
+    this.scene.add(f);
+
     this.camera = new THREE.PerspectiveCamera(42, 2, 0.05, 60);
     this.camera.up.set(0, 0, 1);
     this.ctrl = new OrbitControls(this.camera, this.canvas);
     this.ctrl.enableDamping = true;
     this.mid = [0, 1, 2].map(i => (this.lo[i] + this.hi[i]) / 2 * S);
-    this.ctrl.target.set(...this.mid);
     this.resetView();
 
-    // chamber outline and cabinet partitions
     const g = new THREE.Group();
     const span = [0, 1, 2].map(i => (this.hi[i] - this.lo[i]) * S);
     const box = new THREE.LineSegments(
@@ -155,16 +196,8 @@ class Viewer {
       new THREE.LineBasicMaterial({color: 0x9aa7b4}));
     box.position.set(...this.mid);
     g.add(box);
-    for (const y of [520, 1600, 2660]) {
-      const pts = [[this.lo[0], y, this.lo[2]], [this.hi[0], y, this.lo[2]],
-                   [this.hi[0], y, this.hi[2]], [this.lo[0], y, this.hi[2]],
-                   [this.lo[0], y, this.lo[2]]].map(p => new THREE.Vector3(...p.map(v => v * S)));
-      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
-                           new THREE.LineDashedMaterial({color: 0xc3ccd6})));
-    }
     this.labelGroup = new THREE.Group();
     this.scene.add(this.labelGroup);
-    // named enclosures
     for (const [name, b] of Object.entries(this.meta.boxes)) {
       const sz = [b[3] - b[0], b[4] - b[1], b[5] - b[2]].map(v => v * S);
       const e = new THREE.LineSegments(
@@ -180,6 +213,9 @@ class Viewer {
 
     this.fanGroup = new THREE.Group();
     this.scene.add(this.fanGroup);
+    this.solid = new THREE.Mesh(new THREE.BufferGeometry(),
+      new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide}));
+    this.scene.add(this.solid);
     this.planes = {};
     for (const a of 'xyz') {
       const m = new THREE.Mesh(new THREE.BufferGeometry(),
@@ -215,7 +251,6 @@ class Viewer {
     loop();
   }
 
-  // ------------------------------------------------------------- data + planes
   async volume(cs, field) {
     const key = cs + '_' + field;
     if (!this.cache.has(key))
@@ -236,42 +271,107 @@ class Viewer {
     this.host.querySelector('.v3-note').textContent = `${c.label} — ${c.note}.`;
   }
 
+  // Raw value of a cell in the unit the legend uses.
+  value(n) {
+    const q = this.vol[n] / 255;
+    if (this.field === 'ppm') return q * this.meta.ppmMax;
+    const a = Math.log10(this.meta.spdLo), b = Math.log10(this.meta.spdHi);
+    return Math.pow(10, a + q * (b - a));
+  }
+
+  refreshSoon() {
+    if (this._pending) return;
+    this._pending = requestAnimationFrame(() => { this._pending = 0; this.refresh(); });
+  }
+
+  refresh() {
+    for (const a of 'xyz')
+      this.host.querySelector(`output[data-o="${a}"]`).textContent =
+        Math.round(this.lo['xyz'.indexOf(a)] + (this.idx['xyz'.indexOf(a)] + 0.5) * this.P) + ' mm';
+    const slices = this.mode === 'slices';
+    for (const a of 'xyz') this.planes[a].visible = slices && this.show[a];
+    this.solid.visible = !slices;
+    if (slices) this.buildPlanes(); else this.buildSolid();
+  }
+
+  // ------------------------------------------------- the solid cut-away block
+  buildSolid() {
+    const {nx, ny, nz, P} = this, L = this.lo, bands =
+      this.field === 'ppm' ? PPM_BANDS : SPEED_BANDS;
+    const [cx, cy, cz] = this.idx;
+    const failOnly = this.mode === 'fail';
+    // kept: everything except the corner the three sliders cut out
+    const keep = n => {
+      const i = n % nx, j = ((n / nx) | 0) % ny, k = (n / (nx * ny)) | 0;
+      if (failOnly) return this.value(n) < 300;
+      return !(i <= cx && j <= cy && k >= cz);
+    };
+    const inAir = n => n >= 0 && n < this.air.length && this.air[n] >= 32;
+    const pos = [], col = [], nor = [];
+    const S2 = P * S, o = [L[0] * S, L[1] * S, L[2] * S];
+    const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+    const kept = new Uint8Array(this.air.length);
+    for (const n of this.airList) if (keep(n)) kept[n] = 1;
+    for (const n of this.airList) {
+      if (!kept[n]) continue;
+      const i = n % nx, j = ((n / nx) | 0) % ny, k = (n / (nx * ny)) | 0;
+      const c = bandColour(bands, this.value(n)).map(v => v / 255);
+      for (const [dx, dy, dz] of DIRS) {
+        const ii = i + dx, jj = j + dy, kk = k + dz;
+        const m = ii + jj * nx + kk * nx * ny;
+        const inside = ii >= 0 && ii < nx && jj >= 0 && jj < ny && kk >= 0 && kk < nz
+                       && inAir(m) && kept[m];
+        if (inside) continue;
+        // the quad on this face of the cell
+        const x0 = o[0] + i * S2, y0 = o[1] + j * S2, z0 = o[2] + k * S2;
+        const x1 = x0 + S2, y1 = y0 + S2, z1 = z0 + S2;
+        let q;
+        if (dx === 1) q = [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]];
+        else if (dx === -1) q = [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]];
+        else if (dy === 1) q = [[x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]];
+        else if (dy === -1) q = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]];
+        else if (dz === 1) q = [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
+        else q = [[x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]];
+        for (const t of [0, 1, 2, 0, 2, 3]) {
+          pos.push(q[t][0], q[t][1], q[t][2]);
+          col.push(c[0], c[1], c[2]);
+          nor.push(dx, dy, dz);
+        }
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    this.solid.geometry.dispose();
+    this.solid.geometry = g;
+  }
+
+  // ------------------------------------------------------------ the flat cuts
   texture(axis) {
-    const [nx, ny, nz] = this.meta.N;
+    const {nx, ny, nz} = this;
     const i = this.idx['xyz'.indexOf(axis)];
     const [W, H] = axis === 'x' ? [ny, nz] : axis === 'y' ? [nx, nz] : [nx, ny];
     const px = new Uint8Array(W * H * 4);
-    const at = (a, b, c) => a + b * nx + c * nx * ny;     // i fastest
-    const ppm = this.field === 'ppm';
+    const at = (a, b, c) => a + b * nx + c * nx * ny;
+    const bands = this.field === 'ppm' ? PPM_BANDS : SPEED_BANDS;
     for (let v = 0; v < H; v++) for (let u = 0; u < W; u++) {
       const n = axis === 'x' ? at(i, u, v) : axis === 'y' ? at(u, i, v) : at(u, v, i);
       const o = (v * W + u) * 4;
-      let col;
-      if (this.air[n] < 32) col = SOLID;                  // mostly solid cell
-      else {
-        const t = this.vol[n] / 255;
-        col = ppm ? magma(t) : viridis(t);
-        if (ppm) {                                        // mark the 300 ppm line
-          const p = t * this.meta.ppmMax;
-          if (Math.abs(p - 300) < 9) col = [120, 230, 255];
-        }
-      }
-      px[o] = col[0]; px[o + 1] = col[1]; px[o + 2] = col[2]; px[o + 3] = 255;
+      const c = this.air[n] < 32 ? SOLID : bandColour(bands, this.value(n));
+      px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255;
     }
     const t = new THREE.DataTexture(px, W, H);
-    t.magFilter = THREE.LinearFilter;
+    t.magFilter = THREE.NearestFilter;
     t.minFilter = THREE.LinearFilter;
     t.needsUpdate = true;
     return t;
   }
 
-  refresh() {
+  buildPlanes() {
     const L = this.lo.map(v => v * S), Hh = this.hi.map(v => v * S), P = this.P * S;
     for (const a of 'xyz') {
       const m = this.planes[a];
-      m.visible = this.show[a];
-      this.host.querySelector(`output[data-o="${a}"]`).textContent =
-        Math.round(this.lo['xyz'.indexOf(a)] + (this.idx['xyz'.indexOf(a)] + 0.5) * this.P) + ' mm';
       if (!m.visible) continue;
       const at = L['xyz'.indexOf(a)] + (this.idx['xyz'.indexOf(a)] + 0.5) * P;
       let c;
@@ -290,7 +390,7 @@ class Viewer {
     }
   }
 
-  // ------------------------------------------------------------- fans, ports, units
+  // ------------------------------------------------- ports, Puroxia and fans
   drawFans() {
     this.fanGroup.clear();
     const c = this.meta.cases.find(c => c.case === this.case);
@@ -314,20 +414,21 @@ class Viewer {
     }
     (c.units || []).forEach((u, i) => this.drawUnit(u, i));
     for (const f of c.fans || []) {
-      if (!f.cells) continue;                       // a zone that caught no air cell
+      if (!f.cells) continue;
+      const col = f.existing ? EXISTING : ADDED;
       const o = new THREE.Vector3(...f.centre.map(v => v * S));
       const d = new THREE.Vector3(...f.dir).normalize();
       const len = f.size === '150 mm' ? 0.34 : 0.2;
-      const arrow = new THREE.ArrowHelper(d, o.clone().addScaledVector(d, -len / 2), len,
-                                          0x12a150, len * 0.34, len * 0.26);
-      this.fanGroup.add(arrow);
+      this.fanGroup.add(new THREE.ArrowHelper(d, o.clone().addScaledVector(d, -len / 2), len,
+                                              col, len * 0.34, len * 0.26));
       const r = f.size === '150 mm' ? 0.075 : 0.03;
       const disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.012, 20),
-                                  new THREE.MeshBasicMaterial({color: 0x12a150}));
+                                  new THREE.MeshBasicMaterial({color: col}));
       disc.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
       disc.position.copy(o).addScaledVector(d, -len / 2);
       this.fanGroup.add(disc);
-      const lab = makeLabel(f.label, '#0a6b35');
+      const lab = makeLabel(f.existing ? `${f.label} (already there)` : `${f.label} (add)`,
+                            hex(col));
       lab.position.copy(o).add(new THREE.Vector3(0, 0, r + 0.07));
       this.fanGroup.add(lab);
     }
@@ -335,23 +436,18 @@ class Viewer {
     this.fanGroup.traverse(o => { if (o.isSprite) o.visible = this.showLabels; });
   }
 
-  // One Puroxia: its cabinet, the supply hose into its IN port and the return
-  // hose out of its OUT port. The cabinet's own place on the floor is indicative;
-  // only the two ports it is connected to are part of the simulation.
   drawUnit(u, i) {
     const col = UNIT_COLOUR[i];
     const pin = this.meta.ports[u.supply].map(v => v * S);
     const pout = this.meta.ports[u['return']].map(v => v * S);
     const nin = outward(pin, this.lo.map(v => v * S), this.hi.map(v => v * S));
     const nout = outward(pout, this.lo.map(v => v * S), this.hi.map(v => v * S));
-
-    // the unit stands on the floor just outside the wall its supply port is on
     const side = (i % 2 ? 1 : -1) * 0.34;
-    const stand = [0, 1, 2].map(k => pin[k] + nin[k] * 0.6 + (k === 2 ? 0 : side * Math.abs(nin[1 - k] || 0)));
+    const stand = [0, 1, 2].map(k =>
+      pin[k] + nin[k] * 0.6 + (k === 2 ? 0 : side * Math.abs(nin[1 - k] || 0)));
     stand[2] = this.lo[2] * S + 0.3;
     const body = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.6),
-                                new THREE.MeshBasicMaterial({color: col, transparent: true,
-                                                             opacity: 0.55}));
+      new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0.55}));
     body.position.set(...stand);
     this.fanGroup.add(body);
     this.fanGroup.add(new THREE.LineSegments(
@@ -360,14 +456,11 @@ class Viewer {
     const lab = makeLabel(`Puroxia ${i + 1}`, hex(col));
     lab.position.set(stand[0], stand[1], stand[2] + 0.42);
     this.fanGroup.add(lab);
-
     const top = [stand[0], stand[1], stand[2] + 0.3];
-    this.hose(top, pin, nin, col, true);     // supply: unit -> chamber
-    this.hose(top, pout, nout, col, false);  // return: chamber -> unit
+    this.hose(top, pin, nin, col, true);
+    this.hose(top, pout, nout, col, false);
   }
 
-  // A hose from the unit to a port, bending to meet the wall square on, with an
-  // arrow at its middle for the direction the vapour travels.
   hose(from, port, n, col, into) {
     const off = [0, 1, 2].map(k => port[k] + n[k] * 0.3);
     const curve = new THREE.CatmullRomCurve3([
@@ -377,9 +470,8 @@ class Viewer {
       new THREE.Vector3(...port)]);
     this.fanGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.019, 10, false),
                                      new THREE.MeshBasicMaterial({color: col})));
-    const t = 0.55;
-    const at = curve.getPoint(t);
-    const dir = curve.getTangent(t).normalize();
+    const at = curve.getPoint(0.55);
+    const dir = curve.getTangent(0.55).normalize();
     if (!into) dir.negate();
     this.fanGroup.add(new THREE.ArrowHelper(dir, at.clone().addScaledVector(dir, -0.09),
                                             0.18, col, 0.09, 0.07));
@@ -387,17 +479,16 @@ class Viewer {
 
   legend() {
     const ppm = this.field === 'ppm';
-    const stops = [];
-    for (let i = 0; i <= 10; i++) {
-      const c = ppm ? magma(i / 10) : viridis(i / 10);
-      stops.push(`rgb(${c.map(Math.round).join(',')}) ${i * 10}%`);
-    }
-    const lo = ppm ? '0' : '1 mm/s', hi = ppm ? this.meta.ppmMax + ' ppm' : '1 m/s';
+    const bands = ppm ? PPM_BANDS : SPEED_BANDS;
+    const unit = ppm ? 'ppm H₂O₂' : 'mm/s';
+    const rows = [...bands].reverse().map(b =>
+      `<div class="v3-key"><i style="background:rgb(${b[2].join(',')})"></i>${b[3]}</div>`).join('');
     this.host.querySelector('.v3-legend').innerHTML =
-      `<div class="v3-ramp" style="background:linear-gradient(to top,${stops.join(',')})"></div>
-       <div class="v3-ticks"><span>${hi}</span><span>${lo}</span></div>
-       ${ppm ? '<div class="v3-key"><i style="background:#78e6ff"></i>300 ppm</div>' : ''}
-       <div class="v3-key"><i style="background:rgb(205,208,212)"></i>solid</div>`;
+      `<div class="v3-ltitle">${unit}</div>${rows}
+       ${ppm ? '<div class="v3-split">red = below the 300 ppm requirement</div>' : ''}
+       <div class="v3-ltitle">fans</div>
+       <div class="v3-key"><i style="background:${hex(ADDED)}"></i>added by the proposal</div>
+       <div class="v3-key"><i style="background:${hex(EXISTING)}"></i>already in the machine</div>`;
   }
 }
 

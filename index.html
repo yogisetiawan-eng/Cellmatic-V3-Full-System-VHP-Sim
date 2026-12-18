@@ -252,7 +252,8 @@ button.see3d:hover{background:var(--acc);color:#fff}
 </ul>
 <h2 id="how-to-read-the-figures">How to read the figures</h2>
 <p>Each experiment has three. The <strong>setup</strong> drawing shows the ports (magenta = supply, cyan = return, grey = plugged), each Puroxia as a coloured box with its two hoses, and every added fan as a green square with an arrow for its direction. The <strong>airflow</strong> figure shows air speed on a log scale with white streamlines. The <strong>H₂O₂</strong> figure shows concentration at 30 minutes on the same 0–600 ppm scale in every experiment, with a cyan mark at 300 ppm on the colour bar. Both are cut twice: through the instrument shelves at x = −600 mm, and through the STACK corridor at x = 0.</p>
-<p>The web version adds a <strong>3D view</strong> of the same data that can be sliced along x, y and z.</p>
+<p>In every drawing, <strong>green means a fan the proposal adds and blue a fan the machine already has</strong> — the two media-warmer rear fans.</p>
+<p>The web version adds a <strong>3D view</strong> of the same data with three ways to look at it: a solid cut-away block with one corner removed, three movable flat cuts, and a "only below 300 ppm" view that hides everything that passes and leaves the failing pockets as solid blobs. Its colours run in six steps, red and orange below 300 ppm and green above.</p>
 <h1 id="4-the-experiments">4. The experiments</h1>
 <table>
 <thead>
@@ -352,14 +353,17 @@ button.see3d:hover{background:var(--acc);color:#fff}
 </table>
 <p><em>Table 2 — mean ppm at 30 minutes. Bold is the recommendation.</em></p>
 <div class="viewer"><div class="viewer3d" id="explore"></div></div>
-<p class="hint">Drag to turn, scroll to zoom, right-drag to pan; the buttons at the top switch
-experiment and the three sliders cut the machine along x, y and z. Each Puroxia has its own colour
-&mdash; unit 1 orange, unit 2 violet &mdash; shared by its cabinet, its two hoses and the two ports
-it uses, labelled IN and OUT; grey balls are the plugged ports. Every added fan is a green disc with
-an arrow for the way it blows. Where a Puroxia stands on the floor is indicative; what the
-simulation contains is the two ports it is connected to.</p>
-<p><em>Fig. 2 &mdash; every experiment in 3D: H&#8322;O&#8322; at 30 minutes, or air speed, on three
-movable cuts.</em></p>
+<p class="hint"><b>Cut-away block</b> shows the air as a solid body with one corner removed by the
+three sliders, so you can look inside; <b>flat cuts</b> is the same data on three movable planes;
+<b>only below 300 ppm</b> hides everything that passes and leaves the failing pockets as solid
+blobs. Colour runs in six steps, <b>red and orange below the 300 ppm requirement, green above it</b>.
+Drag to turn, scroll to zoom, right-drag to pan. Each Puroxia has its own colour &mdash; unit 1
+orange, unit 2 violet &mdash; shared by its cabinet, its two hoses and the two ports it uses,
+labelled IN and OUT; grey balls are plugged ports. Fans are <b>green where the proposal adds
+them</b> and <b>blue where the machine already has them</b> (the two media-warmer rear fans). Where
+a Puroxia stands on the floor is indicative; what the simulation contains is the two ports it is
+connected to.</p>
+<p><em>Fig. 2 &mdash; every experiment in 3D: H&#8322;O&#8322; at 30 minutes, or air speed.</em></p>
 
 <h2 id="experiment-1-the-cycle-as-it-runs-now">Experiment 1 — the cycle as it runs now <button class="see3d" data-case="A">see in 3D</button></h2>
 <p><strong>Setup.</strong> One Puroxia, supply <code>STL_lo</code>, return <code>STR_hi</code>, blower 10 m³/h, 0.7 mL/min for 3000 s then 0.5 mL/min. No added fans.</p>
@@ -678,9 +682,25 @@ movable cuts.</em></p>
 <td>2.5 m/s</td>
 <td>24 m³/h</td>
 </tr>
+<tr>
+<td><em>MW1 rear fan</em></td>
+<td><em>60 mm</em></td>
+<td><em>(−599, 1783, 540)</em></td>
+<td><em>+x, into MW1</em></td>
+<td><em>already in the machine</em></td>
+<td><em>16 m³/h</em></td>
+</tr>
+<tr>
+<td><em>MW2 rear fan</em></td>
+<td><em>60 mm</em></td>
+<td><em>(−599, 1970, 540)</em></td>
+<td><em>+x, into MW2</em></td>
+<td><em>already in the machine</em></td>
+<td><em>16 m³/h</em></td>
+</tr>
 </tbody>
 </table>
-<p><em>Table 3 — every added fan. The centre is the middle of the fan's cell zone in model coordinates; "blows towards" is the direction the air leaves it.</em></p>
+<p><em>Table 3 — the six fans to add, and in italics the two the machine already has. The centre is the middle of the fan's cell zone in model coordinates; "blows towards" is the direction the air leaves it.</em></p>
 <p>Also: <strong>no imager fan</strong> — the imager is served by the bay flow once the blower is open, and a fan there makes it worse. Keep the MW1 and MW2 rear fans running. STACK, RX and FLO instrument fans stay off and sealed, as in the present procedure.</p>
 <h1 id="7-what-is-still-below-300-ppm">7. What is still below 300 ppm</h1>
 <table>

@@ -86,7 +86,9 @@ All STACK, IS RX and IS FLO fans off, the waste storage opening sealed, the FLO 
 
 Each experiment has three. The **setup** drawing shows the ports (magenta = supply, cyan = return, grey = plugged), each Puroxia as a coloured box with its two hoses, and every added fan as a green square with an arrow for its direction. The **airflow** figure shows air speed on a log scale with white streamlines. The **H₂O₂** figure shows concentration at 30 minutes on the same 0–600 ppm scale in every experiment, with a cyan mark at 300 ppm on the colour bar. Both are cut twice: through the instrument shelves at x = −600 mm, and through the STACK corridor at x = 0.
 
-The web version adds a **3D view** of the same data that can be sliced along x, y and z.
+In every drawing, **green means a fan the proposal adds and blue a fan the machine already has** — the two media-warmer rear fans.
+
+The web version adds a **3D view** of the same data with three ways to look at it: a solid cut-away block with one corner removed, three movable flat cuts, and a "only below 300 ppm" view that hides everything that passes and leaves the failing pockets as solid blobs. Its colours run in six steps, red and orange below 300 ppm and green above.
 
 ## 4. The experiments
 
@@ -248,8 +250,10 @@ Condensate 41 g over the chamber's 52 m², and the two Puroxia sensors read 473 
 | RX bay fan | 150 mm | (−300, 2460, −190) | −x, corridor into the RX bay | 3.0 m/s | 156 m³/h |
 | FLO feed fan | 60 mm | (−965, 1070, 42) | +x, into the FLO backpack opening | 2.5 m/s | 24 m³/h |
 | RX feed fan | 60 mm | (−650, 2260, −122) | +x, into the RX front slot | 2.5 m/s | 24 m³/h |
+| *MW1 rear fan* | *60 mm* | *(−599, 1783, 540)* | *+x, into MW1* | *already in the machine* | *16 m³/h* |
+| *MW2 rear fan* | *60 mm* | *(−599, 1970, 540)* | *+x, into MW2* | *already in the machine* | *16 m³/h* |
 
-*Table 3 — every added fan. The centre is the middle of the fan's cell zone in model coordinates; "blows towards" is the direction the air leaves it.*
+*Table 3 — the six fans to add, and in italics the two the machine already has. The centre is the middle of the fan's cell zone in model coordinates; "blows towards" is the direction the air leaves it.*
 
 Also: **no imager fan** — the imager is served by the bay flow once the blower is open, and a fan there makes it worse. Keep the MW1 and MW2 rear fans running. STACK, RX and FLO instrument fans stay off and sealed, as in the present procedure.
 

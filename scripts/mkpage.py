@@ -55,14 +55,17 @@ button.see3d:hover{background:var(--acc);color:#fff}
 """
 
 VIEWER = """<div class="viewer"><div class="viewer3d" id="explore"></div></div>
-<p class="hint">Drag to turn, scroll to zoom, right-drag to pan; the buttons at the top switch
-experiment and the three sliders cut the machine along x, y and z. Each Puroxia has its own colour
-&mdash; unit 1 orange, unit 2 violet &mdash; shared by its cabinet, its two hoses and the two ports
-it uses, labelled IN and OUT; grey balls are the plugged ports. Every added fan is a green disc with
-an arrow for the way it blows. Where a Puroxia stands on the floor is indicative; what the
-simulation contains is the two ports it is connected to.</p>
-<p><em>Fig. 2 &mdash; every experiment in 3D: H&#8322;O&#8322; at 30 minutes, or air speed, on three
-movable cuts.</em></p>"""
+<p class="hint"><b>Cut-away block</b> shows the air as a solid body with one corner removed by the
+three sliders, so you can look inside; <b>flat cuts</b> is the same data on three movable planes;
+<b>only below 300 ppm</b> hides everything that passes and leaves the failing pockets as solid
+blobs. Colour runs in six steps, <b>red and orange below the 300 ppm requirement, green above it</b>.
+Drag to turn, scroll to zoom, right-drag to pan. Each Puroxia has its own colour &mdash; unit 1
+orange, unit 2 violet &mdash; shared by its cabinet, its two hoses and the two ports it uses,
+labelled IN and OUT; grey balls are plugged ports. Fans are <b>green where the proposal adds
+them</b> and <b>blue where the machine already has them</b> (the two media-warmer rear fans). Where
+a Puroxia stands on the floor is indicative; what the simulation contains is the two ports it is
+connected to.</p>
+<p><em>Fig. 2 &mdash; every experiment in 3D: H&#8322;O&#8322; at 30 minutes, or air speed.</em></p>"""
 
 CASES = ["A", "B", "F1", "F2", "F3", "F4", "F5", "F6"]
 

@@ -26,7 +26,46 @@
      "Q_m3h": 10.0
     }
    ],
-   "fans": []
+   "fans": [
+    {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    }
+   ]
   },
   {
    "case": "B",
@@ -39,7 +78,46 @@
      "Q_m3h": 10.0
     }
    ],
-   "fans": []
+   "fans": [
+    {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    }
+   ]
   },
   {
    "case": "F1",
@@ -59,9 +137,48 @@
    ],
    "fans": [
     {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
      "name": "corA",
      "label": "Corridor fan 1",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       -340.0,
@@ -80,6 +197,7 @@
      "name": "corB",
      "label": "Corridor fan 2",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       3560.0,
@@ -98,6 +216,7 @@
      "name": "bayF",
      "label": "FLO bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       1510.0,
@@ -116,6 +235,7 @@
      "name": "bayR",
      "label": "RX bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       2460.0,
@@ -150,9 +270,48 @@
    ],
    "fans": [
     {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
      "name": "corA",
      "label": "Corridor fan 1",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       -340.0,
@@ -171,6 +330,7 @@
      "name": "corB",
      "label": "Corridor fan 2",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       3560.0,
@@ -189,6 +349,7 @@
      "name": "bayF",
      "label": "FLO bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       1510.0,
@@ -207,6 +368,7 @@
      "name": "bayR",
      "label": "RX bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       2460.0,
@@ -241,9 +403,48 @@
    ],
    "fans": [
     {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
      "name": "corA",
      "label": "Corridor fan 1",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       -340.0,
@@ -262,6 +463,7 @@
      "name": "corB",
      "label": "Corridor fan 2",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       3560.0,
@@ -280,6 +482,7 @@
      "name": "bayF",
      "label": "FLO bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       1510.0,
@@ -298,6 +501,7 @@
      "name": "bayR",
      "label": "RX bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       2460.0,
@@ -316,6 +520,7 @@
      "name": "imgF",
      "label": "Imager feed fan",
      "size": "60 mm",
+     "existing": false,
      "centre": [
       -930.0,
       2280.0,
@@ -334,6 +539,7 @@
      "name": "floF",
      "label": "FLO feed fan",
      "size": "60 mm",
+     "existing": false,
      "centre": [
       -965.0,
       1070.0,
@@ -368,9 +574,48 @@
    ],
    "fans": [
     {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
      "name": "corA",
      "label": "Corridor fan 1",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       -340.0,
@@ -389,6 +634,7 @@
      "name": "corB",
      "label": "Corridor fan 2",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       3560.0,
@@ -407,6 +653,7 @@
      "name": "bayF",
      "label": "FLO bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       1510.0,
@@ -425,6 +672,7 @@
      "name": "bayR",
      "label": "RX bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       2460.0,
@@ -443,6 +691,7 @@
      "name": "rxF",
      "label": "RX feed fan",
      "size": "60 mm",
+     "existing": false,
      "centre": [
       -650.0,
       2260.0,
@@ -461,6 +710,7 @@
      "name": "floF",
      "label": "FLO feed fan",
      "size": "60 mm",
+     "existing": false,
      "centre": [
       -965.0,
       1070.0,
@@ -495,9 +745,48 @@
    ],
    "fans": [
     {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
      "name": "corA",
      "label": "Corridor fan 1",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       -340.0,
@@ -516,6 +805,7 @@
      "name": "corB",
      "label": "Corridor fan 2",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       3560.0,
@@ -534,6 +824,7 @@
      "name": "bayF",
      "label": "FLO bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       1510.0,
@@ -552,6 +843,7 @@
      "name": "bayR",
      "label": "RX bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       2460.0,
@@ -570,6 +862,7 @@
      "name": "imgF",
      "label": "Imager feed fan",
      "size": "60 mm",
+     "existing": false,
      "centre": [
       -930.0,
       2280.0,
@@ -588,6 +881,7 @@
      "name": "rxF",
      "label": "RX feed fan",
      "size": "60 mm",
+     "existing": false,
      "centre": [
       -650.0,
       2260.0,
@@ -606,6 +900,7 @@
      "name": "floF",
      "label": "FLO feed fan",
      "size": "60 mm",
+     "existing": false,
      "centre": [
       -965.0,
       1070.0,
@@ -624,6 +919,7 @@
      "name": "slotF",
      "label": "Blind-slot fan",
      "size": "60 mm",
+     "existing": false,
      "centre": [
       -780.0,
       1730.0,
@@ -658,9 +954,48 @@
    ],
    "fans": [
     {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
      "name": "corA",
      "label": "Corridor fan 1",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       -340.0,
@@ -679,6 +1014,7 @@
      "name": "corB",
      "label": "Corridor fan 2",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       0.0,
       3560.0,
@@ -697,6 +1033,7 @@
      "name": "bayF",
      "label": "FLO bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       1510.0,
@@ -715,6 +1052,7 @@
      "name": "bayR",
      "label": "RX bay fan",
      "size": "150 mm",
+     "existing": false,
      "centre": [
       -300.0,
       2460.0,
@@ -733,6 +1071,7 @@
      "name": "rxF",
      "label": "RX feed fan",
      "size": "60 mm",
+     "existing": false,
      "centre": [
       -650.0,
       2260.0,
@@ -751,6 +1090,7 @@
      "name": "floF",
      "label": "FLO feed fan",
      "size": "60 mm",
+     "existing": false,
      "centre": [
       -965.0,
       1070.0,
