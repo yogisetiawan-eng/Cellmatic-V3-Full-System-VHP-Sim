@@ -42,6 +42,32 @@ def figblock(m):
 
 body = re.sub(r'<p>(?:\s*' + IMG + r')+\s*</p>', figblock, body)
 
+VIEWER = """
+<div class="viewer3d" id="explore"></div>
+<p class="caption"><em>Fig. 2 &mdash; the same results in 3D. Pick an experiment, drag to turn,
+scroll to zoom, and move the three sliders to cut through the machine. Each Puroxia has its own
+colour &mdash; unit 1 orange, unit 2 violet &mdash; shared by its cabinet, its two hoses and the two
+ports it uses, labelled IN and OUT; grey balls are the plugged ports. Every added fan is a green
+disc with an arrow for the way it blows. Where each Puroxia stands on the floor is indicative; what
+the simulation contains is the two ports it is connected to.</em></p>
+"""
+body = body.replace("<!--VIEWER-->", VIEWER)
+
+# A small button on each experiment heading that loads that case into the 3D view.
+CASES = ["A", "B", "F1", "F2", "F3", "F4", "F5", "F6"]
+def expbtn(m):
+    n = int(m.group("n"))
+    return (m.group(0)[:-5] +
+            f' <button class="see3d" data-case="{CASES[n-1]}">see in 3D</button></h3>')
+body = re.sub(r'<h3 id="[^"]*">Experiment (?P<n>\d+)[^<]*</h3>', expbtn, body)
+
+# Numbered captions under the figures of each experiment.
+counter = [2]
+def numbered(m):
+    counter[0] += 1
+    return m.group(0).replace("<figcaption>", f"<figcaption>Fig. {counter[0]} &mdash; ", 1)
+body = re.sub(r'<div class="figrow">.*?</div>', numbered, body, flags=re.S)
+
 # Side navigation from the level-2 headings.
 nav = "\n".join(
     '<a href="#%s">%s</a>' % (i, html.escape(re.sub(r"<[^>]+>", "", t)))
@@ -81,6 +107,10 @@ blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--warn);bac
 figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
 figure img{width:100%;height:auto;display:block;border-radius:6px}
 figcaption{font-size:13px;color:var(--mut);padding:8px 4px 2px}
+p.caption{font-size:13px;color:var(--mut);margin:-6px 0 22px}
+button.see3d{font:inherit;font-size:12px;vertical-align:middle;margin-left:10px;padding:2px 9px;
+ border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:20px;cursor:pointer}
+button.see3d:hover{background:var(--accent);color:#fff}
 .figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:14px;margin:18px 0}
 .figrow figure{margin:0}
 @media(max-width:900px){.wrap{grid-template-columns:1fr;gap:0}nav{position:static;max-height:none;
@@ -91,6 +121,8 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(
     "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
     "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
+    "<link rel=\"stylesheet\" href=\"viewer.css\">\n"
+    "<script type=\"importmap\">{\"imports\":{\"three\":\"./lib/three.module.min.js\"}}</script>\n"
     "<title>%s</title>\n<style>%s</style>\n</head>\n<body>\n"
     "<header class=\"top\"><div class=\"in\"><h1>%s</h1>\n"
     "<p>Hydrogen peroxide vapour through the whole CCS10 \u2014 all four cabinets, the Instrument "
@@ -98,7 +130,13 @@ OUT.write_text(
     "<div class=\"meta\">Eight simulated experiments. Every number comes from a run in "
     "<a href=\"https://github.com/yogisetiawan-eng/Cellmatic-V3-Full-System-VHP-Sim\">this "
     "repository</a>; nothing is illustrative.</div></div></header>\n"
-    "<div class=\"wrap\">\n<nav>%s</nav>\n<main>\n%s\n</main>\n</div>\n</body>\n</html>\n"
+    "<div class=\"wrap\">\n<nav>%s</nav>\n<main>\n%s\n</main>\n</div>\n"
+    "<script type=\"module\" src=\"viewer.js\"></script>\n"
+    "<script>document.addEventListener('click', e => {\n"
+    "  const b = e.target.closest('.see3d'); if (!b) return;\n"
+    "  document.getElementById('explore').scrollIntoView({behavior:'smooth', block:'start'});\n"
+    "  document.querySelector(`#explore button[data-c=\"${b.dataset.case}\"]`)?.click();\n"
+    "});</script>\n</body>\n</html>\n"
     % (html.escape(title), CSS, html.escape(title), nav, body),
     encoding="utf-8")
 print("wrote", OUT, OUT.stat().st_size, "bytes")

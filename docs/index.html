@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="viewer.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <title>Cellmatic V3 (CCS10) full-system VHP simulation</title>
 <style>
 :root{--ink:#16202c;--mut:#5d6b7a;--line:#dde3ea;--bg:#fbfcfd;--card:#fff;--accent:#257de0;--warn:#b4530a}
@@ -38,6 +40,10 @@ blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--warn);bac
 figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
 figure img{width:100%;height:auto;display:block;border-radius:6px}
 figcaption{font-size:13px;color:var(--mut);padding:8px 4px 2px}
+p.caption{font-size:13px;color:var(--mut);margin:-6px 0 22px}
+button.see3d{font:inherit;font-size:12px;vertical-align:middle;margin-left:10px;padding:2px 9px;
+ border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:20px;cursor:pointer}
+button.see3d:hover{background:var(--accent);color:#fff}
 .figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:14px;margin:18px 0}
 .figrow figure{margin:0}
 @media(max-width:900px){.wrap{grid-template-columns:1fr;gap:0}nav{position:static;max-height:none;
@@ -49,70 +55,94 @@ figcaption{font-size:13px;color:var(--mut);padding:8px 4px 2px}
 <p>Hydrogen peroxide vapour through the whole CCS10 — all four cabinets, the Instrument Shelf FLO and the Instrument Shelf RX — sterilised as one open chamber.</p>
 <div class="meta">Eight simulated experiments. Every number comes from a run in <a href="https://github.com/yogisetiawan-eng/Cellmatic-V3-Full-System-VHP-Sim">this repository</a>; nothing is illustrative.</div></div></header>
 <div class="wrap">
-<nav><a href="#1-the-requirement">1. The requirement</a>
-<a href="#2-what-the-machine-does-today">2. What the machine does today</a>
-<a href="#3-simulation-architecture">3. Simulation architecture</a>
+<nav><a href="#1-what-has-to-be-achieved">1. What has to be achieved</a>
+<a href="#2-the-machine">2. The machine</a>
+<a href="#3-how-the-simulation-works">3. How the simulation works</a>
 <a href="#4-the-experiments">4. The experiments</a>
-<a href="#5-why-the-machine-fails-today-in-three-sentences">5. Why the machine fails today, in three sentences</a>
-<a href="#6-recommended-configuration">6. Recommended configuration</a>
+<a href="#5-why-it-fails-today-and-what-fixed-it">5. Why it fails today, and what fixed it</a>
+<a href="#6-the-recommended-setup">6. The recommended setup</a>
 <a href="#7-what-is-still-below-300-ppm">7. What is still below 300 ppm</a>
-<a href="#8-what-to-verify-on-the-real-machine">8. What to verify on the real machine</a>
-<a href="#9-repository-layout">9. Repository layout</a></nav>
+<a href="#8-what-to-check-on-the-real-machine">8. What to check on the real machine</a>
+<a href="#9-reproducing-it">9. Reproducing it</a></nav>
 <main>
-<p>How hydrogen peroxide vapour spreads through the whole CCS10 when all four cabinets are sterilised as one chamber, which places it fails to reach, and what to change so that it reaches them.</p>
-<p>Written for a reader who has not run a CFD code. Every number comes from a simulation in this repository; nothing is illustrative.</p>
-<p>Last updated 18 December 2026.</p>
-<hr />
-<h2 id="1-the-requirement">1. The requirement</h2>
-<p><strong>Every part of the enclosure, including the inside of every instrument, must hold at least 300 ppm of hydrogen peroxide vapour for at least 90 minutes of dwell.</strong> That is a dose of about 22,500 ppm·min per location.</p>
-<p>Where that comes from:</p>
-<ul>
-<li>The EPA label for STERIS Vaprox hydrogen peroxide sterilant grants its sterilant, sporicide, bactericide, virucide and fungicide claims at <strong>at least 250 ppm for 90 minutes</strong>, or <strong>at least 400 ppm for 30 minutes</strong>, in a sealed enclosure (<a href="https://www3.epa.gov/pesticides/chem_search/ppls/058779-00004-20060925.pdf">EPA Reg. No. 58779-4</a>). 300 ppm for 90 minutes sits above the first of those with margin.</li>
-<li>The biological indicator used in the CCS10 tests, Bionova BT96, carries about 1.3 × 10⁶ <em>Geobacillus stearothermophilus</em> ATCC 7953 spores with a D-value of 1.47 minutes at 2 mg/L H₂O₂ and 50 °C (<a href="https://www.terragene.com/wp-content/uploads/COA-BT96.05-A50508_.pdf">certificate</a>). Its kill time at those conditions is about 15 minutes. 2 mg/L is roughly 1,400–1,600 ppm, so at 300 ppm and 25 °C the same kill takes far longer — on the order of an hour. That last step is an extrapolation from the concentration ratio, not a measured value.</li>
-<li>Humidity and a thin, invisible film of condensation both speed the kill up, and short kill times depend on that film (<a href="https://doi.org/10.1007/s12247-008-9027-1">Unger-Bimczok et al. 2008</a>, abstract only).</li>
-<li>Narrow cavities are the hard case: an entrance gap below about 6 mm, or a depth beyond about 30 mm, needs roughly 800 ppm and a longer cycle (<a href="https://doi.org/10.1007/s12247-011-9097-3">Unger-Bimczok et al. 2011</a>, abstract only). This matters for the module interiors and for the blind slot described in section 3.</li>
-</ul>
-<p>A note on the indicator: BT96 is built for STERRAD and V-PRO style sterilisers running at 2 mg/L and 50 °C, which is much harsher than a room-temperature 300 ppm cabinet cycle. That mismatch is a plausible reason why strips and BIs have disagreed in the CCS10 tests. An indicator intended for room decontamination would be a better match.</p>
-<h2 id="2-what-the-machine-does-today">2. What the machine does today</h2>
-<p>From the test plan document, "Integrated VHP" section: during a VHP cycle all STACK frame fans and all IS RX and IS FLO fans are switched off, the waste storage opening is sealed with its cover, and the FLO itself keeps running under negative pressure with its exhaust on the backpack HEPA. Eight ports are available, two on IS RX, two on IS FLO and four on the STACK frame, each a 31 mm through-hole that can serve as an inlet or an outlet.</p>
-<p>Past single-module results in the same document:</p>
+<p><em>Research journal · rev 2 · 18 December 2026</em></p>
 <table>
 <thead>
 <tr>
-<th>Module</th>
-<th>Outcome</th>
-<th>Note recorded</th>
+<th>Item</th>
+<th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>STACK frame (4 cabinets)</td>
-<td>pass</td>
-<td>40% RH, 1.5 mL/min × 3600 s then 1.0 mL/min × 5400 s</td>
+<td>Machine</td>
+<td>CCS10, all four STACK cabinets plus Instrument Shelf FLO and Instrument Shelf RX, sterilised as one open chamber</td>
 </tr>
 <tr>
-<td>Labware storage</td>
-<td>pass with a note</td>
-<td>condensation inside the chamber</td>
+<td>Model</td>
+<td><code>Dummy CCS10.step</code> (Onshape doc <code>143ebd8d633a9f149274f47c</code>), air void 5.108 m³</td>
 </tr>
 <tr>
-<td>Instrument Shelf FLO</td>
-<td>fail, twice</td>
-<td>"the inlet and outlet position is blocked by FLO"</td>
+<td>Requirement</td>
+<td>≥ 300 ppm H₂O₂ everywhere, held ≥ 90 min</td>
 </tr>
 <tr>
-<td>Instrument Shelf RX</td>
-<td>fail, then pass with extra tubing</td>
-<td>imager and media warmer under-exposed on the first try</td>
+<td>Method</td>
+<td>OpenFOAM steady airflow at 15 mm, then an H₂O₂ + water transport solver on that airflow</td>
+</tr>
+<tr>
+<td>Experiments</td>
+<td>8, each one change from the last</td>
+</tr>
+<tr>
+<td>Answer</td>
+<td>2 Puroxia units with their blowers opened to 50 m³/h, four 150 mm circulation fans and two 60 mm feed fans. Open chamber 466 ppm, every instrument above 300</td>
+</tr>
+<tr>
+<td>Today's cycle</td>
+<td>one unit, 10 m³/h: the whole machine settles at 183 ppm and stays there</td>
+</tr>
+<tr>
+<td>Code and data</td>
+<td><a href="scripts/"><code>scripts/</code></a>, <a href="results/"><code>results/</code></a>, <a href="https://yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim/">web version with the 3D view</a></td>
 </tr>
 </tbody>
 </table>
-<p>The simulation reproduces exactly this split, and section 5 explains why.</p>
-<h2 id="3-simulation-architecture">3. Simulation architecture</h2>
-<h3 id="31-geometry">3.1 Geometry</h3>
-<p>Built from <code>Dummy CCS10.step</code> (Onshape export). The air inside the machine is the model: 4.8 m³ in the CAD as drawn, 5.1 m³ after the instrument interiors are opened up. It is one connected volume; nothing is fully sealed.</p>
-<p>Axes, in millimetres: <strong>y</strong> runs along the four cabinets (−559 to 3759, partitions near 520, 1600 and 2660), <strong>x</strong> is depth (the STACK corridor is x −210…+220, the instrument bays reach back to x −1010), <strong>z</strong> is height (−1074 to 1074).</p>
+<hr />
+<h2 id="1-what-has-to-be-achieved">1. What has to be achieved</h2>
+<p><strong>Every part of the chamber, inside the instruments included, must hold at least 300 ppm of H₂O₂ for at least 90 minutes.</strong> That is roughly 22,500 ppm·min at every point.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www3.epa.gov/pesticides/chem_search/ppls/058779-00004-20060925.pdf">EPA Reg. No. 58779-4</a>, the Vaprox label</td>
+<td>sterilant and sporicide claims at ≥ 250 ppm for 90 min, or ≥ 400 ppm for 30 min</td>
+</tr>
+<tr>
+<td><a href="https://www.terragene.com/wp-content/uploads/COA-BT96.05-A50508_.pdf">Bionova BT96 certificate</a></td>
+<td>1.3 × 10⁶ <em>G. stearothermophilus</em> ATCC 7953, D = 1.47 min at 2 mg/L and 50 °C</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s12247-008-9027-1">Unger-Bimczok 2008</a> (abstract only)</td>
+<td>humidity and a thin condensation film speed the kill up</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s12247-011-9097-3">Unger-Bimczok 2011</a> (abstract only)</td>
+<td>a gap under ~6 mm or a cavity deeper than ~30 mm needs about 800 ppm and a longer cycle</td>
+</tr>
+</tbody>
+</table>
+<p>300 ppm for 90 min sits above the EPA label with margin, so it is the target used throughout.</p>
+<p><strong>A warning about the indicator.</strong> BT96 is made for STERRAD and V-PRO cycles at 2 mg/L (about 1,500 ppm) and 50 °C — five times the concentration and twice the temperature of this cycle. At 300 ppm and 25 °C the same kill takes on the order of an hour rather than 15 minutes. That mismatch is a likely reason why strips and BIs have disagreed in the CCS10 tests, and an indicator meant for room decontamination would be a better match.</p>
+<h2 id="2-the-machine">2. The machine</h2>
+<p>The chamber is one connected volume of 5.108 m³. Coordinates are the model's own, in millimetres: <strong>y</strong> runs along the four cabinets, <strong>x</strong> is depth (0 at the corridor centre, negative towards the instrument shelves), <strong>z</strong> is height.</p>
 <figure><a href="figs/regions.png"><img src="figs/regions.png" alt="Named regions" loading="lazy"></a><figcaption>Named regions</figcaption></figure>
+<p><em>Fig. 1 — the regions used throughout this journal, and where they sit in the machine.</em></p>
 <table>
 <thead>
 <tr>
@@ -123,304 +153,373 @@ figcaption{font-size:13px;color:var(--mut);padding:8px 4px 2px}
 </thead>
 <tbody>
 <tr>
-<td>STACK corridor</td>
-<td>3.41 m³</td>
-<td>the robot-arm corridor, 4.3 m long, continuous through all four cabinets; 70% of the air</td>
+<td>Open chamber</td>
+<td>4,733 L</td>
+<td>the STACK corridor, both bays, the plenums — everything not inside an instrument</td>
 </tr>
 <tr>
-<td>top and bottom plenums</td>
-<td>0.35 m³</td>
-<td>thin ducts running the full length above and below the corridor</td>
-</tr>
-<tr>
-<td>IS FLO bay</td>
-<td>0.50 m³</td>
-<td>cabinet 2, sticks 800 mm back from the corridor</td>
-</tr>
-<tr>
-<td>IS RX bay</td>
-<td>0.53 m³</td>
-<td>cabinet 3, same depth</td>
-</tr>
-<tr>
-<td>inside FLO</td>
+<td>Inside FLO</td>
 <td>270 L</td>
-<td>one large enclosure with a front inlet and a backpack exhaust</td>
+<td>Instrument Shelf FLO, fed through its front inlet and the backpack HEPA opening</td>
 </tr>
 <tr>
-<td>inside IMAGER</td>
+<td>Inside imager</td>
 <td>37 L</td>
-<td>rear slot, front gaps, top vents</td>
+<td>fed through a rear slot, front gaps and a small top opening</td>
 </tr>
 <tr>
-<td>inside RX</td>
+<td>Inside RX</td>
 <td>10 L</td>
-<td>front slot</td>
+<td>fed through the front slot</td>
 </tr>
 <tr>
-<td>inside MW1, MW2</td>
-<td>1.9 and 2.2 L</td>
-<td>each with its own fan</td>
+<td>MW1, MW2</td>
+<td>1.9 L, 2.2 L</td>
+<td>media warmers, each with its own rear fan</td>
 </tr>
 <tr>
 <td>Incubator Side Chamber</td>
 <td>43 L</td>
-<td>three stacked compartments beside the FLO partition on the cabinet 1 side</td>
+<td>the three-shelf pocket beside the FLO partition, cabinet 1 side</td>
 </tr>
 <tr>
 <td>RX blind slot</td>
 <td>9 L</td>
-<td>a 30 mm vertical gap at y ≈ 1650, open only at the top</td>
+<td>a 30 mm vertical gap, 600 mm deep, open only at its top</td>
 </tr>
 </tbody>
 </table>
-<p>Modules are identified by the text embossed on the model (FLO, MW1, MW2, FAN, IMAGER, DISLODGER, RX). The block in front of the imager and the block beside the RX are shuffling decks; the box beside the RX is the source drawer and is excluded from the assessment.</p>
-<h3 id="32-the-eight-ports-as-found-in-the-cad">3.2 The eight ports, as found in the CAD</h3>
+<h3 id="the-eight-ports">The eight ports</h3>
+<p>All eight are 31 mm through-holes and any of them can be a supply or a return.</p>
 <table>
 <thead>
 <tr>
-<th>Name used here</th>
-<th>Wall</th>
-<th>y (mm)</th>
-<th>z (mm)</th>
+<th>Port</th>
+<th>Where</th>
+<th>Position (x, y, z)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>FLO_lo</code></td>
-<td>IS FLO side wall</td>
-<td>716</td>
-<td>−321</td>
+<td>FLO bay wall, low</td>
+<td>−1001, 716, −321</td>
 </tr>
 <tr>
 <td><code>FLO_hi</code></td>
-<td>IS FLO side wall</td>
-<td>716</td>
-<td>409</td>
+<td>FLO bay wall, high</td>
+<td>−1001, 716, 409</td>
 </tr>
 <tr>
 <td><code>RX_lo</code></td>
-<td>IS RX side wall</td>
-<td>2519</td>
-<td>−321</td>
+<td>RX bay wall, low</td>
+<td>−1001, 2519, −321</td>
 </tr>
 <tr>
 <td><code>RX_hi</code></td>
-<td>IS RX side wall</td>
-<td>2519</td>
-<td>631</td>
+<td>RX bay wall, high</td>
+<td>−1001, 2519, 631</td>
 </tr>
 <tr>
-<td><code>STL_lo</code>, <code>STL_hi</code></td>
-<td>left end wall</td>
-<td>−559</td>
-<td>−928, +928</td>
+<td><code>STL_lo</code></td>
+<td>left end wall, low</td>
+<td>0, −559, −928</td>
 </tr>
 <tr>
-<td><code>STR_lo</code>, <code>STR_hi</code></td>
-<td>right end wall</td>
-<td>3759</td>
-<td>−928, +928</td>
+<td><code>STL_hi</code></td>
+<td>left end wall, high</td>
+<td>0, −559, 928</td>
+</tr>
+<tr>
+<td><code>STR_lo</code></td>
+<td>right end wall, low</td>
+<td>0, 3761, −928</td>
+</tr>
+<tr>
+<td><code>STR_hi</code></td>
+<td>right end wall, high</td>
+<td>0, 3761, 928</td>
 </tr>
 </tbody>
 </table>
-<p>All 31 mm. Any can be a supply or a return, and unused ones are plugged.</p>
-<h3 id="33-mesh-and-solver">3.3 Mesh and solver</h3>
-<ul>
-<li>15 mm cubic voxels, <strong>1,513,523 fluid cells</strong>. Internal surface area 52.3 m², which turns out to be the number that governs everything.</li>
-<li>Airflow: OpenFOAM v1912 <code>simpleFoam</code>, steady RANS, k-ω SST, solved once per hardware configuration (about 40 minutes on four cores).</li>
-<li>Vapour: a purpose-written transport solver (<code>scripts/vhp_ccs.py</code>) running on the frozen flow field. It carries hydrogen peroxide and water separately, with turbulent diffusion from the flow solution, a first-order decomposition sink on every wall, condensation wherever the combined relative saturation exceeds 1, and one independent injection controller per Puroxia unit, each reading the vapour at its own return port and honouring the RH and ppm cut-outs. 5-second steps, 30 simulated minutes, about 45 minutes of wall time.</li>
-<li>Fans, both the built-in MW fans and any added fan, are modelled as a small box of cells where the velocity is fixed in a chosen direction. This sets the flow a fan drives; it does not model the blade or the fan curve.</li>
-</ul>
-<h3 id="34-assumptions-stated-plainly">3.4 Assumptions, stated plainly</h3>
+<h3 id="what-the-test-plan-says-the-machine-does-today">What the test plan says the machine does today</h3>
+<p>All STACK, IS RX and IS FLO fans off, the waste storage opening sealed, the FLO still running under negative pressure with its exhaust on the backpack HEPA. Past single-module tests: STACK frame passed, Instrument Shelf FLO failed twice ("inlet and outlet position is blocked by FLO"), Instrument Shelf RX failed and then passed only with extra tubing.</p>
+<h2 id="3-how-the-simulation-works">3. How the simulation works</h2>
 <ol>
-<li><strong>The wall-loss coefficient is assumed</strong>, k_w = 5 × 10⁻⁴ m/s, and has never been calibrated against a measurement. Comparisons between experiments are solid. Absolute ppm is not: if the real surfaces consume vapour faster, every number here is optimistic by the same factor.</li>
-<li><strong>The module openings are assumed.</strong> The dummy CAD draws the instruments as solid blocks with no vents, so each was hollowed and given openings taken from the earlier IS RX study: FLO front inlet 99 cm² and backpack 225 cm²; imager rear slot 225 cm², front gap 90 cm², top 60 cm²; MW fan hole 36 cm² and front gap 30 cm²; RX front slot 36 cm². Every interior number is conditional on these.</li>
-<li><strong>The model is isothermal.</strong> No buoyancy, no hot vaporiser plume, no cold surfaces. Vapour does not sink because it is heavy; the gradients in these results come from loss per pass, not from density.</li>
-<li><strong>The Puroxia supply hose is treated as lossless.</strong> A real unheated hose condenses vapour inside it.</li>
-<li>The FLO's own 0.5 sccm exhaust is negligible next to everything else and is not modelled separately; the FLO interior is instead connected through its front inlet and backpack opening.</li>
+<li><strong>Geometry.</strong> The STEP file is voxelised at 15 mm into 1,513,523 air cells. The five instrument shells are hollowed and given their openings.</li>
+<li><strong>Airflow.</strong> OpenFOAM <code>simpleFoam</code>, steady RANS with k-ω SST, 800 iterations. Each Puroxia is a pair of patches, supply and return. Each added fan is a small cell zone with a fixed velocity.</li>
+<li><strong>Vapour.</strong> A transport solver carries H₂O₂ and water on that frozen airflow: wall decomposition as a sink, condensation wherever the mixture passes saturation, and each Puroxia metering liquid against the concentration at its own return port, exactly as the real controller does.</li>
+<li><strong>Reported</strong> at 30 minutes of dwell, which is where the pattern has stopped changing.</li>
 </ol>
-<h3 id="35-how-to-read-the-figures">3.5 How to read the figures</h3>
-<p>Every experiment has three figures in the same views and on the same scales.</p>
+<p><strong>Five assumptions, stated plainly.</strong> They are the reason to read the comparisons between experiments and not the absolute ppm.</p>
 <ul>
-<li><strong>Setup</strong>: where the ports and fans are. Magenta = supply, cyan = return, grey = plugged, green = an added fan with an arrow for its direction (a cross means it blows in the depth direction, into or out of the page).</li>
-<li><strong>H₂O₂ at 30 minutes</strong>: two slices, one through the instrument shelves at x = −600 mm and one down the middle of the STACK corridor. Always 0–600 ppm on the same colour map, with the 300 ppm requirement marked on the colour bar. Grey is solid material.</li>
-<li><strong>Airflow</strong>: the same two slices, speed on a logarithmic scale with the streamlines drawn on top. Dark blue means nearly still air, which is where vapour fails to arrive.</li>
+<li>The wall-loss coefficient is 5 × 10⁻⁴ m/s, assumed, never calibrated against a real cycle. It sets the level of every number here.</li>
+<li>The instrument openings are assumed; the dummy CAD has none.</li>
+<li>Flow is frozen: the vapour does not change the airflow.</li>
+<li>Buoyancy is not modelled.</li>
+<li>Fans are modelled as a forced velocity in a block of cells, not as blades.</li>
 </ul>
-<hr />
+<h3 id="how-to-read-the-figures">How to read the figures</h3>
+<p>Each experiment has three. The <strong>setup</strong> drawing shows the ports (magenta = supply, cyan = return, grey = plugged), each Puroxia as a coloured box with its two hoses, and every added fan as a green square with an arrow for its direction. The <strong>airflow</strong> figure shows air speed on a log scale with white streamlines. The <strong>H₂O₂</strong> figure shows concentration at 30 minutes on the same 0–600 ppm scale in every experiment, with a cyan mark at 300 ppm on the colour bar. Both are cut twice: through the instrument shelves at x = −600 mm, and through the STACK corridor at x = 0.</p>
+<p>The web version adds a <strong>3D view</strong> of the same data that can be sliced along x, y and z.</p>
 <h2 id="4-the-experiments">4. The experiments</h2>
-<p>All values are region means at 30 simulated minutes, in ppm, unless marked otherwise. "Blower" is the air each Puroxia unit circulates. "Liquid" is millilitres per minute of 35% H₂O₂ solution per unit, conditioning then dwell. "ISC" is the Incubator Side Chamber. "Film" is the total condensate at that moment.</p>
 <table>
 <thead>
 <tr>
 <th>#</th>
-<th>Setup in one line</th>
-<th>Blower</th>
-<th>Liquid</th>
+<th>Case</th>
+<th>Change</th>
 <th>Open chamber</th>
-<th>FLO</th>
-<th>Imager</th>
-<th>RX</th>
-<th>MW1/MW2</th>
-<th>ISC</th>
-<th>Film</th>
+<th>Inside FLO</th>
+<th>Inside imager</th>
+<th>Inside RX</th>
+<th>Incubator Side Chamber</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>one unit, corridor end to end — as run today</td>
-<td>10</td>
-<td>0.7 / 0.5</td>
+<td>A</td>
+<td>the cycle as it runs now</td>
 <td>183</td>
 <td>10</td>
 <td>32</td>
 <td>0</td>
-<td>149 / 140</td>
 <td>26</td>
-<td>2 g</td>
 </tr>
 <tr>
 <td>2</td>
-<td>one unit, RX bay to FLO bay</td>
-<td>10</td>
-<td>0.7 / 0.5</td>
+<td>B</td>
+<td>feed a bay instead of the corridor</td>
 <td>163</td>
 <td>15</td>
 <td>28</td>
 <td>16</td>
-<td>165 / 180</td>
 <td>12</td>
-<td>1 g</td>
 </tr>
 <tr>
 <td>3</td>
-<td>two units, four circulation fans, more liquid</td>
-<td>10</td>
-<td>1.7 / 1.4</td>
+<td>F1</td>
+<td>2 units, 4 circulation fans, more liquid</td>
 <td>532</td>
 <td>170</td>
 <td>50</td>
 <td>146</td>
-<td>509 / 495</td>
 <td>384</td>
-<td>78 g</td>
 </tr>
 <tr>
 <td>4</td>
-<td>same, blowers opened to 50 m³/h</td>
-<td>50</td>
-<td>1.7 / 1.4</td>
+<td>F2</td>
+<td>blowers opened 10 → 50 m³/h</td>
 <td>576</td>
 <td>236</td>
-<td><strong>373</strong></td>
+<td>373</td>
 <td>145</td>
-<td>537 / 527</td>
 <td>470</td>
-<td>71 g</td>
 </tr>
 <tr>
 <td>5</td>
-<td>feed fans into imager and FLO, blower left at 10</td>
-<td>10</td>
-<td>1.7 / 1.4</td>
+<td>F3</td>
+<td>feed fans, blowers back at 10 m³/h</td>
 <td>316</td>
 <td>319</td>
-<td><strong>882</strong></td>
+<td>882</td>
 <td>78</td>
-<td>287 / 273</td>
 <td>326</td>
-<td>130 g</td>
 </tr>
 <tr>
 <td>6</td>
-<td>feed fans into FLO and RX, blower 50, less liquid</td>
-<td>50</td>
-<td>1.0 / 0.8</td>
+<td>F4</td>
+<td>FLO and RX feed fans, 50 m³/h, less liquid</td>
 <td>368</td>
 <td>306</td>
 <td>261</td>
 <td>240</td>
-<td>359 / 324</td>
 <td>293</td>
-<td>18 g</td>
 </tr>
 <tr>
 <td>7</td>
+<td>F5</td>
 <td>all four feed fans at once</td>
-<td>50</td>
-<td>1.3 / 1.1</td>
 <td>448</td>
 <td>369</td>
 <td>167</td>
 <td>249</td>
-<td>416 / 359</td>
 <td>302</td>
-<td>36 g</td>
 </tr>
 <tr>
-<td><strong>8</strong></td>
-<td><strong>experiment 6 hardware, liquid raised</strong></td>
-<td><strong>50</strong></td>
-<td><strong>1.35 / 1.15</strong></td>
+<td>8</td>
+<td><strong>F6</strong></td>
+<td><strong>experiment 6 with the liquid raised</strong></td>
 <td><strong>466</strong></td>
 <td><strong>390</strong></td>
 <td><strong>328</strong></td>
 <td><strong>304</strong></td>
-<td><strong>455 / 409</strong></td>
 <td><strong>371</strong></td>
-<td><strong>41 g</strong></td>
 </tr>
 </tbody>
 </table>
-<h3 id="experiment-1-the-cycle-as-it-runs-now">Experiment 1 — the cycle as it runs now</h3>
-<p><strong>Setup.</strong> One Puroxia, blower about 10 m³/h, supplying the lower left STACK port and returning at the upper right STACK port. IS FLO profile: 0.7 mL/min for 3000 s, then 0.5 mL/min. 25 °C, starting at 40% RH. MW fans running. No other fans.</p>
-<div class="figrow"><figure><a href="figs/A_setup.png"><img src="figs/A_setup.png" alt="Experiment 1 setup" loading="lazy"></a><figcaption>Experiment 1 setup</figcaption></figure><figure><a href="figs/A_flow.png"><img src="figs/A_flow.png" alt="Experiment 1 airflow" loading="lazy"></a><figcaption>Experiment 1 airflow</figcaption></figure><figure><a href="figs/A_ppm.png"><img src="figs/A_ppm.png" alt="Experiment 1 H2O2" loading="lazy"></a><figcaption>Experiment 1 H2O2</figcaption></figure></div>
-<p><strong>Result.</strong> The chamber reaches 183 ppm and stops rising after about 15 minutes. Longer dwell changes nothing. The corridor runs 158 to 236 ppm from cabinet 1 to cabinet 4. Inside the instruments: FLO 10, imager 32, RX 0. The media warmers reach 149 and 140 only because their own fans pull chamber air through them. The Incubator Side Chamber sits at 26 ppm — a 30-minute dose of 592 ppm·min against a target near 22,500, which is to say untreated. 98% of the open chamber is below 300 ppm. Condensate is negligible at 2 g.</p>
-<p><strong>Why it stops at 183 ppm.</strong> 52.3 m² of internal surface consumes peroxide continuously. At the assumed loss rate that is equivalent to about 94 m³/h of air being stripped clean every hour. The level settles where injection equals that loss, and 0.7 mL/min balances out at roughly 180 ppm. Dwelling longer cannot move a balance point.</p>
-<p><strong>What it leads to.</strong> This reproduces the field pattern: the corridor-like STACK frame does best, every enclosed instrument fails. Two separate questions follow — how to raise the whole chamber, and how to get vapour inside the boxes.</p>
-<h3 id="experiment-2-feed-a-bay-instead-of-the-corridor">Experiment 2 — feed a bay instead of the corridor</h3>
-<p><strong>Setup.</strong> As experiment 1, but the single unit supplies the IS RX lower port and returns at the IS FLO upper port.</p>
-<div class="figrow"><figure><a href="figs/B_setup.png"><img src="figs/B_setup.png" alt="Experiment 2 setup" loading="lazy"></a><figcaption>Experiment 2 setup</figcaption></figure><figure><a href="figs/B_flow.png"><img src="figs/B_flow.png" alt="Experiment 2 airflow" loading="lazy"></a><figcaption>Experiment 2 airflow</figcaption></figure><figure><a href="figs/B_ppm.png"><img src="figs/B_ppm.png" alt="Experiment 2 H2O2" loading="lazy"></a><figcaption>Experiment 2 H2O2</figcaption></figure></div>
-<p><strong>Result.</strong> The RX bay rises to 251 ppm and cabinet 3 to 239, but cabinets 1 and 2 fall to 93 and 108, and the FLO bay to 57. The chamber mean drops slightly, to 163. The Incubator Side Chamber halves, to 12 ppm.</p>
-<p><strong>What it leads to.</strong> Moving the feed point moves the problem rather than solving it. The corridor is 4.3 m of one connected room and vapour thins out along it. Two conclusions: more than one unit is needed, and the corridor needs stirring.</p>
-<h3 id="experiment-3-two-units-four-circulation-fans-more-liquid">Experiment 3 — two units, four circulation fans, more liquid</h3>
-<p><strong>Setup.</strong> Two Puroxia units. Unit 1 supplies the IS RX lower port and returns at the far right STACK port; unit 2 supplies the IS FLO lower port and returns at the far left STACK port. Four added 150 mm circulation fans at about 300 m³/h: one near each end of the corridor blowing along it, one in each bay blowing from the corridor into the bay. Liquid raised to 1.7 / 1.4 mL/min per unit. Blowers still 10 m³/h.</p>
-<div class="figrow"><figure><a href="figs/F1_setup.png"><img src="figs/F1_setup.png" alt="Experiment 3 setup" loading="lazy"></a><figcaption>Experiment 3 setup</figcaption></figure><figure><a href="figs/F1_flow.png"><img src="figs/F1_flow.png" alt="Experiment 3 airflow" loading="lazy"></a><figcaption>Experiment 3 airflow</figcaption></figure><figure><a href="figs/F1_ppm.png"><img src="figs/F1_ppm.png" alt="Experiment 3 H2O2" loading="lazy"></a><figcaption>Experiment 3 H2O2</figcaption></figure></div>
-<p><strong>Result.</strong> The open chamber is even along its whole length for the first time: 518 to 558 ppm in every cabinet. But <strong>78 g of liquid has condensed</strong>, and the imager interior has barely moved, from 32 to 50 ppm.</p>
-<p><strong>What it leads to.</strong> Most of the extra liquid is not reaching the chamber as vapour. The suspicion is the port itself: 1.7 mL/min pushed through 10 m³/h of carrier air leaves the 31 mm hole far above saturation, so it condenses on the spot. The next experiment tests that directly.</p>
-<h3 id="experiment-4-open-the-blowers">Experiment 4 — open the blowers</h3>
-<p><strong>Setup.</strong> Identical to experiment 3 except that each unit's blower is opened from about 10 to <strong>50 m³/h</strong>.</p>
-<div class="figrow"><figure><a href="figs/F2_setup.png"><img src="figs/F2_setup.png" alt="Experiment 4 setup" loading="lazy"></a><figcaption>Experiment 4 setup</figcaption></figure><figure><a href="figs/F2_flow.png"><img src="figs/F2_flow.png" alt="Experiment 4 airflow" loading="lazy"></a><figcaption>Experiment 4 airflow</figcaption></figure><figure><a href="figs/F2_ppm.png"><img src="figs/F2_ppm.png" alt="Experiment 4 H2O2" loading="lazy"></a><figcaption>Experiment 4 H2O2</figcaption></figure></div>
-<p><strong>Result.</strong> Two things change at once. The chamber rises to 576 ppm with the same liquid, and <strong>the imager interior jumps from 50 to 373 ppm</strong> with no fan added to it. Condensate is still high at 71 g, but now because the chamber itself is near saturation at 576 ppm, not because of the port.</p>
-<p><strong>What this proves.</strong> The blower, not the injection rate, sets the ceiling. More carrier air both delivers the peroxide instead of condensing it and drives enough bay flow to push through the imager's own rear slot. This is the single most important finding in the study, and it explains why raising the liquid rate has never worked on the real machine.</p>
-<p><strong>Still short.</strong> FLO 236, RX 145. Both are enclosures whose openings face away from the bay flow.</p>
-<h3 id="experiment-5-feed-fans-blower-deliberately-left-low">Experiment 5 — feed fans, blower deliberately left low</h3>
-<p><strong>Setup.</strong> Experiment 3's layout plus two 60 mm feed fans, one at the imager rear slot blowing in, one at the FLO backpack opening blowing in. Blower deliberately left at 10 m³/h to isolate the fans' effect.</p>
-<div class="figrow"><figure><a href="figs/F3_setup.png"><img src="figs/F3_setup.png" alt="Experiment 5 setup" loading="lazy"></a><figcaption>Experiment 5 setup</figcaption></figure><figure><a href="figs/F3_flow.png"><img src="figs/F3_flow.png" alt="Experiment 5 airflow" loading="lazy"></a><figcaption>Experiment 5 airflow</figcaption></figure><figure><a href="figs/F3_ppm.png"><img src="figs/F3_ppm.png" alt="Experiment 5 H2O2" loading="lazy"></a><figcaption>Experiment 5 H2O2</figcaption></figure></div>
-<p><strong>Result.</strong> The fans do exactly what they should: the imager interior reaches <strong>882 ppm</strong>, higher than the chamber around it, and the FLO reaches 319. The whole chamber becomes extremely uniform, 312 to 327 ppm everywhere. But <strong>130 g has condensed</strong>, the worst of any run, the relative humidity has collapsed to 7% because the water went into the film, and the RX, which has no fan of its own here, has fallen to 78 ppm.</p>
-<p><strong>What it leads to.</strong> Confirms experiment 4 from the other side: at 10 m³/h most of the liquid is lost at the port no matter what the fans do. It also shows a feed fan can over-serve its own box. And the RX dropping to 78 is the first sign that fans compete with each other.</p>
-<h3 id="experiment-6-the-right-blower-with-the-right-fans-less-liquid">Experiment 6 — the right blower with the right fans, less liquid</h3>
-<p><strong>Setup.</strong> Blowers at 50 m³/h. Four circulation fans plus a feed fan into the FLO backpack and a feed fan into the RX front slot. No imager fan, since experiment 4 showed the imager is served by the bay flow once the blower is open. Liquid reduced to 1.0 / 0.8 mL/min per unit, to see how low the level can go.</p>
-<div class="figrow"><figure><a href="figs/F4_setup.png"><img src="figs/F4_setup.png" alt="Experiment 6 setup" loading="lazy"></a><figcaption>Experiment 6 setup</figcaption></figure><figure><a href="figs/F4_flow.png"><img src="figs/F4_flow.png" alt="Experiment 6 airflow" loading="lazy"></a><figcaption>Experiment 6 airflow</figcaption></figure><figure><a href="figs/F4_ppm.png"><img src="figs/F4_ppm.png" alt="Experiment 6 H2O2" loading="lazy"></a><figcaption>Experiment 6 H2O2</figcaption></figure></div>
-<p><strong>Result.</strong> Condensate falls to 18 g, which is the first genuinely dry run at this concentration. RX rises to 240 and FLO to 306. But the chamber sits at 368 ppm, and <strong>the imager has fallen back to 261</strong> — lower than experiment 4's 373 with the same blower and no feed fans at all.</p>
-<p><strong>What it leads to.</strong> The RX feed fan takes bay airflow that previously went through the imager's rear slot. The hardware is right; the liquid rate is simply too low. That is experiment 8.</p>
-<h3 id="experiment-7-all-four-feed-fans-at-once">Experiment 7 — all four feed fans at once</h3>
-<p><strong>Setup.</strong> Experiment 6 plus an imager feed fan and a fan aimed at the blind slot, at 1.3 / 1.1 mL/min. The slot fan turned out to land entirely in solid material and did nothing, which is itself the answer for that slot. This case also needed a restart with gentler under-relaxation, because eight velocity-forced zones made the first solve diverge.</p>
-<div class="figrow"><figure><a href="figs/F5_setup.png"><img src="figs/F5_setup.png" alt="Experiment 7 setup" loading="lazy"></a><figcaption>Experiment 7 setup</figcaption></figure><figure><a href="figs/F5_flow.png"><img src="figs/F5_flow.png" alt="Experiment 7 airflow" loading="lazy"></a><figcaption>Experiment 7 airflow</figcaption></figure><figure><a href="figs/F5_ppm.png"><img src="figs/F5_ppm.png" alt="Experiment 7 H2O2" loading="lazy"></a><figcaption>Experiment 7 H2O2</figcaption></figure></div>
-<p><strong>Result.</strong> FLO 369 and RX 249 both improve, but <strong>the imager falls again, to 167</strong>, its worst value in any high-blower run.</p>
-<p><strong>What this proves.</strong> Module feed fans compete for the same bay airflow. The imager went 373 → 261 → 167 as fans were added around it, while the boxes with fans improved. There is only so much air to divide, so the fan set has to be chosen as a set, not accumulated.</p>
-<h3 id="experiment-8-the-recommendation">Experiment 8 — the recommendation</h3>
-<p><strong>Setup.</strong> Experiment 6's hardware exactly, with the liquid raised to <strong>1.35 / 1.15 mL/min</strong> per unit.</p>
-<div class="figrow"><figure><a href="figs/F6_setup.png"><img src="figs/F6_setup.png" alt="Experiment 8 setup" loading="lazy"></a><figcaption>Experiment 8 setup</figcaption></figure><figure><a href="figs/F6_flow.png"><img src="figs/F6_flow.png" alt="Experiment 8 airflow" loading="lazy"></a><figcaption>Experiment 8 airflow</figcaption></figure><figure><a href="figs/F6_ppm.png"><img src="figs/F6_ppm.png" alt="Experiment 8 H2O2" loading="lazy"></a><figcaption>Experiment 8 H2O2</figcaption></figure></div>
+<p><em>Table 2 — mean ppm at 30 minutes. Bold is the recommendation.</em></p>
+
+<div class="viewer3d" id="explore"></div>
+<p class="caption"><em>Fig. 2 &mdash; the same results in 3D. Pick an experiment, drag to turn,
+scroll to zoom, and move the three sliders to cut through the machine. Each Puroxia has its own
+colour &mdash; unit 1 orange, unit 2 violet &mdash; shared by its cabinet, its two hoses and the two
+ports it uses, labelled IN and OUT; grey balls are the plugged ports. Every added fan is a green
+disc with an arrow for the way it blows. Where each Puroxia stands on the floor is indicative; what
+the simulation contains is the two ports it is connected to.</em></p>
+
+
+<h3 id="experiment-1-the-cycle-as-it-runs-now">Experiment 1 — the cycle as it runs now <button class="see3d" data-case="A">see in 3D</button></h3>
+<p><strong>Setup.</strong> One Puroxia, supply <code>STL_lo</code>, return <code>STR_hi</code>, blower 10 m³/h, 0.7 mL/min for 3000 s then 0.5 mL/min. No added fans.</p>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Supply (IN)</th>
+<th>Return (OUT)</th>
+<th>Blower</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Puroxia 1</td>
+<td><code>STL_lo</code> (0, −559, −928)</td>
+<td><code>STR_hi</code> (0, 3761, 928)</td>
+<td>10 m³/h</td>
+</tr>
+</tbody>
+</table>
+<div class="figrow"><figure><a href="figs/A_setup.png"><img src="figs/A_setup.png" alt="Experiment 1 setup" loading="lazy"></a><figcaption>Fig. 3 &mdash; Experiment 1 setup</figcaption></figure><figure><a href="figs/A_flow.png"><img src="figs/A_flow.png" alt="Experiment 1 airflow" loading="lazy"></a><figcaption>Experiment 1 airflow</figcaption></figure><figure><a href="figs/A_ppm.png"><img src="figs/A_ppm.png" alt="Experiment 1 H2O2" loading="lazy"></a><figcaption>Experiment 1 H2O2</figcaption></figure></div>
+<p><strong>Result.</strong> The chamber settles at <strong>183 ppm</strong> and stays there: 98% of the open volume is below 300 ppm, and the instruments are essentially untreated — FLO 10 ppm, imager 32, RX 0. Only 1.5 g condenses. The vapour is consumed by 52 m² of internal surface as fast as it arrives, so a longer dwell cannot help: this is a balance point, not a slow fill.</p>
+<h3 id="experiment-2-feed-a-bay-instead-of-the-corridor">Experiment 2 — feed a bay instead of the corridor <button class="see3d" data-case="B">see in 3D</button></h3>
+<p><strong>Change.</strong> Same single unit, moved to <code>RX_lo</code> → <code>FLO_hi</code> so that it blows into a bay rather than along the corridor.</p>
+<div class="figrow"><figure><a href="figs/B_setup.png"><img src="figs/B_setup.png" alt="Experiment 2 setup" loading="lazy"></a><figcaption>Fig. 4 &mdash; Experiment 2 setup</figcaption></figure><figure><a href="figs/B_flow.png"><img src="figs/B_flow.png" alt="Experiment 2 airflow" loading="lazy"></a><figcaption>Experiment 2 airflow</figcaption></figure><figure><a href="figs/B_ppm.png"><img src="figs/B_ppm.png" alt="Experiment 2 H2O2" loading="lazy"></a><figcaption>Experiment 2 H2O2</figcaption></figure></div>
+<p><strong>Result.</strong> Slightly worse overall, 163 ppm. The RX bay rises to 251 ppm but cabinet 1 falls to 93. One unit cannot cover a 4.3 m machine wherever it is pointed, which settles the question of port choice alone.</p>
+<h3 id="experiment-3-two-units-four-circulation-fans-more-liquid">Experiment 3 — two units, four circulation fans, more liquid <button class="see3d" data-case="F1">see in 3D</button></h3>
+<p><strong>Change.</strong> Two Puroxia units at opposite ends, four 150 mm fans added, liquid raised to 1.7 / 1.4 mL/min per unit. Blowers still 10 m³/h.</p>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Supply (IN)</th>
+<th>Return (OUT)</th>
+<th>Blower</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Puroxia 1</td>
+<td><code>RX_lo</code> (−1001, 2519, −321)</td>
+<td><code>STR_hi</code> (0, 3761, 928)</td>
+<td>10 m³/h</td>
+</tr>
+<tr>
+<td>Puroxia 2</td>
+<td><code>FLO_lo</code> (−1001, 716, −321)</td>
+<td><code>STL_hi</code> (0, −559, 928)</td>
+<td>10 m³/h</td>
+</tr>
+</tbody>
+</table>
+<div class="figrow"><figure><a href="figs/F1_setup.png"><img src="figs/F1_setup.png" alt="Experiment 3 setup" loading="lazy"></a><figcaption>Fig. 5 &mdash; Experiment 3 setup</figcaption></figure><figure><a href="figs/F1_flow.png"><img src="figs/F1_flow.png" alt="Experiment 3 airflow" loading="lazy"></a><figcaption>Experiment 3 airflow</figcaption></figure><figure><a href="figs/F1_ppm.png"><img src="figs/F1_ppm.png" alt="Experiment 3 H2O2" loading="lazy"></a><figcaption>Experiment 3 H2O2</figcaption></figure></div>
+<p><strong>Result.</strong> The open chamber jumps to 532 ppm and the Incubator Side Chamber to 384. But the instruments barely move — imager 50 ppm — and <strong>78 g of liquid condenses</strong>, most of it as a film at the two ports. The extra liquid is not reaching the chamber.</p>
+<h3 id="experiment-4-open-the-blowers">Experiment 4 — open the blowers <button class="see3d" data-case="F2">see in 3D</button></h3>
+<p><strong>Change.</strong> Nothing added. The two blowers go from 10 to 50 m³/h, same liquid.</p>
+<div class="figrow"><figure><a href="figs/F2_setup.png"><img src="figs/F2_setup.png" alt="Experiment 4 setup" loading="lazy"></a><figcaption>Fig. 6 &mdash; Experiment 4 setup</figcaption></figure><figure><a href="figs/F2_flow.png"><img src="figs/F2_flow.png" alt="Experiment 4 airflow" loading="lazy"></a><figcaption>Experiment 4 airflow</figcaption></figure><figure><a href="figs/F2_ppm.png"><img src="figs/F2_ppm.png" alt="Experiment 4 H2O2" loading="lazy"></a><figcaption>Experiment 4 H2O2</figcaption></figure></div>
+<p><strong>Result.</strong> The imager goes <strong>50 → 373 ppm</strong> with no fan added anywhere near it, and condensate falls from 78 to 71 g. The carrier air, not the liquid, was the limit: at 10 m³/h the stream leaving a 31 mm port is already past saturation, so the extra liquid condenses at the port instead of travelling. Open chamber 576 ppm — now too rich, which experiments 6 to 8 trade back for less condensation.</p>
+<h3 id="experiment-5-feed-fans-with-the-blowers-left-low">Experiment 5 — feed fans with the blowers left low <button class="see3d" data-case="F3">see in 3D</button></h3>
+<p><strong>Change.</strong> A 60 mm fan into the imager's rear slot and one into the FLO backpack, blowers deliberately kept at 10 m³/h to separate the two effects.</p>
+<div class="figrow"><figure><a href="figs/F3_setup.png"><img src="figs/F3_setup.png" alt="Experiment 5 setup" loading="lazy"></a><figcaption>Fig. 7 &mdash; Experiment 5 setup</figcaption></figure><figure><a href="figs/F3_flow.png"><img src="figs/F3_flow.png" alt="Experiment 5 airflow" loading="lazy"></a><figcaption>Experiment 5 airflow</figcaption></figure><figure><a href="figs/F3_ppm.png"><img src="figs/F3_ppm.png" alt="Experiment 5 H2O2" loading="lazy"></a><figcaption>Experiment 5 H2O2</figcaption></figure></div>
+<p><strong>Result.</strong> The imager reaches 882 ppm and the FLO 319, but the open chamber falls to 316 and <strong>130 g condenses</strong> — the worst of any experiment. A feed fan moves vapour from the bay into one box; it does not make more of it. Fans and blower are not interchangeable.</p>
+<h3 id="experiment-6-the-right-blower-with-the-right-fans">Experiment 6 — the right blower with the right fans <button class="see3d" data-case="F4">see in 3D</button></h3>
+<p><strong>Change.</strong> Blowers at 50 m³/h, feed fans into the FLO and the <strong>RX</strong> (not the imager), liquid reduced to 1.0 / 0.8 mL/min.</p>
+<table>
+<thead>
+<tr>
+<th>Fan</th>
+<th>Size</th>
+<th>Centre (x, y, z)</th>
+<th>Blows</th>
+<th>Speed</th>
+<th>Flow</th>
+<th>Cells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corridor fan 1</td>
+<td>150 mm</td>
+<td>(0, −340, −840)</td>
+<td>+y</td>
+<td>3.0 m/s</td>
+<td>156 m³/h</td>
+<td>512</td>
+</tr>
+<tr>
+<td>Corridor fan 2</td>
+<td>150 mm</td>
+<td>(0, 3560, 760)</td>
+<td>−y</td>
+<td>3.0 m/s</td>
+<td>156 m³/h</td>
+<td>512</td>
+</tr>
+<tr>
+<td>FLO bay fan</td>
+<td>150 mm</td>
+<td>(−300, 1510, −270)</td>
+<td>−x</td>
+<td>3.0 m/s</td>
+<td>104 m³/h</td>
+<td>352</td>
+</tr>
+<tr>
+<td>RX bay fan</td>
+<td>150 mm</td>
+<td>(−300, 2460, −190)</td>
+<td>−x</td>
+<td>3.0 m/s</td>
+<td>156 m³/h</td>
+<td>512</td>
+</tr>
+<tr>
+<td>RX feed fan</td>
+<td>60 mm</td>
+<td>(−650, 2260, −122)</td>
+<td>+x</td>
+<td>2.5 m/s</td>
+<td>24 m³/h</td>
+<td>36</td>
+</tr>
+<tr>
+<td>FLO feed fan</td>
+<td>60 mm</td>
+<td>(−965, 1070, 42)</td>
+<td>+x</td>
+<td>2.5 m/s</td>
+<td>24 m³/h</td>
+<td>36</td>
+</tr>
+</tbody>
+</table>
+<div class="figrow"><figure><a href="figs/F4_setup.png"><img src="figs/F4_setup.png" alt="Experiment 6 setup" loading="lazy"></a><figcaption>Fig. 8 &mdash; Experiment 6 setup</figcaption></figure><figure><a href="figs/F4_flow.png"><img src="figs/F4_flow.png" alt="Experiment 6 airflow" loading="lazy"></a><figcaption>Experiment 6 airflow</figcaption></figure><figure><a href="figs/F4_ppm.png"><img src="figs/F4_ppm.png" alt="Experiment 6 H2O2" loading="lazy"></a><figcaption>Experiment 6 H2O2</figcaption></figure></div>
+<p><strong>Result.</strong> RX climbs 145 → 240 ppm and condensate drops to 18 g, but the imager falls 373 → 261: the RX fan takes the bay air that used to pass the imager's slot. Everything is close to 300 but little of it clears it. The liquid was cut too far.</p>
+<h3 id="experiment-7-all-four-feed-fans-at-once">Experiment 7 — all four feed fans at once <button class="see3d" data-case="F5">see in 3D</button></h3>
+<p><strong>Change.</strong> Imager, RX, FLO and a blind-slot fan, all together, liquid 1.3 / 1.1 mL/min.</p>
+<div class="figrow"><figure><a href="figs/F5_setup.png"><img src="figs/F5_setup.png" alt="Experiment 7 setup" loading="lazy"></a><figcaption>Fig. 9 &mdash; Experiment 7 setup</figcaption></figure><figure><a href="figs/F5_flow.png"><img src="figs/F5_flow.png" alt="Experiment 7 airflow" loading="lazy"></a><figcaption>Experiment 7 airflow</figcaption></figure><figure><a href="figs/F5_ppm.png"><img src="figs/F5_ppm.png" alt="Experiment 7 H2O2" loading="lazy"></a><figcaption>Experiment 7 H2O2</figcaption></figure></div>
+<p><strong>Result.</strong> The imager collapses to <strong>167 ppm</strong> — worse than with no imager fan at all. Four fans divide one bay's airflow four ways. The blind-slot fan caught no air cell at all (the 30 mm gap is narrower than the fan), so it did nothing. This experiment is the proof that more fans is not better.</p>
+<h3 id="experiment-8-the-recommendation">Experiment 8 — the recommendation <button class="see3d" data-case="F6">see in 3D</button></h3>
+<p><strong>Change.</strong> Experiment 6's hardware exactly, with the liquid raised to 1.35 / 1.15 mL/min per unit.</p>
+<div class="figrow"><figure><a href="figs/F6_setup.png"><img src="figs/F6_setup.png" alt="Experiment 8 setup" loading="lazy"></a><figcaption>Fig. 10 &mdash; Experiment 8 setup</figcaption></figure><figure><a href="figs/F6_flow.png"><img src="figs/F6_flow.png" alt="Experiment 8 airflow" loading="lazy"></a><figcaption>Experiment 8 airflow</figcaption></figure><figure><a href="figs/F6_ppm.png"><img src="figs/F6_ppm.png" alt="Experiment 8 H2O2" loading="lazy"></a><figcaption>Experiment 8 H2O2</figcaption></figure></div>
 <p><strong>Result.</strong> Every region mean clears 300 ppm.</p>
 <table>
 <thead>
 <tr>
 <th>Region</th>
-<th>mean</th>
-<th>minimum</th>
-<th>share below 300 ppm</th>
+<th>Mean</th>
+<th>Minimum</th>
+<th>Share below 300 ppm</th>
 </tr>
 </thead>
 <tbody>
@@ -432,70 +531,70 @@ figcaption{font-size:13px;color:var(--mut);padding:8px 4px 2px}
 </tr>
 <tr>
 <td>Corridor, cabinets 1–4</td>
-<td>450 / 473 / 483 / 482</td>
-<td></td>
-<td></td>
+<td>444 / 468 / 478 / 477</td>
+<td>220</td>
+<td>0%</td>
 </tr>
 <tr>
 <td>Inside FLO</td>
 <td>390</td>
 <td>180</td>
-<td>2%</td>
+<td>2.5%</td>
 </tr>
 <tr>
 <td>Inside imager</td>
 <td>328</td>
 <td>89</td>
-<td>16%</td>
+<td>19%</td>
 </tr>
 <tr>
 <td>Inside RX</td>
 <td>304</td>
 <td>283</td>
-<td>5%</td>
+<td>16%</td>
 </tr>
 <tr>
-<td>Inside MW1 / MW2</td>
+<td>MW1 / MW2</td>
 <td>455 / 409</td>
-<td>432 / 387</td>
+<td>427 / 382</td>
 <td>0%</td>
 </tr>
 <tr>
 <td>Incubator Side Chamber</td>
 <td>371</td>
 <td>254</td>
-<td>4%</td>
+<td>4.3%</td>
 </tr>
 </tbody>
 </table>
-<p>Condensate 41 g at 30 minutes, against 71 to 130 g in the low-blower runs. Both Puroxia sensors read 473 and 398 ppm against a 466 ppm chamber mean, so the reading is honest and the 1000 ppm cut-out will not trip early.</p>
-<hr />
-<h2 id="5-why-the-machine-fails-today-in-three-sentences">5. Why the machine fails today, in three sentences</h2>
+<p>Condensate 41 g over the chamber's 52 m², and the two Puroxia sensors read 473 and 398 ppm against a 466 ppm chamber — honest, with room below the 1000 ppm cut-out.</p>
+<h2 id="5-why-it-fails-today-and-what-fixed-it">5. Why it fails today, and what fixed it</h2>
 <ol>
-<li><strong>One unit cannot overcome the wall loss.</strong> 52 m² of internal surface consumes peroxide as fast as a single Puroxia at 0.7 mL/min supplies it, which pins the whole cabinet near 183 ppm however long the dwell runs.</li>
-<li><strong>The blower, not the liquid rate, is the ceiling.</strong> At about 10 m³/h the vapour leaving a 31 mm port is already far above saturation, so additional liquid condenses at the port instead of reaching the chamber — 78 to 130 g of film in the experiments that tried it.</li>
-<li><strong>Enclosed instruments are served only by whatever bay airflow passes their opening</strong>, and feed fans divide that airflow between them rather than adding to it.</li>
+<li><strong>One unit cannot overcome the wall loss.</strong> 52 m² of surface consumes peroxide as fast as 0.7 mL/min supplies it, which pins the machine at 183 ppm however long the dwell runs. Experiments 1 and 2.</li>
+<li><strong>The blower, not the liquid rate, is the ceiling.</strong> At 10 m³/h the vapour leaving a 31 mm port is already supersaturated, so extra liquid condenses at the port. Opening the blower to 50 m³/h lifted the imager from 50 to 373 ppm with no other change. Experiments 3 and 4.</li>
+<li><strong>Feed fans compete for the same bay air.</strong> The RX fan cost the imager 112 ppm; adding an imager fan on top cost it another 94. Experiments 5, 6 and 7.</li>
 </ol>
-<h2 id="6-recommended-configuration">6. Recommended configuration</h2>
+<h2 id="6-the-recommended-setup">6. The recommended setup</h2>
+<h3 id="puroxia">Puroxia</h3>
 <table>
 <thead>
 <tr>
-<th>Item</th>
+<th></th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Puroxia units</td>
+<td>Units</td>
 <td><strong>2</strong></td>
 </tr>
 <tr>
-<td>Unit 1</td>
-<td>supply <code>RX_lo</code> (y 2519, z −321), return <code>STR_hi</code> (right end wall, z +928)</td>
+<td>Puroxia 1</td>
+<td>supply <code>RX_lo</code> (−1001, 2519, −321) → return <code>STR_hi</code> (0, 3761, 928)</td>
 </tr>
 <tr>
-<td>Unit 2</td>
-<td>supply <code>FLO_lo</code> (y 716, z −321), return <code>STL_hi</code> (left end wall, z +928)</td>
+<td>Puroxia 2</td>
+<td>supply <code>FLO_lo</code> (−1001, 716, −321) → return <code>STL_hi</code> (0, −559, 928)</td>
 </tr>
 <tr>
 <td>Other four ports</td>
@@ -503,7 +602,7 @@ figcaption{font-size:13px;color:var(--mut);padding:8px 4px 2px}
 </tr>
 <tr>
 <td>Blower, each unit</td>
-<td><strong>50 m³/h</strong> (presently about 10)</td>
+<td><strong>50 m³/h</strong> (today about 10)</td>
 </tr>
 <tr>
 <td>Conditioning</td>
@@ -522,83 +621,135 @@ figcaption{font-size:13px;color:var(--mut);padding:8px 4px 2px}
 <td>25 °C, start at 40% RH</td>
 </tr>
 <tr>
-<td>RH / ppm cut-outs</td>
-<td>65% / 1000 ppm</td>
-</tr>
-<tr>
-<td>Circulation fans</td>
-<td>4 × 150 mm, about 300 m³/h: one at each end of the corridor blowing along it, one in each bay blowing from the corridor into the bay</td>
-</tr>
-<tr>
-<td>Feed fans</td>
-<td>1 × 60 mm into the FLO backpack opening; 1 × 60 mm into the RX front slot</td>
-</tr>
-<tr>
-<td>Imager</td>
-<td><strong>no fan</strong> — it is served by the bay flow once the blower is open, and a fan makes it worse</td>
-</tr>
-<tr>
-<td>MW1, MW2</td>
-<td>keep their own fans running</td>
-</tr>
-<tr>
-<td>STACK, RX and FLO instrument fans</td>
-<td>off and sealed, as in the current procedure</td>
+<td>Cut-outs</td>
+<td>65% RH, 1000 ppm</td>
 </tr>
 </tbody>
 </table>
+<h3 id="fans">Fans</h3>
+<table>
+<thead>
+<tr>
+<th>Fan</th>
+<th>Size</th>
+<th>Centre (x, y, z)</th>
+<th>Blows towards</th>
+<th>Speed</th>
+<th>Delivered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corridor fan 1</td>
+<td>150 mm</td>
+<td>(0, −340, −840)</td>
+<td>+y, along the corridor</td>
+<td>3.0 m/s</td>
+<td>156 m³/h</td>
+</tr>
+<tr>
+<td>Corridor fan 2</td>
+<td>150 mm</td>
+<td>(0, 3560, 760)</td>
+<td>−y, along the corridor</td>
+<td>3.0 m/s</td>
+<td>156 m³/h</td>
+</tr>
+<tr>
+<td>FLO bay fan</td>
+<td>150 mm</td>
+<td>(−300, 1510, −270)</td>
+<td>−x, corridor into the FLO bay</td>
+<td>3.0 m/s</td>
+<td>104 m³/h</td>
+</tr>
+<tr>
+<td>RX bay fan</td>
+<td>150 mm</td>
+<td>(−300, 2460, −190)</td>
+<td>−x, corridor into the RX bay</td>
+<td>3.0 m/s</td>
+<td>156 m³/h</td>
+</tr>
+<tr>
+<td>FLO feed fan</td>
+<td>60 mm</td>
+<td>(−965, 1070, 42)</td>
+<td>+x, into the FLO backpack opening</td>
+<td>2.5 m/s</td>
+<td>24 m³/h</td>
+</tr>
+<tr>
+<td>RX feed fan</td>
+<td>60 mm</td>
+<td>(−650, 2260, −122)</td>
+<td>+x, into the RX front slot</td>
+<td>2.5 m/s</td>
+<td>24 m³/h</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 3 — every added fan. The centre is the middle of the fan's cell zone in model coordinates; "blows towards" is the direction the air leaves it.</em></p>
+<p>Also: <strong>no imager fan</strong> — the imager is served by the bay flow once the blower is open, and a fan there makes it worse. Keep the MW1 and MW2 rear fans running. STACK, RX and FLO instrument fans stay off and sealed, as in the present procedure.</p>
 <h2 id="7-what-is-still-below-300-ppm">7. What is still below 300 ppm</h2>
 <table>
 <thead>
 <tr>
 <th>Place</th>
-<th>Volume</th>
-<th>Status under experiment 8</th>
+<th>Size</th>
+<th>Under experiment 8</th>
 <th>What would fix it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>RX blind slot, y ≈ 1650</td>
-<td>9 L, 3.7 L of it short</td>
-<td>a 30 mm vertical gap, 600 mm deep, open only at its top</td>
-<td>a vent or a thin tube; nothing else fits, and the cavity literature puts a gap this narrow and deep outside reach</td>
+<td>9 L, 3.7 L short</td>
+<td>a 30 mm gap 600 mm deep, open only at its top</td>
+<td>a vent or a thin tube; a fan does not fit, and the cavity literature puts a gap this narrow outside reach</td>
 </tr>
 <tr>
 <td>Imager interior, lower part</td>
-<td>16% of 37 L</td>
-<td>bottom 5% at 246 ppm</td>
+<td>19% of 37 L</td>
+<td>lowest 5% at 246 ppm</td>
 <td>depends entirely on where the real openings are</td>
+</tr>
+<tr>
+<td>Inside RX</td>
+<td>16% of 10 L</td>
+<td>mean 304, lowest cells 283</td>
+<td>a larger front slot, or aim the RX feed fan deeper</td>
 </tr>
 <tr>
 <td>Incubator Side Chamber, back of the middle shelf</td>
 <td>4% of 43 L</td>
 <td>254–299 ppm</td>
-<td>aim the cabinet 1 corridor fan into the opening, or add a fifth 150 mm fan at y ≈ 350 blowing into it. Not yet simulated</td>
-</tr>
-<tr>
-<td>Cabinet 1 recess and thin layers at the back of the RX bay</td>
-<td>about 2 L</td>
-<td>just under 300</td>
-<td>likely covered by the fan change above</td>
+<td>aim corridor fan 1 into the opening, or add a fifth 150 mm fan at y ≈ 350. Not yet simulated</td>
 </tr>
 </tbody>
 </table>
-<h2 id="8-what-to-verify-on-the-real-machine">8. What to verify on the real machine</h2>
+<h2 id="8-what-to-check-on-the-real-machine">8. What to check on the real machine</h2>
 <ol>
-<li><strong>Can the Puroxia blower run at 50 m³/h?</strong> The whole recommendation rests on it. If the maximum is lower, a third unit substitutes for the missing airflow, since the limit is carrier air rather than liquid capacity.</li>
-<li><strong>Where are the real openings</strong> in the FLO, imager and RX? The dummy CAD has none, so every interior number is conditional on an assumption.</li>
-<li><strong>A wall-loss measurement.</strong> One cycle in the sealed empty chamber with a logged ppm trace would calibrate k_w and convert every absolute number here from a comparison into a prediction.</li>
-<li><strong>An indicator suited to the cycle.</strong> BT96 is a 2 mg/L, 50 °C indicator; a room-decontamination H₂O₂ BI would match a 300 ppm cycle better and may resolve the strip-versus-BI disagreement.</li>
+<li><strong>Can the Puroxia blower reach 50 m³/h?</strong> The whole recommendation rests on it. If the maximum is lower, a third unit substitutes for the missing carrier air.</li>
+<li><strong>Where are the real openings</strong> in the FLO, imager and RX? Every interior number is conditional on the assumed ones.</li>
+<li><strong>One calibration cycle.</strong> A logged ppm trace from the sealed empty chamber would fix the wall-loss coefficient and turn these numbers from comparisons into predictions.</li>
+<li><strong>An indicator matched to the cycle</strong>, rather than BT96.</li>
 </ol>
-<h2 id="9-repository-layout">9. Repository layout</h2>
+<h2 id="9-reproducing-it">9. Reproducing it</h2>
 <p><code>JOURNAL.md          this document
-docs/               the same thing as a web page (GitHub Pages)
-figs/               every figure, three per experiment plus the region map
-scripts/            geometry, meshing, flow setup, transport solver, figures
-results/            summary.json plus the per-experiment history</code></p>
-<p>To reproduce one experiment: <code>scripts/voxelise15.py</code> builds the air mask, <code>scripts/mkbase.py</code> and <code>scripts/mkmesh.sh</code> build the mesh, <code>scripts/mkflow.py NAME '&lt;json config&gt;'</code> writes the flow case, <code>scripts/solve.sh NAME</code> runs it, and <code>scripts/vhp_ccs.py case/NAME TIME res/NAME</code> runs the vapour transport. The configuration of every experiment is in <code>results/summary.json</code>.</p>
+docs/               the web version, with the sliceable 3D view
+figs/               three figures per experiment, plus the region map
+scripts/            voxelisation, meshing, flow setup, transport solver, figures
+results/            summary.json and each experiment's history
+geometry/, notes/   the air-void surface, the layout figure, the kill-target research</code></p>
+<p><code>scripts/voxelise15.py</code> builds the air mask, <code>scripts/mkbase.py</code> and <code>scripts/mkmesh.sh</code> build the mesh, <code>scripts/mkflow.py NAME '&lt;json config&gt;'</code> writes the flow case, <code>scripts/solve.sh NAME</code> runs it, and <code>scripts/vhp_ccs.py case/NAME TIME res/NAME</code> runs the vapour transport. <code>scripts/figs.py</code> redraws the figures, <code>scripts/export_web.py</code> the 3D data and <code>scripts/mkpage.py</code> the web page. Every experiment's configuration is in <code>results/summary.json</code>.</p>
 </main>
 </div>
+<script type="module" src="viewer.js"></script>
+<script>document.addEventListener('click', e => {
+  const b = e.target.closest('.see3d'); if (!b) return;
+  document.getElementById('explore').scrollIntoView({behavior:'smooth', block:'start'});
+  document.querySelector(`#explore button[data-c="${b.dataset.case}"]`)?.click();
+});</script>
 </body>
 </html>

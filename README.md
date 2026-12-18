@@ -5,7 +5,9 @@ STACK frame plus Instrument Shelf FLO and Instrument Shelf RX — treated as one
 as in the "Integrated VHP" test plan.
 
 **Read the journal: [JOURNAL.md](JOURNAL.md) — or as a web page at
-[yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim](https://yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim/).**
+[yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim](https://yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim/),
+which adds a 3D view of every experiment that can be turned and sliced along x, y and z, with the
+Puroxia units, their hoses and every added fan drawn in place.**
 
 This is a separate study from the single-cabinet IS RX work in
 [VHP-Vapor-Distribution-Simulation-](https://github.com/yogisetiawan-eng/VHP-Vapor-Distribution-Simulation-);
@@ -38,7 +40,8 @@ Three findings drive it:
 
 ```
 JOURNAL.md          the full write-up: requirement, references, architecture, experiments 1-8
-docs/               the same document as a GitHub Pages site
+docs/               the same document as a GitHub Pages site, plus the sliceable 3D view
+docs/data/          the 30 mm ppm and air-speed volumes the 3D view reads
 figs/               every figure - setup, airflow and H2O2 map for each experiment
 scripts/            geometry, meshing, flow setup, transport solver, figure generators
 geometry/           the air-void surface and the layout section figure

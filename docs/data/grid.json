@@ -1,0 +1,879 @@
+{
+ "N": [
+  41,
+  144,
+  72
+ ],
+ "P": 30.0,
+ "LO": [
+  -1001.0,
+  -559.0,
+  -1074.0
+ ],
+ "ppmMax": 600.0,
+ "spdLo": 1.0,
+ "spdHi": 1000.0,
+ "snap": 1800,
+ "cases": [
+  {
+   "case": "A",
+   "label": "Experiment 1",
+   "note": "The cycle as it runs now",
+   "units": [
+    {
+     "supply": "STL_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": []
+  },
+  {
+   "case": "B",
+   "label": "Experiment 2",
+   "note": "Feed a bay instead of the corridor",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "FLO_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": []
+  },
+  {
+   "case": "F1",
+   "label": "Experiment 3",
+   "note": "Two units, four circulation fans, more liquid",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    }
+   ]
+  },
+  {
+   "case": "F2",
+   "label": "Experiment 4",
+   "note": "Same, but each blower opened to 50 m3/h",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 50.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 50.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    }
+   ]
+  },
+  {
+   "case": "F3",
+   "label": "Experiment 5",
+   "note": "Feed fans into the imager and the FLO, blower left at 10 m3/h",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "imgF",
+     "label": "Imager feed fan",
+     "size": "60 mm",
+     "centre": [
+      -930.0,
+      2280.0,
+      297.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 24
+    },
+    {
+     "name": "floF",
+     "label": "FLO feed fan",
+     "size": "60 mm",
+     "centre": [
+      -965.0,
+      1070.0,
+      42.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 36
+    }
+   ]
+  },
+  {
+   "case": "F4",
+   "label": "Experiment 6",
+   "note": "Feed fans into the FLO and the RX, blower 50 m3/h, less liquid",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 50.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 50.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 36
+    },
+    {
+     "name": "floF",
+     "label": "FLO feed fan",
+     "size": "60 mm",
+     "centre": [
+      -965.0,
+      1070.0,
+      42.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 36
+    }
+   ]
+  },
+  {
+   "case": "F5",
+   "label": "Experiment 7",
+   "note": "All four feed fans at once",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 50.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 50.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "imgF",
+     "label": "Imager feed fan",
+     "size": "60 mm",
+     "centre": [
+      -930.0,
+      2280.0,
+      297.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.0,
+     "Q_m3h": 19.4,
+     "cells": 24
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.0,
+     "Q_m3h": 19.4,
+     "cells": 36
+    },
+    {
+     "name": "floF",
+     "label": "FLO feed fan",
+     "size": "60 mm",
+     "centre": [
+      -965.0,
+      1070.0,
+      42.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.0,
+     "Q_m3h": 19.4,
+     "cells": 36
+    },
+    {
+     "name": "slotF",
+     "label": "Blind-slot fan",
+     "size": "60 mm",
+     "centre": [
+      -780.0,
+      1730.0,
+      -227.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.0,
+     "Q_m3h": 19.4,
+     "cells": 0
+    }
+   ]
+  },
+  {
+   "case": "F6",
+   "label": "Experiment 8 (recommended)",
+   "note": "Experiment 6 hardware, liquid raised to 1.35 / 1.15 mL per minute",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 50.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 50.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 36
+    },
+    {
+     "name": "floF",
+     "label": "FLO feed fan",
+     "size": "60 mm",
+     "centre": [
+      -965.0,
+      1070.0,
+      42.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 36
+    }
+   ]
+  }
+ ],
+ "ports": {
+  "FLO_lo": [
+   -1001.0,
+   716,
+   -321
+  ],
+  "FLO_hi": [
+   -1001.0,
+   716,
+   409
+  ],
+  "RX_lo": [
+   -1001.0,
+   2519,
+   -321
+  ],
+  "RX_hi": [
+   -1001.0,
+   2519,
+   631
+  ],
+  "STL_hi": [
+   0,
+   -559.0,
+   928
+  ],
+  "STL_lo": [
+   0,
+   -559.0,
+   -928
+  ],
+  "STR_hi": [
+   0,
+   3761.0,
+   928
+  ],
+  "STR_lo": [
+   0,
+   3761.0,
+   -928
+  ]
+ },
+ "boxes": {
+  "FLO": [
+   -911.0,
+   701.0,
+   -369.0,
+   -296.0,
+   1436.0,
+   456.0
+  ],
+  "IMAGER": [
+   -881.0,
+   2141.0,
+   246.0,
+   -386.0,
+   2501.0,
+   456.0
+  ],
+  "RX": [
+   -866.0,
+   2156.0,
+   -294.0,
+   -611.0,
+   2306.0,
+   -24.0
+  ],
+  "MW1": [
+   -581.0,
+   1721.0,
+   501.0,
+   -401.0,
+   1841.0,
+   591.0
+  ],
+  "MW2": [
+   -581.0,
+   1901.0,
+   501.0,
+   -401.0,
+   2036.0,
+   591.0
+  ],
+  "Incubator Side Chamber": [
+   -604,
+   274,
+   89,
+   -229,
+   424,
+   779
+  ],
+  "RX blind slot": [
+   -956,
+   1620,
+   -414,
+   -626,
+   1680,
+   171
+  ]
+ },
+ "bounds": [
+  -1001.0,
+  -559.0,
+  -1074.0,
+  229.0,
+  3761.0,
+  1086.0
+ ]
+}
