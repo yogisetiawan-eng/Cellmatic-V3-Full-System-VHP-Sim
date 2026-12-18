@@ -1,6 +1,6 @@
 {
  "A": {
-  "label": "Experiment 1",
+  "label": "Experiment A1",
   "note": "The cycle as it runs now",
   "units": [
    [
@@ -99,7 +99,7 @@
   }
  },
  "B": {
-  "label": "Experiment 2",
+  "label": "Experiment A2",
   "note": "Feed a bay instead of the corridor",
   "units": [
    [
@@ -198,7 +198,7 @@
   }
  },
  "F1": {
-  "label": "Experiment 3",
+  "label": "Experiment A3",
   "note": "Two units, four circulation fans, more liquid",
   "units": [
    [
@@ -309,7 +309,7 @@
   }
  },
  "F2": {
-  "label": "Experiment 4",
+  "label": "Experiment A4",
   "note": "Same, but each blower opened to 50 m3/h",
   "units": [
    [
@@ -420,7 +420,7 @@
   }
  },
  "F3": {
-  "label": "Experiment 5",
+  "label": "Experiment A5",
   "note": "Feed fans into the imager and the FLO, blower left at 10 m3/h",
   "units": [
    [
@@ -533,7 +533,7 @@
   }
  },
  "F4": {
-  "label": "Experiment 6",
+  "label": "Experiment A6",
   "note": "Feed fans into the FLO and the RX, blower 50 m3/h, less liquid",
   "units": [
    [
@@ -646,7 +646,7 @@
   }
  },
  "F5": {
-  "label": "Experiment 7",
+  "label": "Experiment A7",
   "note": "All four feed fans at once",
   "units": [
    [
@@ -761,8 +761,8 @@
   }
  },
  "F6": {
-  "label": "Experiment 8",
-  "note": "Experiment 6 hardware, liquid raised to 1.35 / 1.15 mL per minute",
+  "label": "Experiment A8",
+  "note": "Experiment A6 hardware, liquid raised to 1.35 / 1.15 mL per minute",
   "units": [
    [
     "RX_lo",
@@ -874,7 +874,7 @@
   }
  },
  "G2": {
-  "label": "Experiment 9",
+  "label": "Experiment B1",
   "note": "The FLO's own backpack fan put into the model, 97 m3/h",
   "units": [
    [
@@ -986,7 +986,7 @@
   }
  },
  "H1": {
-  "label": "Experiment 10",
+  "label": "Experiment B2",
   "note": "A 60 mm feed fan on the imager, 24 m3/h",
   "units": [
    [
@@ -1099,7 +1099,7 @@
   }
  },
  "H2": {
-  "label": "Experiment 11 (recommended)",
+  "label": "Experiment B3 (recommended)",
   "note": "The same fan at 48 m3/h",
   "units": [
    [
@@ -1212,7 +1212,7 @@
   }
  },
  "H3": {
-  "label": "Experiment 12",
+  "label": "Experiment B4",
   "note": "A stirring fan inside the FLO as well",
   "units": [
    [
@@ -1326,7 +1326,7 @@
   }
  },
  "H4": {
-  "label": "Experiment 13",
+  "label": "Experiment B5",
   "note": "The same stirring fan at a fifth of the flow",
   "units": [
    [

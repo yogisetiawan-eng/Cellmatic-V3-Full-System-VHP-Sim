@@ -8,7 +8,7 @@
 | Model | `Dummy CCS10.step` (Onshape doc `143ebd8d633a9f149274f47c`), air void 5.108 m³ |
 | Requirement | ≥ 300 ppm H₂O₂ everywhere, held ≥ 90 min |
 | Method | OpenFOAM steady airflow at 15 mm, then an H₂O₂ + water transport solver on that airflow |
-| Experiments | 13, each one change from the last |
+| Experiments | 13 in two series: **A1–A8** with the FLO's own fan off, as the test plan assumes, and **B1–B5** with it running at the 97 m³/h the machine really moves. Each is one change from the last |
 | Answer | 2 Puroxia units with their blowers opened to 50 m³/h, four 150 mm circulation fans, a 60 mm feed fan into the RX and a stronger one into the imager, and the FLO's own backpack fan left running. Open chamber 470 ppm, every instrument above 300 |
 | Today's cycle | one unit, 10 m³/h: the whole machine settles at 183 ppm and stays there |
 | Code and data | [`scripts/`](scripts/), [`results/`](results/), [web version with the 3D view](https://yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim/) |
@@ -71,15 +71,17 @@ All STACK, IS RX and IS FLO fans off, the waste storage opening sealed, the FLO 
 
 The test plan puts the FLO's exhaust at 0.5 sccm, which is 3 × 10⁻⁵ m³/h and would take about a year to change the FLO's 270 L of air once. The machine does not behave that way. Four centrifugal fans inside the FLO draw its air through a HEPA panel and discharge it back into cabinet 2 through a 300 × 300 mm cut-out in the backpack, and air is drawn in again through the window in the FLO's front face. Measured at the four corners of that cut-out, the face velocity averages **0.299 m/s**, which over 0.09 m² is **97 m³/h** — one air change of the FLO every ten seconds, and the same order as one of the circulation fans proposed below.
 
-Experiments 1 to 8 were run before this was known, with the FLO's front window modelled as a blind pocket and no flow through the instrument at all. Experiments 9 onwards open that window and run the backpack fan at 97 m³/h. **Where the two disagree, the later ones are right.**
+**This splits the experiments into two series.** Series **A** (A1–A8) was run before the measurement, with the FLO's front window modelled as a blind pocket and no flow through the instrument at all — in effect a "FLO fan off" machine, which is what the test plan describes but not what the hardware does. Series **B** (B1–B5) opens that window and runs the backpack fan at 97 m³/h.
+
+**Series A is kept for one reason only: it is where the Puroxia sizing was settled, and those conclusions are chamber-wide and survive.** Every number it gives for the inside of an instrument is void, and the recommendation comes from series B.
 
 ## 3. How the simulation works
 
-1. **Geometry.** The STEP file is voxelised at 15 mm into 1,513,523 air cells (1,513,923 from experiment 9, which opens the FLO's front window). The five instrument shells are hollowed and given their openings.
+1. **Geometry.** The STEP file is voxelised at 15 mm into 1,513,523 air cells (1,513,923 in series B, which opens the FLO's front window). The five instrument shells are hollowed and given their openings.
 2. **Airflow.** OpenFOAM `simpleFoam`, steady RANS with k-ω SST, 800 iterations. Each Puroxia is a pair of patches, supply and return. Each added fan is a small cell zone with a fixed velocity.
 3. **Vapour.** A transport solver carries H₂O₂ and water on that frozen airflow: wall decomposition as a sink, condensation wherever the mixture passes saturation, and each Puroxia metering liquid against the concentration at its own return port, exactly as the real controller does.
 4. **Reported** at 30 minutes of dwell, which is where the pattern has stopped changing.
-5. **Fans the machine already has** — the two media-warmer rear fans and, from experiment 9, the FLO's backpack fan — are in the model alongside the ones a proposal adds.
+5. **Fans the machine already has** — the two media-warmer rear fans and, in series B, the FLO's backpack fan — are in the model alongside the ones a proposal adds.
 
 **Five assumptions, stated plainly.** They are the reason to read the comparisons between experiments and not the absolute ppm.
 
@@ -99,28 +101,44 @@ The web version adds a **3D view** of the same data with three ways to look at i
 
 ## 4. The experiments
 
+Every experiment carries one parameter that the earlier revision of this journal did not: **whether the FLO's own backpack fan is running.** It is the largest single airflow in the machine, so it is what separates the two series.
+
+#### Series A — FLO fan off
+
+The machine the test plan describes, and the one this study assumed until the fan was measured. **The instrument-interior columns below are not valid for the real machine**; they are kept because A1–A8 are where the number of Puroxia units, the blower setting and the liquid rate were decided, and those are chamber-wide results that series B confirms.
+
 | # | Case | Change | Open chamber | Inside FLO | Inside imager | Inside RX | Incubator Side Chamber |
 |---|---|---|---|---|---|---|---|
-| 1 | A | the cycle as it runs now | 183 | 10 | 32 | 0 | 26 |
-| 2 | B | feed a bay instead of the corridor | 163 | 15 | 28 | 16 | 12 |
-| 3 | F1 | 2 units, 4 circulation fans, more liquid | 532 | 170 | 50 | 146 | 384 |
-| 4 | F2 | blowers opened 10 → 50 m³/h | 576 | 236 | 373 | 145 | 470 |
-| 5 | F3 | feed fans, blowers back at 10 m³/h | 316 | 319 | 882 | 78 | 326 |
-| 6 | F4 | FLO and RX feed fans, 50 m³/h, less liquid | 368 | 306 | 261 | 240 | 293 |
-| 7 | F5 | all four feed fans at once | 448 | 369 | 167 | 249 | 302 |
-| 8 | F6 | experiment 6 with the liquid raised | 466 | 390 | 328 | 304 | 371 |
-| | | *— from here on the FLO's own airflow is in the model —* | | | | | |
-| 9 | G2 | the FLO's backpack fan running at 97 m³/h | 471 | 334 | 1 | 300 | 302 |
-| 10 | H1 | a 60 mm feed fan on the imager, 24 m³/h | 470 | 317 | 187 | 329 | 312 |
-| 11 | **H2** | **the same fan at 48 m³/h** | **470** | **318** | **332** | **364** | **365** |
-| 12 | H3 | and a stirring fan inside the FLO, 48 m³/h | 436 | 450 | 309 | 298 | 459 |
-| 13 | H4 | the same stirring fan at 19 m³/h | 473 | 436 | 0 | 284 | 436 |
+| A1 | A | the cycle as it runs now | 183 | *10* | *32* | *0* | 26 |
+| A2 | B | feed a bay instead of the corridor | 163 | *15* | *28* | *16* | 12 |
+| A3 | F1 | 2 units, 4 circulation fans, more liquid | 532 | *170* | *50* | *146* | 384 |
+| A4 | F2 | blowers opened 10 → 50 m³/h | 576 | *236* | *373* | *145* | 470 |
+| A5 | F3 | feed fans, blowers back at 10 m³/h | 316 | *319* | *882* | *78* | 326 |
+| A6 | F4 | FLO and RX feed fans, 50 m³/h, less liquid | 368 | *306* | *261* | *240* | 293 |
+| A7 | F5 | all four feed fans at once | 448 | *369* | *167* | *249* | 302 |
+| A8 | F6 | A6 with the liquid raised | 466 | *390* | *328* | *304* | 371 |
 
-*Table 2 — mean ppm at 30 minutes. Bold is the recommendation. Experiments 1 to 8 have no flow through the FLO; 9 to 13 do, so compare within a block rather than across it.*
+#### Series B — FLO fan running, 97 m³/h
+
+The machine as it actually runs. **The recommendation comes from here.**
+
+| # | Case | Change | Open chamber | Inside FLO | Inside imager | Inside RX | Incubator Side Chamber |
+|---|---|---|---|---|---|---|---|
+| B1 | G2 | A8's hardware, with the FLO's backpack fan running | 471 | 334 | 1 | 300 | 302 |
+| B2 | H1 | a 60 mm feed fan on the imager, 24 m³/h | 470 | 317 | 187 | 329 | 312 |
+| B3 | **H2** | **the same fan at 48 m³/h** | **470** | **318** | **332** | **364** | **365** |
+| B4 | H3 | and a stirring fan inside the FLO, 48 m³/h | 436 | 450 | 309 | 298 | 459 |
+| B5 | H4 | the same stirring fan at 19 m³/h | 473 | 436 | 0 | 284 | 436 |
+
+*Table 2 — mean ppm at 30 minutes. Bold is the recommendation. Figures in italics are from a configuration the machine never runs in; read them only as a comparison within series A.*
 
 <!--VIEWER-->
 
-### Experiment 1 — the cycle as it runs now
+### Series A — with the FLO's own fan off
+
+*These eight ran with no flow through the FLO. Their chamber-wide conclusions hold; their instrument-interior numbers do not.*
+
+### Experiment A1 — the cycle as it runs now
 
 **Setup.** One Puroxia, supply `STL_lo`, return `STR_hi`, blower 10 m³/h, 0.7 mL/min for 3000 s then 0.5 mL/min. No added fans.
 
@@ -128,23 +146,23 @@ The web version adds a **3D view** of the same data with three ways to look at i
 |---|---|---|---|
 | Puroxia 1 | `STL_lo` (0, −559, −928) | `STR_hi` (0, 3761, 928) | 10 m³/h |
 
-![Experiment 1 setup](figs/A_setup.png)
-![Experiment 1 airflow](figs/A_flow.png)
-![Experiment 1 H2O2](figs/A_ppm.png)
+![Experiment A1 setup](figs/A_setup.png)
+![Experiment A1 airflow](figs/A_flow.png)
+![Experiment A1 H2O2](figs/A_ppm.png)
 
 **Result.** The chamber settles at **183 ppm** and stays there: 98% of the open volume is below 300 ppm, and the instruments are essentially untreated — FLO 10 ppm, imager 32, RX 0. Only 1.5 g condenses. The vapour is consumed by 52 m² of internal surface as fast as it arrives, so a longer dwell cannot help: this is a balance point, not a slow fill.
 
-### Experiment 2 — feed a bay instead of the corridor
+### Experiment A2 — feed a bay instead of the corridor
 
 **Change.** Same single unit, moved to `RX_lo` → `FLO_hi` so that it blows into a bay rather than along the corridor.
 
-![Experiment 2 setup](figs/B_setup.png)
-![Experiment 2 airflow](figs/B_flow.png)
-![Experiment 2 H2O2](figs/B_ppm.png)
+![Experiment A2 setup](figs/B_setup.png)
+![Experiment A2 airflow](figs/B_flow.png)
+![Experiment A2 H2O2](figs/B_ppm.png)
 
 **Result.** Slightly worse overall, 163 ppm. The RX bay rises to 251 ppm but cabinet 1 falls to 93. One unit cannot cover a 4.3 m machine wherever it is pointed, which settles the question of port choice alone.
 
-### Experiment 3 — two units, four circulation fans, more liquid
+### Experiment A3 — two units, four circulation fans, more liquid
 
 **Change.** Two Puroxia units at opposite ends, four 150 mm fans added, liquid raised to 1.7 / 1.4 mL/min per unit. Blowers still 10 m³/h.
 
@@ -153,33 +171,33 @@ The web version adds a **3D view** of the same data with three ways to look at i
 | Puroxia 1 | `RX_lo` (−1001, 2519, −321) | `STR_hi` (0, 3761, 928) | 10 m³/h |
 | Puroxia 2 | `FLO_lo` (−1001, 716, −321) | `STL_hi` (0, −559, 928) | 10 m³/h |
 
-![Experiment 3 setup](figs/F1_setup.png)
-![Experiment 3 airflow](figs/F1_flow.png)
-![Experiment 3 H2O2](figs/F1_ppm.png)
+![Experiment A3 setup](figs/F1_setup.png)
+![Experiment A3 airflow](figs/F1_flow.png)
+![Experiment A3 H2O2](figs/F1_ppm.png)
 
 **Result.** The open chamber jumps to 532 ppm and the Incubator Side Chamber to 384. But the instruments barely move — imager 50 ppm — and **78 g of liquid condenses**, most of it as a film at the two ports. The extra liquid is not reaching the chamber.
 
-### Experiment 4 — open the blowers
+### Experiment A4 — open the blowers
 
 **Change.** Nothing added. The two blowers go from 10 to 50 m³/h, same liquid.
 
-![Experiment 4 setup](figs/F2_setup.png)
-![Experiment 4 airflow](figs/F2_flow.png)
-![Experiment 4 H2O2](figs/F2_ppm.png)
+![Experiment A4 setup](figs/F2_setup.png)
+![Experiment A4 airflow](figs/F2_flow.png)
+![Experiment A4 H2O2](figs/F2_ppm.png)
 
-**Result.** The imager goes **50 → 373 ppm** with no fan added anywhere near it, and condensate falls from 78 to 71 g. The carrier air, not the liquid, was the limit: at 10 m³/h the stream leaving a 31 mm port is already past saturation, so the extra liquid condenses at the port instead of travelling. Open chamber 576 ppm — now too rich, which experiments 6 to 8 trade back for less condensation.
+**Result.** The imager goes **50 → 373 ppm** with no fan added anywhere near it, and condensate falls from 78 to 71 g. The carrier air, not the liquid, was the limit: at 10 m³/h the stream leaving a 31 mm port is already past saturation, so the extra liquid condenses at the port instead of travelling. Open chamber 576 ppm — now too rich, which A6 to A8 trade back for less condensation.
 
-### Experiment 5 — feed fans with the blowers left low
+### Experiment A5 — feed fans with the blowers left low
 
 **Change.** A 60 mm fan into the imager's rear slot and one into the FLO backpack, blowers deliberately kept at 10 m³/h to separate the two effects.
 
-![Experiment 5 setup](figs/F3_setup.png)
-![Experiment 5 airflow](figs/F3_flow.png)
-![Experiment 5 H2O2](figs/F3_ppm.png)
+![Experiment A5 setup](figs/F3_setup.png)
+![Experiment A5 airflow](figs/F3_flow.png)
+![Experiment A5 H2O2](figs/F3_ppm.png)
 
 **Result.** The imager reaches 882 ppm and the FLO 319, but the open chamber falls to 316 and **130 g condenses** — the worst of any experiment. A feed fan moves vapour from the bay into one box; it does not make more of it. Fans and blower are not interchangeable.
 
-### Experiment 6 — the right blower with the right fans
+### Experiment A6 — the right blower with the right fans
 
 **Change.** Blowers at 50 m³/h, feed fans into the FLO and the **RX** (not the imager), liquid reduced to 1.0 / 0.8 mL/min.
 
@@ -192,29 +210,29 @@ The web version adds a **3D view** of the same data with three ways to look at i
 | RX feed fan | 60 mm | (−650, 2260, −122) | +x | 2.5 m/s | 24 m³/h | 36 |
 | FLO feed fan | 60 mm | (−965, 1070, 42) | +x | 2.5 m/s | 24 m³/h | 36 |
 
-![Experiment 6 setup](figs/F4_setup.png)
-![Experiment 6 airflow](figs/F4_flow.png)
-![Experiment 6 H2O2](figs/F4_ppm.png)
+![Experiment A6 setup](figs/F4_setup.png)
+![Experiment A6 airflow](figs/F4_flow.png)
+![Experiment A6 H2O2](figs/F4_ppm.png)
 
 **Result.** RX climbs 145 → 240 ppm and condensate drops to 18 g, but the imager falls 373 → 261: the RX fan takes the bay air that used to pass the imager's slot. Everything is close to 300 but little of it clears it. The liquid was cut too far.
 
-### Experiment 7 — all four feed fans at once
+### Experiment A7 — all four feed fans at once
 
 **Change.** Imager, RX, FLO and a blind-slot fan, all together, liquid 1.3 / 1.1 mL/min.
 
-![Experiment 7 setup](figs/F5_setup.png)
-![Experiment 7 airflow](figs/F5_flow.png)
-![Experiment 7 H2O2](figs/F5_ppm.png)
+![Experiment A7 setup](figs/F5_setup.png)
+![Experiment A7 airflow](figs/F5_flow.png)
+![Experiment A7 H2O2](figs/F5_ppm.png)
 
 **Result.** The imager collapses to **167 ppm** — worse than with no imager fan at all. Four fans divide one bay's airflow four ways. The blind-slot fan caught no air cell at all (the 30 mm gap is narrower than the fan), so it did nothing. This experiment is the proof that more fans is not better.
 
-### Experiment 8 — everything above 300, before the FLO was modelled
+### Experiment A8 — everything above 300, with the FLO's fan off
 
-**Change.** Experiment 6's hardware exactly, with the liquid raised to 1.35 / 1.15 mL/min per unit.
+**Change.** A6's hardware exactly, with the liquid raised to 1.35 / 1.15 mL/min per unit.
 
-![Experiment 8 setup](figs/F6_setup.png)
-![Experiment 8 airflow](figs/F6_flow.png)
-![Experiment 8 H2O2](figs/F6_ppm.png)
+![Experiment A8 setup](figs/F6_setup.png)
+![Experiment A8 airflow](figs/F6_flow.png)
+![Experiment A8 H2O2](figs/F6_ppm.png)
 
 **Result.** Every region mean clears 300 ppm.
 
@@ -230,39 +248,43 @@ The web version adds a **3D view** of the same data with three ways to look at i
 
 Condensate 41 g over the chamber's 52 m², and the two Puroxia sensors read 473 and 398 ppm against a 466 ppm chamber — honest, with room below the 1000 ppm cut-out.
 
-**This was the recommendation until the FLO's own airflow was measured.** Two parts of it are wrong. The FLO's interior here is a blind pocket fed by a 60 mm fan aimed *into* the backpack, which is against the direction the machine's own fans move air; and the imager's 328 ppm is earned from a bay flow that does not exist once the FLO is drawing 97 m³/h through cabinet 2. Experiments 9 to 13 redo it properly.
+**This was the recommendation until the FLO's own airflow was measured, and it is no longer one.** Two parts of it are wrong. The FLO's interior here is a blind pocket fed by a 60 mm fan aimed *into* the backpack, which is against the direction the machine's own fans move air; and the imager's 328 ppm is earned from a bay flow that does not exist once the FLO is drawing 97 m³/h through cabinet 2. Series B redoes it properly.
 
-### Experiment 9 — the FLO's backpack fan in the model
+### Series B — with the FLO's own fan running
 
-**Change.** The FLO's front window is opened into its interior, the wrongly aimed FLO feed fan is removed, and the backpack discharges 97 m³/h back into cabinet 2 — the machine as it actually runs. Everything else is experiment 8.
+*The machine as it is. Everything from here is valid for the real CCS10.*
 
-![Experiment 9 setup](figs/G2_setup.png)
-![Experiment 9 airflow](figs/G2_flow.png)
-![Experiment 9 H2O2](figs/G2_ppm.png)
+### Experiment B1 — the FLO's backpack fan in the model
+
+**Change.** The FLO's front window is opened into its interior, the wrongly aimed FLO feed fan is removed, and the backpack discharges 97 m³/h back into cabinet 2 — the machine as it actually runs. Everything else is A8.
+
+![Experiment B1 setup](figs/G2_setup.png)
+![Experiment B1 airflow](figs/G2_flow.png)
+![Experiment B1 H2O2](figs/G2_ppm.png)
 
 **Result.** The open chamber does not suffer: 471 ppm against 466, and the corridor, both bays and the media warmers all hold. The FLO's interior reaches 334 ppm, which is a real number for the first time rather than an artefact of a sealed pocket.
 
-**The imager collapses to 1 ppm.** Not low — effectively nothing. The air speed inside the imager falls from 23 mm/s in experiment 8 to 8 mm/s: the FLO's 97 m³/h drags the RX bay's air past the imager's opening instead of through it, and the 60 mm RX feed fan cannot compete with it. With no air crossing the box, no peroxide arrives.
+**The imager collapses to 1 ppm.** Not low — effectively nothing. The air speed inside the imager falls from 23 mm/s in A8 to 8 mm/s: the FLO's 97 m³/h drags the RX bay's air past the imager's opening instead of through it, and the 60 mm RX feed fan cannot compete with it. With no air crossing the box, no peroxide arrives.
 
-### Experiment 10 — a feed fan on the imager
+### Experiment B2 — a feed fan on the imager
 
-**Change.** Experiment 9 plus a 60 mm fan at the imager's rear slot, 24 m³/h, the same size used elsewhere.
+**Change.** B1 plus a 60 mm fan at the imager's rear slot, 24 m³/h, the same size used elsewhere.
 
-![Experiment 10 setup](figs/H1_setup.png)
-![Experiment 10 airflow](figs/H1_flow.png)
-![Experiment 10 H2O2](figs/H1_ppm.png)
+![Experiment B2 setup](figs/H1_setup.png)
+![Experiment B2 airflow](figs/H1_flow.png)
+![Experiment B2 H2O2](figs/H1_ppm.png)
 
 **Result.** The imager goes from 1 to 187 ppm and the RX gains too, 300 to 329. Still well short of 300 inside the imager, so one fan of that size is not enough against the FLO's draw.
 
-This reverses the conclusion of experiment 7. There, a fan on the imager made it worse by stealing bay flow; here the imager has no bay flow left to lose, so the fan can only help.
+This reverses the conclusion of A7. There, a fan on the imager made it worse by stealing bay flow; here the imager has no bay flow left to lose, so the fan can only help.
 
-### Experiment 11 — the same fan at twice the flow
+### Experiment B3 — the same fan at twice the flow
 
 **Change.** The imager feed fan run at 5 m/s instead of 2.5, about 48 m³/h — a 60 mm fan at full speed rather than throttled.
 
-![Experiment 11 setup](figs/H2_setup.png)
-![Experiment 11 airflow](figs/H2_flow.png)
-![Experiment 11 H2O2](figs/H2_ppm.png)
+![Experiment B3 setup](figs/H2_setup.png)
+![Experiment B3 airflow](figs/H2_flow.png)
+![Experiment B3 H2O2](figs/H2_ppm.png)
 
 **Result.** Every region mean clears 300 ppm.
 
@@ -278,35 +300,35 @@ This reverses the conclusion of experiment 7. There, a fan on the imager made it
 
 Condensate 43 g, sensors 474 and 460 ppm against a 470 ppm chamber.
 
-The RX is now comfortable rather than marginal, and the imager is back where experiment 8 claimed it was. The weak point has moved to the FLO: its mean passes, but a third of its interior does not. Air enters the front window at about x = −670 and leaves at the backpack at x = −878, so it crosses one slice of the cabinet and the half nearer the corridor is never swept.
+The RX is now comfortable rather than marginal, and the imager is back where A8 claimed it was. The weak point has moved to the FLO: its mean passes, but a third of its interior does not. Air enters the front window at about x = −670 and leaves at the backpack at x = −878, so it crosses one slice of the cabinet and the half nearer the corridor is never swept.
 
-### Experiment 12 — stir the FLO as well
+### Experiment B4 — stir the FLO as well
 
-**Change.** Experiment 11 plus a 60 mm fan inside the FLO at its corridor-side wall, 48 m³/h, pushing the stagnant half towards the window-to-backpack stream.
+**Change.** B3 plus a 60 mm fan inside the FLO at its corridor-side wall, 48 m³/h, pushing the stagnant half towards the window-to-backpack stream.
 
-![Experiment 12 setup](figs/H3_setup.png)
-![Experiment 12 airflow](figs/H3_flow.png)
-![Experiment 12 H2O2](figs/H3_ppm.png)
+![Experiment B4 setup](figs/H3_setup.png)
+![Experiment B4 airflow](figs/H3_flow.png)
+![Experiment B4 H2O2](figs/H3_ppm.png)
 
 **Result.** The FLO is solved — 450 ppm with nothing below 300 — and the Incubator Side Chamber rises to 459. But the RX falls to 298 with 90% of its volume short, the imager to 309, and the open chamber to 436. Blowing the FLO's air out into cabinet 2 pushes the supply away from the RX bay.
 
-### Experiment 13 — the same fan, gentler
+### Experiment B5 — the same fan, gentler
 
 **Change.** The FLO stirring fan at 2 m/s instead of 5, about 19 m³/h, looking for a setting that keeps both.
 
-![Experiment 13 setup](figs/H4_setup.png)
-![Experiment 13 airflow](figs/H4_flow.png)
-![Experiment 13 H2O2](figs/H4_ppm.png)
+![Experiment B5 setup](figs/H4_setup.png)
+![Experiment B5 airflow](figs/H4_flow.png)
+![Experiment B5 H2O2](figs/H4_ppm.png)
 
 **Result.** No such setting. The FLO still comes up (436) and the open chamber recovers (473), but the imager collapses again to 0 and the RX to 284. The imager's feed is the fragile part of this machine: it depends on a thin stream of bay air that any other fan in cabinet 2 or 3 can divert.
 
 ## 5. Why it fails today, and what fixed it
 
-1. **One unit cannot overcome the wall loss.** 52 m² of surface consumes peroxide as fast as 0.7 mL/min supplies it, which pins the machine at 183 ppm however long the dwell runs. Experiments 1 and 2.
-2. **The blower, not the liquid rate, is the ceiling.** At 10 m³/h the vapour leaving a 31 mm port is already supersaturated, so extra liquid condenses at the port. Opening the blower to 50 m³/h lifted the imager from 50 to 373 ppm with no other change. Experiments 3 and 4.
-3. **Feed fans compete for the same bay air.** The RX fan cost the imager 112 ppm; adding an imager fan on top cost it another 94. Experiments 5, 6 and 7.
-4. **The FLO's own fan is the largest single airflow in the machine.** 97 m³/h through cabinet 2 ventilates the FLO but drags the RX bay's air past the imager's opening instead of through it, dropping the imager to 1 ppm. Experiment 9.
-5. **Which way a fan points matters more than that it is there.** The FLO feed fan of experiments 5 to 8 blew against the instrument's own flow and did nothing useful; one 60 mm fan aimed into the imager's rear slot at full speed is worth 331 ppm inside that box. Experiments 9 to 11.
+1. **One unit cannot overcome the wall loss.** 52 m² of surface consumes peroxide as fast as 0.7 mL/min supplies it, which pins the machine at 183 ppm however long the dwell runs. A1 and A2.
+2. **The blower, not the liquid rate, is the ceiling.** At 10 m³/h the vapour leaving a 31 mm port is already supersaturated, so extra liquid condenses at the port. Opening the blower to 50 m³/h lifted the imager from 50 to 373 ppm with no other change. A3 and A4.
+3. **Feed fans compete for the same bay air.** The RX fan cost the imager 112 ppm; adding an imager fan on top cost it another 94. A5, A6 and A7, and confirmed with the FLO running in B4 and B5.
+4. **The FLO's own fan is the largest single airflow in the machine.** 97 m³/h through cabinet 2 ventilates the FLO but drags the RX bay's air past the imager's opening instead of through it, dropping the imager to 1 ppm. B1.
+5. **Which way a fan points matters more than that it is there.** The FLO feed fan of A5 to A8 blew against the instrument's own flow and did nothing useful; one 60 mm fan aimed into the imager's rear slot at full speed is worth 331 ppm inside that box. B1 to B3.
 
 ## 6. The recommended setup
 
@@ -350,9 +372,9 @@ Two changes from the earlier revision of this journal:
 
 ## 7. What is still below 300 ppm
 
-| Place | Size | Under experiment 11 | What would fix it |
+| Place | Size | Under B3 | What would fix it |
 |---|---|---|---|
-| **FLO interior, corridor-side half** | **34% of 270 L** | **mean 318, lowest cells 30 ppm** | **stirring it works (experiment 12: 450 ppm, nothing short) but costs the RX. The way out is to stage it: run the stirring fan for part of the dwell and the RX feed for the rest, so each gets its turn. Not yet simulated — the solver carries vapour on one frozen airflow, so a staged cycle needs two fields in sequence** |
+| **FLO interior, corridor-side half** | **34% of 270 L** | **mean 318, lowest cells 30 ppm** | **stirring it works (B4: 450 ppm, nothing short) but costs the RX. The way out is to stage it: run the stirring fan for part of the dwell and the RX feed for the rest, so each gets its turn. Not yet simulated — the solver carries vapour on one frozen airflow, so a staged cycle needs two fields in sequence** |
 | Imager interior, lower part | 19% of 37 L | mean 332, lowest cells 106 | depends entirely on where the real openings are |
 | RX blind slot, y ≈ 1650 | 9 L, 3.7 L short | a 30 mm gap 600 mm deep, open only at its top | a vent or a thin tube; a fan does not fit, and the cavity literature puts a gap this narrow outside reach |
 | Incubator Side Chamber, back of the middle shelf | 5% of 43 L | 213–299 ppm | aim corridor fan 1 into the opening, or add a fifth 150 mm fan at y ≈ 350. Not yet simulated |

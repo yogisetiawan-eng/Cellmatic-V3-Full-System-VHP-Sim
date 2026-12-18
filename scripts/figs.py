@@ -112,5 +112,5 @@ if __name__=='__main__':
     EXP=json.load(open('/home/user/ccs/scripts/experiments.json'))
     for e in EXP:
         m=e.get('mesh','a')
-        setup_fig(e['case'],e['label'],e['note'],m); ppm_fig(e['case'],e['label'],mesh=m); flow_fig(e['case'],e['label'],e.get('flow'),mesh=m)
+        setup_fig(e['case'],e['label'],e['note'],m); ppm_fig(e['case'],e['label'],snap=e.get('snap',1800),mesh=m); flow_fig(e['case'],e['label'],e.get('flow'),mesh=m)
         print('done',e['case'],flush=True)
