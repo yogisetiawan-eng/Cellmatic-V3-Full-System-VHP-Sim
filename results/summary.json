@@ -1,0 +1,876 @@
+{
+ "A": {
+  "label": "Experiment 1",
+  "note": "The cycle as it runs now",
+  "units": [
+   [
+    "STL_lo",
+    "STR_hi",
+    0.002778
+   ]
+  ],
+  "fans": [],
+  "q": 0.7,
+  "qd": 0.5,
+  "blower": 10.0008,
+  "cond_g": 1.5263355261517826,
+  "sensors": [
+   223
+  ],
+  "rh": [
+   53
+  ],
+  "reg": {
+   "in_FLO": {
+    "mean": 10,
+    "min": 0,
+    "f300": 100.0
+   },
+   "in_IMAGER": {
+    "mean": 32,
+    "min": 1,
+    "f300": 100.0
+   },
+   "in_RX": {
+    "mean": 0,
+    "min": 0,
+    "f300": 100.0
+   },
+   "in_MW1": {
+    "mean": 149,
+    "min": 117,
+    "f300": 100.0
+   },
+   "in_MW2": {
+    "mean": 140,
+    "min": 123,
+    "f300": 100.0
+   },
+   "cor_cab1": {
+    "mean": 158,
+    "min": 0,
+    "f300": 97.8
+   },
+   "cor_cab2": {
+    "mean": 207,
+    "min": 25,
+    "f300": 95.4
+   },
+   "cor_cab3": {
+    "mean": 213,
+    "min": 30,
+    "f300": 98.1
+   },
+   "cor_cab4": {
+    "mean": 236,
+    "min": 59,
+    "f300": 100.0
+   },
+   "bay_FLO": {
+    "mean": 114,
+    "min": 0,
+    "f300": 100.0
+   },
+   "bay_RX": {
+    "mean": 121,
+    "min": 0,
+    "f300": 100.0
+   },
+   "recess_cab1": {
+    "mean": 26,
+    "min": 0,
+    "f300": 100.0
+   },
+   "plenum_top": {
+    "mean": 180,
+    "min": 23,
+    "f300": 100.0
+   },
+   "plenum_bot": {
+    "mean": 262,
+    "min": 0,
+    "f300": 70.3
+   },
+   "open_all": {
+    "mean": 183,
+    "min": 0,
+    "f300": 98.3
+   }
+  }
+ },
+ "B": {
+  "label": "Experiment 2",
+  "note": "Feed a bay instead of the corridor",
+  "units": [
+   [
+    "RX_lo",
+    "FLO_hi",
+    0.002778
+   ]
+  ],
+  "fans": [],
+  "q": 0.7,
+  "qd": 0.5,
+  "blower": 10.0008,
+  "cond_g": 1.1194116849327216,
+  "sensors": [
+   56
+  ],
+  "rh": [
+   51
+  ],
+  "reg": {
+   "in_FLO": {
+    "mean": 15,
+    "min": 0,
+    "f300": 100.0
+   },
+   "in_IMAGER": {
+    "mean": 28,
+    "min": 0,
+    "f300": 100.0
+   },
+   "in_RX": {
+    "mean": 16,
+    "min": 0,
+    "f300": 100.0
+   },
+   "in_MW1": {
+    "mean": 165,
+    "min": 142,
+    "f300": 100.0
+   },
+   "in_MW2": {
+    "mean": 180,
+    "min": 160,
+    "f300": 100.0
+   },
+   "cor_cab1": {
+    "mean": 93,
+    "min": 1,
+    "f300": 100.0
+   },
+   "cor_cab2": {
+    "mean": 108,
+    "min": 7,
+    "f300": 100.0
+   },
+   "cor_cab3": {
+    "mean": 239,
+    "min": 48,
+    "f300": 81.5
+   },
+   "cor_cab4": {
+    "mean": 230,
+    "min": 23,
+    "f300": 96.0
+   },
+   "bay_FLO": {
+    "mean": 57,
+    "min": 0,
+    "f300": 100.0
+   },
+   "bay_RX": {
+    "mean": 251,
+    "min": 0,
+    "f300": 74.9
+   },
+   "recess_cab1": {
+    "mean": 12,
+    "min": 0,
+    "f300": 100.0
+   },
+   "plenum_top": {
+    "mean": 163,
+    "min": 1,
+    "f300": 94.0
+   },
+   "plenum_bot": {
+    "mean": 181,
+    "min": 3,
+    "f300": 89.4
+   },
+   "open_all": {
+    "mean": 163,
+    "min": 0,
+    "f300": 92.9
+   }
+  }
+ },
+ "F1": {
+  "label": "Experiment 3",
+  "note": "Two units, four circulation fans, more liquid",
+  "units": [
+   [
+    "RX_lo",
+    "STR_hi",
+    0.002778
+   ],
+   [
+    "FLO_lo",
+    "STL_hi",
+    0.002778
+   ]
+  ],
+  "fans": [
+   "corA",
+   "corB",
+   "bayF",
+   "bayR"
+  ],
+  "q": 1.7,
+  "qd": 1.4,
+  "blower": 10.0008,
+  "cond_g": 77.93318717936174,
+  "sensors": [
+   494,
+   442
+  ],
+  "rh": [
+   44,
+   42
+  ],
+  "reg": {
+   "in_FLO": {
+    "mean": 170,
+    "min": 0,
+    "f300": 97.8
+   },
+   "in_IMAGER": {
+    "mean": 50,
+    "min": 0,
+    "f300": 99.4
+   },
+   "in_RX": {
+    "mean": 146,
+    "min": 14,
+    "f300": 99.7
+   },
+   "in_MW1": {
+    "mean": 509,
+    "min": 485,
+    "f300": 0.0
+   },
+   "in_MW2": {
+    "mean": 495,
+    "min": 469,
+    "f300": 0.0
+   },
+   "cor_cab1": {
+    "mean": 521,
+    "min": 220,
+    "f300": 0.0
+   },
+   "cor_cab2": {
+    "mean": 536,
+    "min": 217,
+    "f300": 0.0
+   },
+   "cor_cab3": {
+    "mean": 549,
+    "min": 194,
+    "f300": 0.1
+   },
+   "cor_cab4": {
+    "mean": 518,
+    "min": 316,
+    "f300": 0.0
+   },
+   "bay_FLO": {
+    "mean": 530,
+    "min": 243,
+    "f300": 0.1
+   },
+   "bay_RX": {
+    "mean": 558,
+    "min": 0,
+    "f300": 3.3
+   },
+   "recess_cab1": {
+    "mean": 384,
+    "min": 21,
+    "f300": 11.4
+   },
+   "plenum_top": {
+    "mean": 487,
+    "min": 217,
+    "f300": 0.1
+   },
+   "plenum_bot": {
+    "mean": 473,
+    "min": 239,
+    "f300": 0.4
+   },
+   "open_all": {
+    "mean": 532,
+    "min": 0,
+    "f300": 0.5
+   }
+  }
+ },
+ "F2": {
+  "label": "Experiment 4",
+  "note": "Same, but each blower opened to 50 m3/h",
+  "units": [
+   [
+    "RX_lo",
+    "STR_hi",
+    0.01389
+   ],
+   [
+    "FLO_lo",
+    "STL_hi",
+    0.01389
+   ]
+  ],
+  "fans": [
+   "corA",
+   "corB",
+   "bayF",
+   "bayR"
+  ],
+  "q": 1.7,
+  "qd": 1.4,
+  "blower": 50.004,
+  "cond_g": 70.58222508994564,
+  "sensors": [
+   575,
+   517
+  ],
+  "rh": [
+   48,
+   47
+  ],
+  "reg": {
+   "in_FLO": {
+    "mean": 236,
+    "min": 1,
+    "f300": 87.8
+   },
+   "in_IMAGER": {
+    "mean": 373,
+    "min": 64,
+    "f300": 12.9
+   },
+   "in_RX": {
+    "mean": 145,
+    "min": 47,
+    "f300": 100.0
+   },
+   "in_MW1": {
+    "mean": 537,
+    "min": 498,
+    "f300": 0.0
+   },
+   "in_MW2": {
+    "mean": 527,
+    "min": 498,
+    "f300": 0.0
+   },
+   "cor_cab1": {
+    "mean": 562,
+    "min": 235,
+    "f300": 0.0
+   },
+   "cor_cab2": {
+    "mean": 579,
+    "min": 305,
+    "f300": 0.0
+   },
+   "cor_cab3": {
+    "mean": 591,
+    "min": 430,
+    "f300": 0.0
+   },
+   "cor_cab4": {
+    "mean": 586,
+    "min": 287,
+    "f300": 0.0
+   },
+   "bay_FLO": {
+    "mean": 583,
+    "min": 28,
+    "f300": 0.2
+   },
+   "bay_RX": {
+    "mean": 559,
+    "min": 0,
+    "f300": 1.8
+   },
+   "recess_cab1": {
+    "mean": 470,
+    "min": 170,
+    "f300": 0.8
+   },
+   "plenum_top": {
+    "mean": 561,
+    "min": 278,
+    "f300": 0.0
+   },
+   "plenum_bot": {
+    "mean": 573,
+    "min": 295,
+    "f300": 0.0
+   },
+   "open_all": {
+    "mean": 576,
+    "min": 0,
+    "f300": 0.2
+   }
+  }
+ },
+ "F3": {
+  "label": "Experiment 5",
+  "note": "Feed fans into the imager and the FLO, blower left at 10 m3/h",
+  "units": [
+   [
+    "RX_lo",
+    "STR_hi",
+    0.002778
+   ],
+   [
+    "FLO_lo",
+    "STL_hi",
+    0.002778
+   ]
+  ],
+  "fans": [
+   "corA",
+   "corB",
+   "bayF",
+   "bayR",
+   "imgF",
+   "floF"
+  ],
+  "q": 1.7,
+  "qd": 1.4,
+  "blower": 10.0008,
+  "cond_g": 130.18972715445545,
+  "sensors": [
+   311,
+   311
+  ],
+  "rh": [
+   7,
+   7
+  ],
+  "reg": {
+   "in_FLO": {
+    "mean": 319,
+    "min": 79,
+    "f300": 19.6
+   },
+   "in_IMAGER": {
+    "mean": 882,
+    "min": 342,
+    "f300": 0.0
+   },
+   "in_RX": {
+    "mean": 78,
+    "min": 7,
+    "f300": 100.0
+   },
+   "in_MW1": {
+    "mean": 287,
+    "min": 266,
+    "f300": 89.8
+   },
+   "in_MW2": {
+    "mean": 273,
+    "min": 231,
+    "f300": 100.0
+   },
+   "cor_cab1": {
+    "mean": 315,
+    "min": 220,
+    "f300": 0.1
+   },
+   "cor_cab2": {
+    "mean": 314,
+    "min": 276,
+    "f300": 0.3
+   },
+   "cor_cab3": {
+    "mean": 315,
+    "min": 233,
+    "f300": 1.5
+   },
+   "cor_cab4": {
+    "mean": 315,
+    "min": 263,
+    "f300": 0.2
+   },
+   "bay_FLO": {
+    "mean": 314,
+    "min": 269,
+    "f300": 0.2
+   },
+   "bay_RX": {
+    "mean": 327,
+    "min": 41,
+    "f300": 2.6
+   },
+   "recess_cab1": {
+    "mean": 326,
+    "min": 297,
+    "f300": 0.0
+   },
+   "plenum_top": {
+    "mean": 312,
+    "min": 220,
+    "f300": 4.6
+   },
+   "plenum_bot": {
+    "mean": 313,
+    "min": 263,
+    "f300": 2.7
+   },
+   "open_all": {
+    "mean": 316,
+    "min": 41,
+    "f300": 0.7
+   }
+  }
+ },
+ "F4": {
+  "label": "Experiment 6",
+  "note": "Feed fans into the FLO and the RX, blower 50 m3/h, less liquid",
+  "units": [
+   [
+    "RX_lo",
+    "STR_hi",
+    0.01389
+   ],
+   [
+    "FLO_lo",
+    "STL_hi",
+    0.01389
+   ]
+  ],
+  "fans": [
+   "corA",
+   "corB",
+   "bayF",
+   "bayR",
+   "rxF",
+   "floF"
+  ],
+  "q": 1.0,
+  "qd": 0.8,
+  "blower": 50.004,
+  "cond_g": 18.327176518472054,
+  "sensors": [
+   374,
+   314
+  ],
+  "rh": [
+   62,
+   57
+  ],
+  "reg": {
+   "in_FLO": {
+    "mean": 306,
+    "min": 141,
+    "f300": 31.9
+   },
+   "in_IMAGER": {
+    "mean": 261,
+    "min": 69,
+    "f300": 89.6
+   },
+   "in_RX": {
+    "mean": 240,
+    "min": 224,
+    "f300": 99.9
+   },
+   "in_MW1": {
+    "mean": 359,
+    "min": 337,
+    "f300": 0.0
+   },
+   "in_MW2": {
+    "mean": 324,
+    "min": 302,
+    "f300": 0.0
+   },
+   "cor_cab1": {
+    "mean": 351,
+    "min": 174,
+    "f300": 1.1
+   },
+   "cor_cab2": {
+    "mean": 369,
+    "min": 258,
+    "f300": 0.2
+   },
+   "cor_cab3": {
+    "mean": 377,
+    "min": 235,
+    "f300": 0.0
+   },
+   "cor_cab4": {
+    "mean": 376,
+    "min": 246,
+    "f300": 0.0
+   },
+   "bay_FLO": {
+    "mean": 374,
+    "min": 283,
+    "f300": 0.1
+   },
+   "bay_RX": {
+    "mean": 366,
+    "min": 61,
+    "f300": 6.2
+   },
+   "recess_cab1": {
+    "mean": 293,
+    "min": 201,
+    "f300": 53.9
+   },
+   "plenum_top": {
+    "mean": 356,
+    "min": 174,
+    "f300": 2.2
+   },
+   "plenum_bot": {
+    "mean": 366,
+    "min": 258,
+    "f300": 1.0
+   },
+   "open_all": {
+    "mean": 368,
+    "min": 61,
+    "f300": 1.5
+   }
+  }
+ },
+ "F5": {
+  "label": "Experiment 7",
+  "note": "All four feed fans at once",
+  "units": [
+   [
+    "RX_lo",
+    "STR_hi",
+    0.01389
+   ],
+   [
+    "FLO_lo",
+    "STL_hi",
+    0.01389
+   ]
+  ],
+  "fans": [
+   "corA",
+   "corB",
+   "bayF",
+   "bayR",
+   "imgF",
+   "rxF",
+   "floF",
+   "slotF"
+  ],
+  "q": 1.3,
+  "qd": 1.1,
+  "blower": 50.004,
+  "cond_g": 36.25864976416935,
+  "sensors": [
+   445,
+   419
+  ],
+  "rh": [
+   60,
+   59
+  ],
+  "reg": {
+   "in_FLO": {
+    "mean": 369,
+    "min": 60,
+    "f300": 5.7
+   },
+   "in_IMAGER": {
+    "mean": 167,
+    "min": 9,
+    "f300": 97.8
+   },
+   "in_RX": {
+    "mean": 249,
+    "min": 234,
+    "f300": 99.9
+   },
+   "in_MW1": {
+    "mean": 416,
+    "min": 389,
+    "f300": 0.0
+   },
+   "in_MW2": {
+    "mean": 359,
+    "min": 336,
+    "f300": 0.0
+   },
+   "cor_cab1": {
+    "mean": 443,
+    "min": 5,
+    "f300": 0.1
+   },
+   "cor_cab2": {
+    "mean": 453,
+    "min": 362,
+    "f300": 0.0
+   },
+   "cor_cab3": {
+    "mean": 458,
+    "min": 312,
+    "f300": 0.0
+   },
+   "cor_cab4": {
+    "mean": 454,
+    "min": 337,
+    "f300": 0.0
+   },
+   "bay_FLO": {
+    "mean": 454,
+    "min": 313,
+    "f300": 0.0
+   },
+   "bay_RX": {
+    "mean": 429,
+    "min": 17,
+    "f300": 3.8
+   },
+   "recess_cab1": {
+    "mean": 302,
+    "min": 56,
+    "f300": 43.6
+   },
+   "plenum_top": {
+    "mean": 439,
+    "min": 358,
+    "f300": 0.0
+   },
+   "plenum_bot": {
+    "mean": 438,
+    "min": 5,
+    "f300": 0.7
+   },
+   "open_all": {
+    "mean": 448,
+    "min": 5,
+    "f300": 0.8
+   }
+  }
+ },
+ "F6": {
+  "label": "Experiment 8 (recommended)",
+  "note": "Experiment 6 hardware, liquid raised to 1.35 / 1.15 mL per minute",
+  "units": [
+   [
+    "RX_lo",
+    "STR_hi",
+    0.01389
+   ],
+   [
+    "FLO_lo",
+    "STL_hi",
+    0.01389
+   ]
+  ],
+  "fans": [
+   "corA",
+   "corB",
+   "bayF",
+   "bayR",
+   "rxF",
+   "floF"
+  ],
+  "q": 1.35,
+  "qd": 1.15,
+  "blower": 50.004,
+  "cond_g": 40.77081364641584,
+  "sensors": [
+   473,
+   398
+  ],
+  "rh": [
+   57,
+   53
+  ],
+  "reg": {
+   "in_FLO": {
+    "mean": 390,
+    "min": 180,
+    "f300": 2.5
+   },
+   "in_IMAGER": {
+    "mean": 328,
+    "min": 89,
+    "f300": 19.0
+   },
+   "in_RX": {
+    "mean": 304,
+    "min": 283,
+    "f300": 15.9
+   },
+   "in_MW1": {
+    "mean": 455,
+    "min": 427,
+    "f300": 0.0
+   },
+   "in_MW2": {
+    "mean": 409,
+    "min": 382,
+    "f300": 0.0
+   },
+   "cor_cab1": {
+    "mean": 444,
+    "min": 220,
+    "f300": 0.0
+   },
+   "cor_cab2": {
+    "mean": 468,
+    "min": 327,
+    "f300": 0.0
+   },
+   "cor_cab3": {
+    "mean": 478,
+    "min": 298,
+    "f300": 0.0
+   },
+   "cor_cab4": {
+    "mean": 477,
+    "min": 311,
+    "f300": 0.0
+   },
+   "bay_FLO": {
+    "mean": 472,
+    "min": 360,
+    "f300": 0.0
+   },
+   "bay_RX": {
+    "mean": 461,
+    "min": 77,
+    "f300": 1.2
+   },
+   "recess_cab1": {
+    "mean": 371,
+    "min": 254,
+    "f300": 4.3
+   },
+   "plenum_top": {
+    "mean": 451,
+    "min": 220,
+    "f300": 0.1
+   },
+   "plenum_bot": {
+    "mean": 463,
+    "min": 327,
+    "f300": 0.0
+   },
+   "open_all": {
+    "mean": 466,
+    "min": 77,
+    "f300": 0.2
+   }
+  }
+ }
+}

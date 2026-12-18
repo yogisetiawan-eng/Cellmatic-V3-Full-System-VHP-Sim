@@ -1,0 +1,57 @@
+# Cellmatic V3 (CCS10) full-system VHP simulation
+
+Simulation of hydrogen peroxide vapour distribution through the **whole CCS10** — the four-cabinet
+STACK frame plus Instrument Shelf FLO and Instrument Shelf RX — treated as one open chamber,
+as in the "Integrated VHP" test plan.
+
+**Read the journal: [JOURNAL.md](JOURNAL.md) — or as a web page at
+[yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim](https://yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim/).**
+
+This is a separate study from the single-cabinet IS RX work in
+[VHP-Vapor-Distribution-Simulation-](https://github.com/yogisetiawan-eng/VHP-Vapor-Distribution-Simulation-);
+nothing here is carried over from it.
+
+## The question
+
+Can a Puroxia cycle hold **≥ 300 ppm for ≥ 90 min everywhere**, including inside every instrument,
+and if not, what has to change?
+
+## The answer, in short
+
+| | |
+|---|---|
+| Today (1 unit, 0.7 mL/min, blower ~10 m³/h) | the whole chamber settles near **183 ppm** and stays there however long the dwell runs |
+| Recommended (experiment 8) | **2 Puroxia units, blowers at 50 m³/h**, 1.35 / 1.15 mL/min each, four 150 mm circulation fans, one 60 mm feed fan into the FLO and one into the RX, **no imager fan** |
+| Result at 30 min | open chamber **466 ppm** mean, FLO 390, imager 328, RX 304, media warmers 455 / 409 |
+
+Three findings drive it:
+
+1. One unit cannot overcome the wall loss — 52 m² of internal surface consumes peroxide as fast as
+   0.7 mL/min supplies it.
+2. **The blower, not the liquid rate, is the ceiling.** At 10 m³/h the stream leaving a 31 mm port is
+   already supersaturated, so extra liquid condenses at the port instead of reaching the chamber.
+3. Enclosed instruments are served only by the bay airflow passing their opening, and feed fans
+   divide that airflow rather than adding to it — which is why adding an imager fan makes the imager
+   worse.
+
+## Layout
+
+```
+JOURNAL.md          the full write-up: requirement, references, architecture, experiments 1-8
+docs/               the same document as a GitHub Pages site
+figs/               every figure - setup, airflow and H2O2 map for each experiment
+scripts/            geometry, meshing, flow setup, transport solver, figure generators
+geometry/           the air-void surface and the layout section figure
+results/            summary.json plus each experiment's history
+notes/              the 300 ppm / 90 min kill-target research
+```
+
+## Method
+
+Geometry is voxelised from the Onshape export at 15 mm (1.51 M fluid cells, 5.108 m³ of air).
+Airflow is solved once per configuration with OpenFOAM `simpleFoam` (steady RANS, k-ω SST), then a
+custom frozen-flow transport solver carries H₂O₂ and water on that field with a wall-decomposition
+sink, a per-unit injection controller reading its own return port, and condensation above
+saturation. Assumptions are stated in section 3.4 of the journal — in particular the wall-loss
+coefficient has not been calibrated, so comparisons between experiments are solid while absolute
+ppm values are not.
