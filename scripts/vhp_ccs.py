@@ -19,7 +19,7 @@ P=case+'/constant/polyMesh/'
 own=read_labels(P+'owner'); nei=read_labels(P+'neighbour'); bnd=read_boundary(P+'boundary')
 nI=len(nei); nC=own.max()+1
 phi,phib=read_field(f'{case}/{tdir}/phi'); nut,_=read_field(f'{case}/{tdir}/nut')
-g=json.load(open('/home/user/ccs/out/geom15.json')); fl=np.load('/home/user/ccs/out/fluid15.npy'); N=fl.shape
+g=json.load(open('/home/user/ccs/out/geom15.json')); fl=np.load(os.environ.get('FLUID','/home/user/ccs/out/fluid15.npy')); N=fl.shape
 gidx=np.nonzero(fl.transpose(2,1,0).ravel())[0]
 gi=np.stack([gidx%N[0],(gidx//N[0])%N[1],gidx//(N[0]*N[1])],1)
 h=g['P']/1000; xc=np.array(g['LO'])/1000+(gi+0.5)*h; A=h*h; V=h**3

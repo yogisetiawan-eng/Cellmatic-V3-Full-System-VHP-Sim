@@ -23,18 +23,21 @@ and if not, what has to change?
 | | |
 |---|---|
 | Today (1 unit, 0.7 mL/min, blower ~10 m³/h) | the whole chamber settles near **183 ppm** and stays there however long the dwell runs |
-| Recommended (experiment 8) | **2 Puroxia units, blowers at 50 m³/h**, 1.35 / 1.15 mL/min each, four 150 mm circulation fans, one 60 mm feed fan into the FLO and one into the RX, **no imager fan** |
-| Result at 30 min | open chamber **466 ppm** mean, FLO 390, imager 328, RX 304, media warmers 455 / 409 |
+| Recommended (experiment 11) | **2 Puroxia units, blowers at 50 m³/h**, 1.35 / 1.15 mL/min each, four 150 mm circulation fans, a 60 mm feed fan into the RX and a 60 mm feed fan at full speed into the imager, and **the FLO's own backpack fans left running** |
+| Result at 30 min | open chamber **470 ppm** mean, imager 332, RX 364, media warmers 438 / 397, Incubator Side Chamber 365, FLO 318 with a third of its interior still short |
 
-Three findings drive it:
+Four findings drive it:
 
 1. One unit cannot overcome the wall loss — 52 m² of internal surface consumes peroxide as fast as
    0.7 mL/min supplies it.
 2. **The blower, not the liquid rate, is the ceiling.** At 10 m³/h the stream leaving a 31 mm port is
    already supersaturated, so extra liquid condenses at the port instead of reaching the chamber.
 3. Enclosed instruments are served only by the bay airflow passing their opening, and feed fans
-   divide that airflow rather than adding to it — which is why adding an imager fan makes the imager
-   worse.
+   divide that airflow rather than adding to it.
+4. **The FLO's own fans are the largest airflow in the machine** — 97 m³/h, measured at the backpack
+   HEPA, not the 0.5 sccm the test plan assumes. They ventilate the FLO and starve the imager, which
+   is why the imager needs a fan of its own. Experiments 1 to 8 were run before this was known;
+   where they disagree with 9 to 13, the later ones are right.
 
 ## Layout
 

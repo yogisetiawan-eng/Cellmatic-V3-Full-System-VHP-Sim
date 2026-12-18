@@ -22,10 +22,19 @@ SPD_LO, SPD_HI = 1.0, 1000.0   # mm/s, log scale
 g = json.load(open('out/geom15.json'))
 P = g['P']
 LO = np.array(g['LO'])
-fl = np.load('out/fluid15.npy')
+MESHES = {'a': 'out/fluid15.npy', 'b': 'out/fluid15b.npy'}
+fl = np.load(MESHES['b'])          # the newer mask is a superset; use it for the scene
 N = fl.shape
-gidx = np.nonzero(fl.transpose(2, 1, 0).ravel())[0]
-gi = np.stack([gidx % N[0], (gidx // N[0]) % N[1], gidx // (N[0] * N[1])], 1)
+
+
+def grid_index(path):
+    a = np.load(path)
+    idx = np.nonzero(a.transpose(2, 1, 0).ravel())[0]
+    return np.stack([idx % N[0], (idx // N[0]) % N[1], idx // (N[0] * N[1])], 1)
+
+
+GI = {k: grid_index(v) for k, v in MESHES.items()}
+gi = GI['b']
 
 # Pad to even sizes so that a 2x2x2 block mean halves the grid exactly.
 Np = tuple(n + (n % 2) for n in N)
@@ -39,9 +48,10 @@ def blocks(vol):
     return pad.reshape(N2[0], 2, N2[1], 2, N2[2], 2)
 
 
-def scatter(values):
+def scatter(values, g_i=None):
+    g_i = gi if g_i is None else g_i
     v = np.full(N, np.nan, np.float32)
-    v[gi[:, 0], gi[:, 1], gi[:, 2]] = values
+    v[g_i[:, 0], g_i[:, 1], g_i[:, 2]] = values
     return v
 
 
@@ -62,8 +72,9 @@ meta = {'N': list(N2), 'P': P * 2, 'LO': LO.tolist(), 'ppmMax': PPM_MAX,
 
 for c in cases:
     name = c['case']
-    ppm = np.load(f'res/{name}/results.npz')[f'ppm_{SNAP}']
-    v = coarse_mean(scatter(ppm))
+    gc = GI[c.get('mesh', 'a')]
+    ppm = np.load(f'res/{name}/results.npz')[f"ppm_{c.get('snap', SNAP)}"]
+    v = coarse_mean(scatter(ppm, gc))
     q = np.clip(np.nan_to_num(v) / PPM_MAX, 0, 1) * 255
     q.round().astype(np.uint8).transpose(2, 1, 0).ravel().tofile(f'{OUT}/{name}_ppm.bin')
 
@@ -73,7 +84,7 @@ for c in cases:
                key=lambda d: float(d.name))
     U, _ = read_field(f'{tdir}/U', 3)
     spd = np.linalg.norm(U, axis=1) * 1000.0          # mm/s
-    s = coarse_mean(scatter(spd.astype(np.float32)))
+    s = coarse_mean(scatter(spd.astype(np.float32), gc))
     ls = (np.log10(np.clip(np.nan_to_num(s), SPD_LO, SPD_HI)) - np.log10(SPD_LO))
     ls = ls / (np.log10(SPD_HI) - np.log10(SPD_LO)) * 255
     ls.round().astype(np.uint8).transpose(2, 1, 0).ravel().tofile(f'{OUT}/{name}_spd.bin')
@@ -87,7 +98,7 @@ print('grid', N2, 'written to', OUT)
 # ---------------------------------------------------------------- scene data
 import re
 
-PORTS = json.load(open('case/mesh/ports.json'))
+PORTS = json.load(open('case/mesh2/ports.json'))
 HI = LO + np.array(N) * P
 port_xyz = {}
 for k, (ax, a, z) in PORTS.items():
@@ -113,6 +124,7 @@ xs15 = LO[0] + (np.arange(N[0]) + .5) * P
 ys15 = LO[1] + (np.arange(N[1]) + .5) * P
 zs15 = LO[2] + (np.arange(N[2]) + .5) * P
 
+MW_Q = 16.0          # m3/h, the media-warmer rear fans that are already in the machine
 FAN_LABEL = {
     'corA': ('Corridor fan 1', '150 mm'), 'corB': ('Corridor fan 2', '150 mm'),
     'bayF': ('FLO bay fan', '150 mm'), 'bayR': ('RX bay fan', '150 mm'),
@@ -140,6 +152,24 @@ for entry in meta['cases']:
                   r'(\w+) \{ type vectorFixedValueConstraint.*?U \(([^)]*)\)',
                   open(f'case/{flow}/system/fvOptions').read())}
     fans = []
+    if cfg.get('mwfan', MW_Q) > 0:                 # fans the machine already has
+        for k, nm in (('MW1_fan', 'MW1 rear fan'), ('MW2_fan', 'MW2 rear fan')):
+            o = g['openings'][k]
+            area = (o[3] - o[2]) * (o[5] - o[4]) * 1e-6
+            fans.append({'name': k, 'label': nm, 'size': '60 mm', 'existing': True,
+                         'centre': [round((o[0] + o[1]) / 2, 1), round((o[2] + o[3]) / 2, 1),
+                                    round((o[4] + o[5]) / 2, 1)],
+                         'dir': [1, 0, 0], 'speed': round(cfg.get('mwfan', MW_Q) / 3600 / area, 2),
+                         'Q_m3h': cfg.get('mwfan', MW_Q), 'cells': 16})
+    if cfg.get('floflow', 0) > 0:        # the FLO's own fan and the air it pulls in
+        q = cfg['floflow']
+        fans.append({'name': 'floExhaust', 'label': 'FLO exhaust to the backpack HEPA',
+                     'size': '60 mm', 'existing': True, 'centre': [-878.0, 1070.0, 40.0],
+                     'dir': [-1, 0, 0], 'speed': round(q / 3600 / 0.09, 2), 'Q_m3h': q,
+                     'cells': 1323})
+        fans.append({'name': 'floIntake', 'label': 'air drawn into the FLO front window',
+                     'size': '150 mm', 'existing': True, 'centre': [-664.0, 1170.0, -80.0],
+                     'dir': [-1, 0, 0], 'speed': 0.0, 'Q_m3h': q, 'cells': 1200})
     for f in cfg.get('fans', []):
         b = f['box']
         u = np.array(f['U'], float)
@@ -148,7 +178,7 @@ for entry in meta['cases']:
         face = [(b[3] - b[0]), (b[4] - b[1]), (b[5] - b[2])]
         area = np.prod([s for ax, s in enumerate(face) if ax != int(np.argmax(abs(d)))])
         lab, size = FAN_LABEL.get(f['name'], (f['name'], ''))
-        fans.append({'name': f['name'], 'label': lab, 'size': size,
+        fans.append({'name': f['name'], 'label': lab, 'size': size, 'existing': False,
                      'centre': [round((b[i] + b[i + 3]) * 500, 1) for i in range(3)],
                      'dir': [round(v, 3) for v in d], 'speed': round(spd, 2),
                      'Q_m3h': round(abs(spd) * area * 3600, 1), 'cells': fan_cells(b)})

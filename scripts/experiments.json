@@ -1,0 +1,83 @@
+[
+ {
+  "case": "A",
+  "label": "Experiment 1",
+  "note": "The cycle as it runs now",
+  "mesh": "a"
+ },
+ {
+  "case": "B",
+  "label": "Experiment 2",
+  "note": "Feed a bay instead of the corridor",
+  "mesh": "a"
+ },
+ {
+  "case": "F1",
+  "label": "Experiment 3",
+  "note": "Two units, four circulation fans, more liquid",
+  "mesh": "a"
+ },
+ {
+  "case": "F2",
+  "label": "Experiment 4",
+  "note": "Same, but each blower opened to 50 m3/h",
+  "mesh": "a"
+ },
+ {
+  "case": "F3",
+  "label": "Experiment 5",
+  "note": "Feed fans into the imager and the FLO, blower left at 10 m3/h",
+  "mesh": "a"
+ },
+ {
+  "case": "F4",
+  "label": "Experiment 6",
+  "note": "Feed fans into the FLO and the RX, blower 50 m3/h, less liquid",
+  "mesh": "a"
+ },
+ {
+  "case": "F5",
+  "label": "Experiment 7",
+  "note": "All four feed fans at once",
+  "mesh": "a"
+ },
+ {
+  "case": "F6",
+  "label": "Experiment 8",
+  "note": "Experiment 6 hardware, liquid raised to 1.35 / 1.15 mL per minute",
+  "flow": "F4",
+  "mesh": "a"
+ },
+ {
+  "case": "G2",
+  "label": "Experiment 9",
+  "note": "The FLO's own backpack fan put into the model, 97 m3/h",
+  "mesh": "b"
+ },
+ {
+  "case": "H1",
+  "label": "Experiment 10",
+  "note": "A 60 mm feed fan on the imager, 24 m3/h",
+  "mesh": "b",
+  "flow": "H1"
+ },
+ {
+  "case": "H2",
+  "label": "Experiment 11 (recommended)",
+  "note": "The same fan at 48 m3/h",
+  "mesh": "b"
+ },
+ {
+  "case": "H3",
+  "label": "Experiment 12",
+  "note": "A stirring fan inside the FLO as well",
+  "mesh": "b"
+ },
+ {
+  "case": "H4",
+  "label": "Experiment 13",
+  "note": "The same stirring fan at a fifth of the flow",
+  "mesh": "b",
+  "snap": 900
+ }
+]

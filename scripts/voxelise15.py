@@ -2,6 +2,8 @@
 Output: out/fluid15.npy (bool, [nx,ny,nz], True = air), out/geom15.json (grid + module/opening boxes)."""
 import trimesh, numpy as np, json
 from scipy import ndimage
+import sys
+OUTF=sys.argv[1] if len(sys.argv)>1 else '/home/user/ccs/out/fluid15.npy'
 P=15.0; LO=np.array([-1001.0,-559.0,-1074.0]); N=np.array([82,288,144])
 m=trimesh.load('/home/user/ccs/out/shell1.stl')
 xs=LO[0]+(np.arange(N[0])+.5)*P; ys=LO[1]+(np.arange(N[1])+.5)*P; zs=LO[2]+(np.arange(N[2])+.5)*P
@@ -23,6 +25,9 @@ MOD={ # module search boxes (mm): x0 x1 y0 y1 z0 z1
  'RX':[-880,-600,2130,2420,-305,0]}
 OPEN={ # openings cut through the module walls (assumed sizes, see notes)
  'FLO_front_inlet':[-310,-265,950,1280,300,330],
+ # the real FLO air intake: a grille in the back face of the front window (the
+ # recess at x -664..-270, y 880..1360, z -320..100 that the CAD already has)
+ 'FLO_front_window':[-694,-649,1020,1320,-230,70],
  'FLO_backpack':[-940,-895,995,1145,-35,115],
  'IMAGER_rear_slot':[-905,-855,2170,2470,260,335],
  'IMAGER_front_gap':[-395,-350,2170,2470,440,470],
@@ -55,7 +60,7 @@ lab,nl=ndimage.label(occ); sz=ndimage.sum(occ,lab,range(1,nl+1)); keep=1+int(np.
 print('components',nl,'sizes L',sorted((sz*P**3*1e-6).round(2))[-5:])
 fl=lab==keep
 for k,v in inner.items(): print(k,'interior connected to chamber:',(fl&v).sum()==v.sum())
-np.save('/home/user/ccs/out/fluid15.npy',fl)
+np.save(OUTF,fl)
 lab8=np.zeros(occ.shape,np.int8); names=list(inner)
 for i,k in enumerate(names): lab8[inner[k]&fl]=i+1
 np.save('/home/user/ccs/out/inner15.npy',lab8)

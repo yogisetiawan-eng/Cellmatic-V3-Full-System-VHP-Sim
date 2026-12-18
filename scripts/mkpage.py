@@ -67,7 +67,8 @@ a Puroxia stands on the floor is indicative; what the simulation contains is the
 connected to.</p>
 <p><em>Fig. 2 &mdash; every experiment in 3D: H&#8322;O&#8322; at 30 minutes, or air speed.</em></p>"""
 
-CASES = ["A", "B", "F1", "F2", "F3", "F4", "F5", "F6"]
+import json as _json
+CASES = [e["case"] for e in _json.load(open("scripts/experiments.json"))]
 
 text = SRC.read_text(encoding="utf-8")
 lines = text.split("\n")

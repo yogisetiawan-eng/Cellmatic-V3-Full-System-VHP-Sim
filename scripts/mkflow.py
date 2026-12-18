@@ -2,7 +2,7 @@
 usage: mkflow.py <name> '<json config>'
 config: {"units":[["STL_lo","STR_hi",0.002778],...], "mwfan":16 (m3/h each, 0=off), "fans":[{"box":[x0,y0,z0,x1,y1,z1] (m), "U":[ux,uy,uz]}], "iters":1500}"""
 import sys, os, json, shutil
-name=sys.argv[1]; cfg=json.loads(sys.argv[2]); B='/home/user/ccs/case/mesh'; C=f'/home/user/ccs/case/{name}'
+name=sys.argv[1]; cfg=json.loads(sys.argv[2]); B=os.environ.get('MESH','/home/user/ccs/case/mesh'); C=f'/home/user/ccs/case/{name}'
 if os.path.exists(C): shutil.rmtree(C)
 os.makedirs(C+'/constant',exist_ok=True); shutil.copytree(B+'/constant/polyMesh',C+'/constant/polyMesh'); shutil.copytree(B+'/system',C+'/system')
 json.dump(cfg,open(C+'/config.json','w'),indent=1)
@@ -56,6 +56,13 @@ if q>0:
     for k in ('MW1_fan','MW2_fan'):
         b=g['openings'][k]; A=(b[3]-b[2])*(b[5]-b[4])*1e-6
         fans.append(dict(box=[b[0]/1e3,b[2]/1e3,b[4]/1e3,b[1]/1e3,b[3]/1e3,b[5]/1e3],U=[q/3600/A,0,0],name=k))
+# the FLO's own fan: it exhausts through the backpack HEPA, which draws chamber
+# air in through the window in its front. Q in m3/h, 0 = not running.
+qf=cfg.get('floflow',0)
+if qf>0:
+    b=[-0.893,0.920,-0.110,-0.863,1.220,0.190]  # real HEPA face, 300 x 300 mm
+    A=(b[4]-b[1])*(b[5]-b[2])
+    fans.append(dict(box=b,U=[-qf/3600/A,0,0],name='floExhaust'))
 for i,f in enumerate(cfg.get('fans',[])): fans.append(dict(box=f['box'],U=f['U'],name=f.get('name',f'fan{i}')))
 if fans:
     acts=''.join(f' {{ name {f["name"]}; type cellSet; action new; source boxToCell; box ({f["box"][0]} {f["box"][1]} {f["box"][2]})({f["box"][3]} {f["box"][4]} {f["box"][5]}); }}\n' for f in fans)
