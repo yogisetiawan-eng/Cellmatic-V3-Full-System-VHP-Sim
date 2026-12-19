@@ -164,5 +164,53 @@
   "mesh": "b",
   "flow": "C4",
   "floflow": "on"
+ },
+ {
+  "case": "C10a",
+  "label": "Experiment C10",
+  "note": "Two units at 1.9 mL/min on the series B port layout",
+  "mesh": "b",
+  "flow": "C1",
+  "floflow": "on"
+ },
+ {
+  "case": "C11a",
+  "label": "Experiment C11",
+  "note": "Two units moved so that each draws through one bay",
+  "mesh": "b",
+  "flow": "C11",
+  "floflow": "on"
+ },
+ {
+  "case": "C12a",
+  "label": "Experiment C12 (two-unit option)",
+  "note": "The same two units at 2.5 mL/min",
+  "mesh": "b",
+  "flow": "C11",
+  "floflow": "on"
+ },
+ {
+  "case": "C13a",
+  "label": "Experiment C13",
+  "note": "One unit at its maximum rate, drawing through the RX bay",
+  "mesh": "b",
+  "flow": "C13",
+  "floflow": "on"
+ },
+ {
+  "case": "C14a",
+  "label": "Experiment C14",
+  "note": "The same single unit with a stirring fan inside the FLO",
+  "mesh": "b",
+  "flow": "C14",
+  "floflow": "on"
+ },
+ {
+  "case": "C15a",
+  "label": "Experiment C15",
+  "note": "Two units: one corridor loop, one loop serving only the FLO",
+  "mesh": "b",
+  "flow": "C15",
+  "floflow": "on"
  }
 ]

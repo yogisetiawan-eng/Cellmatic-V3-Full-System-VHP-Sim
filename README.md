@@ -27,7 +27,7 @@ and if not, what has to change?
 | Result at 30 min | open chamber **751 ppm** mean; of the machine's 5,109 litres of air, **8.7 L are still below 300 ppm** — 8.5 L of that one sealed slot behind the RX bay |
 | If the blowers can be opened to 50 m³/h | 2 units suffice (experiment B3): open chamber 470 ppm, but 113 L still short, 91 of them inside the FLO |
 
-Five findings drive it:
+Six findings drive it:
 
 1. One unit cannot overcome the wall loss — 52 m² of internal surface consumes peroxide as fast as
    0.7 mL/min supplies it.
@@ -40,11 +40,15 @@ Five findings drive it:
    is why the imager needs a fan of its own.
 5. **A small blower is made up for by more units, not more liquid.** Four units at 10 m³/h treat the
    machine better than two at 50, because four feed points make a better flow field than two.
+6. **It is the number of feed points, not the millilitres.** Two units at 2.5 mL/min and four at
+   1.35 inject nearly the same liquid, and the four-unit cycle leaves four times less air below
+   300 ppm (8.7 L against 34.9 L). The best two-unit cycle at 10 m³/h is C12, 34.9 L short; one
+   unit cannot cover the FLO and the imager at once, at any rate (C13 to C15).
 
 The experiments come in three series: **A1–A8** have the FLO's fan off, as the test plan assumes, and
 their instrument-interior numbers are not valid for the real machine; **B1–B5** have it running at
-50 m³/h per blower; **C1–C9** have it running with every blower capped at 10 m³/h, and the
-recommendation comes from those.
+50 m³/h per blower; **C1–C15** have it running with every blower capped at 10 m³/h, and the
+recommendation comes from those; C10–C15 ask how few units can do the job.
 
 ## Layout
 
