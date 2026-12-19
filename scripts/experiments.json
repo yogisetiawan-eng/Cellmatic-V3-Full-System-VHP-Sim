@@ -212,5 +212,77 @@
   "mesh": "b",
   "flow": "C15",
   "floflow": "on"
+ },
+ {
+  "case": "D1a",
+  "label": "Experiment D1",
+  "note": "Two new ports aimed into the imager and the FLO",
+  "mesh": "b",
+  "flow": "D1",
+  "floflow": "on"
+ },
+ {
+  "case": "D2a",
+  "label": "Experiment D2",
+  "note": "The same two new ports with the feed fans removed",
+  "mesh": "b",
+  "flow": "D2",
+  "floflow": "on"
+ },
+ {
+  "case": "D3a",
+  "label": "Experiment D3",
+  "note": "The new ports used as extraction, just outside the enclosures",
+  "mesh": "b",
+  "flow": "D3",
+  "floflow": "on"
+ },
+ {
+  "case": "D4a",
+  "label": "Experiment D4",
+  "note": "The best existing-port layout at the no-condensation rate",
+  "mesh": "b",
+  "flow": "C11",
+  "floflow": "on"
+ },
+ {
+  "case": "D5a",
+  "label": "Experiment D5",
+  "note": "The extraction layout at half the liquid",
+  "mesh": "b",
+  "flow": "D3",
+  "floflow": "on"
+ },
+ {
+  "case": "D6a",
+  "label": "Experiment D6",
+  "note": "Extraction with the imager feed fan removed",
+  "mesh": "b",
+  "flow": "D6",
+  "floflow": "on"
+ },
+ {
+  "case": "D7a",
+  "label": "Experiment D7 (two-unit recommendation)",
+  "note": "Return ports drilled into the imager and the FLO themselves",
+  "mesh": "b",
+  "flow": "D7",
+  "floflow": "on"
+ },
+ {
+  "case": "D8a",
+  "label": "Experiment D8",
+  "note": "The same layout at 1.35 mL/min",
+  "mesh": "b",
+  "flow": "D7",
+  "floflow": "on"
+ },
+ {
+  "case": "D9a",
+  "label": "Experiment D9",
+  "note": "The same layout at 1.8 mL/min",
+  "mesh": "b",
+  "flow": "D7",
+  "floflow": "on"
  }
 ]

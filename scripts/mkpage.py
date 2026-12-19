@@ -18,7 +18,7 @@ import markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "JOURNAL.md"
 OUT = ROOT / "index.html"
-REV = "rev 5 · 19 December 2026"
+REV = "rev 6 · 19 December 2026"
 
 # The heater journal's stylesheet, verbatim, plus the rules the 3D view needs.
 CSS = """
@@ -138,7 +138,7 @@ def expbtn(m):
     return m.group(0)[:-5] + f' <button class="see3d" data-case="{case}">see in 3D</button></h2>'
 
 
-body = re.sub(r'<h2 id="[^"]*">Experiment (?P<n>[A-C]?\d+)[^<]*</h2>', expbtn, body)
+body = re.sub(r'<h2 id="[^"]*">Experiment (?P<n>[A-D]?\d+)[^<]*</h2>', expbtn, body)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(

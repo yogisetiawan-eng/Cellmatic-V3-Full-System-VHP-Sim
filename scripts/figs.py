@@ -14,7 +14,9 @@ gi=GI['b']
 xs=LO[0]+(np.arange(N[0])+.5)*P; ys=LO[1]+(np.arange(N[1])+.5)*P; zs=LO[2]+(np.arange(N[2])+.5)*P
 SEC=[(-600,'Through the instrument shelves (x = -600 mm)'),(0,'Through the STACK corridor (x = 0)')]
 PORTS={'FLO_lo':(716,-321),'FLO_hi':(716,409),'RX_lo':(2519,-321),'RX_hi':(2519,631),
-       'STL_hi':(-559,928),'STL_lo':(-559,-928),'STR_hi':(3759,928),'STR_lo':(3759,-928)}
+       'STL_hi':(-559,928),'STL_lo':(-559,-928),'STR_hi':(3759,928),'STR_lo':(3759,-928),
+       'IMG_back':(2280,298),'FLO_win':(1170,-80),'IMG_in':(2314,344),'FLO_in':(994,44)}
+NEWPORTS={'IMG_back','FLO_win','IMG_in','FLO_in'}   # ports this study proposes drilling
 UNITCOL=['#e8590c','#7048e8','#0b7285']
 FANLBL={'corA':'corridor fan 1','corB':'corridor fan 2','bayF':'FLO bay fan','bayR':'RX bay fan',
         'imgF':'imager feed fan','rxF':'RX feed fan','floF':'FLO feed fan','slotF':'slot fan (no cells)','floExhaust':'FLO backpack fan'}

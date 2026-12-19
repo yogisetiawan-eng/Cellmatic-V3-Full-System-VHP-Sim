@@ -26,8 +26,9 @@ and if not, what has to change?
 | Recommended (experiment C5) | **4 Puroxia units on all eight ports, blowers at the 10 m³/h they deliver today**, 1.35 / 1.15 mL/min each, chamber at 27 °C from 20% RH, four 150 mm circulation fans, a 60 mm feed fan into the RX and a 60 mm feed fan at full speed into the imager, and **the FLO's own backpack fans left running** |
 | Result at 30 min | open chamber **751 ppm** mean; of the machine's 5,109 litres of air, **8.7 L are still below 300 ppm** — 8.5 L of that one sealed slot behind the RX bay |
 | If the blowers can be opened to 50 m³/h | 2 units suffice (experiment B3): open chamber 470 ppm, but 113 L still short, 91 of them inside the FLO |
+| If only 2 units may be used (experiment D7) | drill each unit's **return port into the enclosure it has to treat** — a 120 mm stub into the imager and a 90 mm stub into the FLO. Two units then leave **12.1 L** below 300 ppm, which is what four units achieve. Cost: 96 g of film and two holes through instruments |
 
-Six findings drive it:
+Eight findings drive it:
 
 1. One unit cannot overcome the wall loss — 52 m² of internal surface consumes peroxide as fast as
    0.7 mL/min supplies it.
@@ -40,7 +41,9 @@ Six findings drive it:
    is why the imager needs a fan of its own.
 5. **A small blower is made up for by more units, not more liquid.** Four units at 10 m³/h treat the
    machine better than two at 50, because four feed points make a better flow field than two.
-6. **It is the number of feed points, not the millilitres.** Two units at 2.5 mL/min and four at
+6. **Extraction from inside an enclosure ventilates it.** A supply port aimed at the imager made it worse (74 ppm); the same hole used as a return just outside the box gave 266; drilled through the box's own back panel it gave 532 ppm with the lowest cell at 417 (D1, D3, D7).
+7. **No port position buys a dry cycle.** Two units that condense nothing deliver 0.9 mL/min between them and the machine settles at 180 ppm (D4). The film is the price of the 10 m³/h blower, not of where the holes are.
+8. **It is the number of feed points, not the millilitres.** Two units at 2.5 mL/min and four at
    1.35 inject nearly the same liquid, and the four-unit cycle leaves four times less air below
    300 ppm (8.7 L against 34.9 L). The best two-unit cycle at 10 m³/h is C12, 34.9 L short; one
    unit cannot cover the FLO and the imager at once, at any rate (C13 to C15).
@@ -48,7 +51,8 @@ Six findings drive it:
 The experiments come in three series: **A1–A8** have the FLO's fan off, as the test plan assumes, and
 their instrument-interior numbers are not valid for the real machine; **B1–B5** have it running at
 50 m³/h per blower; **C1–C15** have it running with every blower capped at 10 m³/h, and the
-recommendation comes from those; C10–C15 ask how few units can do the job.
+recommendation comes from those; C10–C15 ask how few units can do the job; and **D1–D9** allow new
+ports to be drilled and find where they have to go for two units to be enough.
 
 ## Layout
 

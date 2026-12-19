@@ -98,12 +98,13 @@ print('grid', N2, 'written to', OUT)
 # ---------------------------------------------------------------- scene data
 import re
 
-PORTS = json.load(open('case/mesh2/ports.json'))
+PORTS = json.load(open('case/mesh4/ports.json'))
+XOVER = {'IMG_in': -881.0, 'FLO_in': -911.0}   # ports that open on an interior wall
 HI = LO + np.array(N) * P
 port_xyz = {}
 for k, (ax, a, z) in PORTS.items():
     if ax == 'x':
-        port_xyz[k] = [LO[0], a, z]
+        port_xyz[k] = [XOVER.get(k, LO[0]), a, z]
     elif ax == 'y-':
         port_xyz[k] = [a, LO[1], z]
     else:
