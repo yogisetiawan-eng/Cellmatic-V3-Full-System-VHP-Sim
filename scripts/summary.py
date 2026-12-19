@@ -3,7 +3,7 @@ EXP=json.load(open('/home/user/ccs/scripts/experiments.json'))
 out={}
 for e in EXP:
     c=e['case']; h=json.load(open(f'res/{c}/history.json')); t=str(e.get('snap',1800))
-    s=h['regstat'][t]; cfg=json.load(open(f'case/{c}/config.json'))
+    s=h['regstat'][t]; cfg=json.load(open(f"case/{e.get('flow',c)}/config.json"))
     cond=[x for x in h['hist'] if x['t']<=int(t)][-1]['cond_g']
     sens=[x for x in h['hist'] if x['t']<=int(t)][-1]['sensors']
     out[c]=dict(label=e['label'],note=e['note'],units=cfg['units'],fans=[f['name'] for f in cfg.get('fans',[])],

@@ -92,5 +92,77 @@
   "mesh": "b",
   "snap": 900,
   "floflow": "on"
+ },
+ {
+  "case": "C1a",
+  "label": "Experiment C1",
+  "note": "Two units, blowers capped at 10 m3/h, the old liquid rate",
+  "mesh": "b",
+  "flow": "C1",
+  "floflow": "on"
+ },
+ {
+  "case": "C1b",
+  "label": "Experiment C2",
+  "note": "The same two units with the liquid raised to 1.35 / 1.15",
+  "mesh": "b",
+  "flow": "C1",
+  "floflow": "on"
+ },
+ {
+  "case": "C2a",
+  "label": "Experiment C3",
+  "note": "Four units on all eight ports, at the rate the port arithmetic calls safe",
+  "mesh": "b",
+  "flow": "C2",
+  "floflow": "on"
+ },
+ {
+  "case": "C2c",
+  "label": "Experiment C4",
+  "note": "Four units, liquid doubled to 0.80 / 0.70",
+  "mesh": "b",
+  "flow": "C2",
+  "floflow": "on"
+ },
+ {
+  "case": "C2b",
+  "label": "Experiment C5 (recommended)",
+  "note": "Four units, liquid at 1.35 / 1.15",
+  "mesh": "b",
+  "flow": "C2",
+  "floflow": "on"
+ },
+ {
+  "case": "C4a",
+  "label": "Experiment C6",
+  "note": "Four units at 0.80 / 0.70 with the RX feed fan at full speed",
+  "mesh": "b",
+  "flow": "C4",
+  "floflow": "on"
+ },
+ {
+  "case": "C5a",
+  "label": "Experiment C7",
+  "note": "An 80 mm imager feed fan in place of the 60 mm one",
+  "mesh": "b",
+  "flow": "C5",
+  "floflow": "on"
+ },
+ {
+  "case": "C6a",
+  "label": "Experiment C8",
+  "note": "Three units, so that nothing extracts from the RX bay",
+  "mesh": "b",
+  "flow": "C6",
+  "floflow": "on"
+ },
+ {
+  "case": "C7a",
+  "label": "Experiment C9",
+  "note": "Experiment C5 with the RX feed fan at full speed",
+  "mesh": "b",
+  "flow": "C4",
+  "floflow": "on"
  }
 ]

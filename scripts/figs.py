@@ -75,8 +75,8 @@ def flow_fig(case,label,src=None,mesh='a'):
         plt.colorbar(im,ax=a,fraction=0.022,pad=0.01).set_label('mm/s (log scale)')
     fig.text(0.5,0.005,'White lines follow the air. Dark blue = nearly still air, which is where vapour fails to arrive.',ha='center',fontsize=9)
     plt.tight_layout(rect=[0,0.03,1,1]); plt.savefig(f'{OUT}/{case}_flow.png',dpi=85,bbox_inches='tight'); plt.close()
-def setup_fig(case,label,note,mesh='a'):
-    cfg=json.load(open(f'/home/user/ccs/case/{case}/config.json'))
+def setup_fig(case,label,note,mesh='a',src=None):
+    cfg=json.load(open(f'/home/user/ccs/case/{src or case}/config.json'))
     g=GI[mesh]
     occ=np.zeros(N,bool); occ[g[:,0],g[:,1],g[:,2]]=True
     fig,a=plt.subplots(figsize=(15,7.6))
@@ -127,5 +127,5 @@ if __name__=='__main__':
     EXP=json.load(open('/home/user/ccs/scripts/experiments.json'))
     for e in EXP:
         m=e.get('mesh','a')
-        setup_fig(e['case'],e['label'],e['note'],m); ppm_fig(e['case'],e['label'],snap=e.get('snap',1800),mesh=m); flow_fig(e['case'],e['label'],e.get('flow'),mesh=m)
+        setup_fig(e['case'],e['label'],e['note'],m,e.get('flow')); ppm_fig(e['case'],e['label'],snap=e.get('snap',1800),mesh=m); flow_fig(e['case'],e['label'],e.get('flow'),mesh=m)
         print('done',e['case'],flush=True)

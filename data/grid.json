@@ -2170,6 +2170,1952 @@
      "cells": 36
     }
    ]
+  },
+  {
+   "case": "C1a",
+   "label": "Experiment C1",
+   "note": "Two units, blowers capped at 10 m3/h, the old liquid rate",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "floExhaust",
+     "label": "FLO exhaust to the backpack HEPA",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -878.0,
+      1070.0,
+      40.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.3,
+     "Q_m3h": 97,
+     "cells": 1323
+    },
+    {
+     "name": "floIntake",
+     "label": "air drawn into the FLO front window",
+     "size": "150 mm",
+     "existing": true,
+     "centre": [
+      -664.0,
+      1170.0,
+      -80.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "Q_m3h": 97,
+     "cells": 1200
+    },
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 36
+    },
+    {
+     "name": "imgF",
+     "label": "Imager feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -930.0,
+      2280.0,
+      297.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 5.0,
+     "Q_m3h": 48.6,
+     "cells": 24
+    }
+   ]
+  },
+  {
+   "case": "C1b",
+   "label": "Experiment C2",
+   "note": "The same two units with the liquid raised to 1.35 / 1.15",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "floExhaust",
+     "label": "FLO exhaust to the backpack HEPA",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -878.0,
+      1070.0,
+      40.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.3,
+     "Q_m3h": 97,
+     "cells": 1323
+    },
+    {
+     "name": "floIntake",
+     "label": "air drawn into the FLO front window",
+     "size": "150 mm",
+     "existing": true,
+     "centre": [
+      -664.0,
+      1170.0,
+      -80.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "Q_m3h": 97,
+     "cells": 1200
+    },
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 36
+    },
+    {
+     "name": "imgF",
+     "label": "Imager feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -930.0,
+      2280.0,
+      297.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 5.0,
+     "Q_m3h": 48.6,
+     "cells": 24
+    }
+   ]
+  },
+  {
+   "case": "C2a",
+   "label": "Experiment C3",
+   "note": "Four units on all eight ports, at the rate the port arithmetic calls safe",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STL_lo",
+     "return": "RX_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STR_lo",
+     "return": "FLO_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "floExhaust",
+     "label": "FLO exhaust to the backpack HEPA",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -878.0,
+      1070.0,
+      40.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.3,
+     "Q_m3h": 97,
+     "cells": 1323
+    },
+    {
+     "name": "floIntake",
+     "label": "air drawn into the FLO front window",
+     "size": "150 mm",
+     "existing": true,
+     "centre": [
+      -664.0,
+      1170.0,
+      -80.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "Q_m3h": 97,
+     "cells": 1200
+    },
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 36
+    },
+    {
+     "name": "imgF",
+     "label": "Imager feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -930.0,
+      2280.0,
+      297.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 5.0,
+     "Q_m3h": 48.6,
+     "cells": 24
+    }
+   ]
+  },
+  {
+   "case": "C2c",
+   "label": "Experiment C4",
+   "note": "Four units, liquid doubled to 0.80 / 0.70",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STL_lo",
+     "return": "RX_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STR_lo",
+     "return": "FLO_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "floExhaust",
+     "label": "FLO exhaust to the backpack HEPA",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -878.0,
+      1070.0,
+      40.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.3,
+     "Q_m3h": 97,
+     "cells": 1323
+    },
+    {
+     "name": "floIntake",
+     "label": "air drawn into the FLO front window",
+     "size": "150 mm",
+     "existing": true,
+     "centre": [
+      -664.0,
+      1170.0,
+      -80.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "Q_m3h": 97,
+     "cells": 1200
+    },
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 36
+    },
+    {
+     "name": "imgF",
+     "label": "Imager feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -930.0,
+      2280.0,
+      297.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 5.0,
+     "Q_m3h": 48.6,
+     "cells": 24
+    }
+   ]
+  },
+  {
+   "case": "C2b",
+   "label": "Experiment C5 (recommended)",
+   "note": "Four units, liquid at 1.35 / 1.15",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STL_lo",
+     "return": "RX_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STR_lo",
+     "return": "FLO_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "floExhaust",
+     "label": "FLO exhaust to the backpack HEPA",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -878.0,
+      1070.0,
+      40.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.3,
+     "Q_m3h": 97,
+     "cells": 1323
+    },
+    {
+     "name": "floIntake",
+     "label": "air drawn into the FLO front window",
+     "size": "150 mm",
+     "existing": true,
+     "centre": [
+      -664.0,
+      1170.0,
+      -80.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "Q_m3h": 97,
+     "cells": 1200
+    },
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 36
+    },
+    {
+     "name": "imgF",
+     "label": "Imager feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -930.0,
+      2280.0,
+      297.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 5.0,
+     "Q_m3h": 48.6,
+     "cells": 24
+    }
+   ]
+  },
+  {
+   "case": "C4a",
+   "label": "Experiment C6",
+   "note": "Four units at 0.80 / 0.70 with the RX feed fan at full speed",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STL_lo",
+     "return": "RX_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STR_lo",
+     "return": "FLO_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "floExhaust",
+     "label": "FLO exhaust to the backpack HEPA",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -878.0,
+      1070.0,
+      40.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.3,
+     "Q_m3h": 97,
+     "cells": 1323
+    },
+    {
+     "name": "floIntake",
+     "label": "air drawn into the FLO front window",
+     "size": "150 mm",
+     "existing": true,
+     "centre": [
+      -664.0,
+      1170.0,
+      -80.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "Q_m3h": 97,
+     "cells": 1200
+    },
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 5.0,
+     "Q_m3h": 48.6,
+     "cells": 36
+    },
+    {
+     "name": "imgF",
+     "label": "Imager feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -930.0,
+      2280.0,
+      297.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 5.0,
+     "Q_m3h": 48.6,
+     "cells": 24
+    }
+   ]
+  },
+  {
+   "case": "C5a",
+   "label": "Experiment C7",
+   "note": "An 80 mm imager feed fan in place of the 60 mm one",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STL_lo",
+     "return": "RX_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STR_lo",
+     "return": "FLO_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "floExhaust",
+     "label": "FLO exhaust to the backpack HEPA",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -878.0,
+      1070.0,
+      40.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.3,
+     "Q_m3h": 97,
+     "cells": 1323
+    },
+    {
+     "name": "floIntake",
+     "label": "air drawn into the FLO front window",
+     "size": "150 mm",
+     "existing": true,
+     "centre": [
+      -664.0,
+      1170.0,
+      -80.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "Q_m3h": 97,
+     "cells": 1200
+    },
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 5.0,
+     "Q_m3h": 48.6,
+     "cells": 36
+    },
+    {
+     "name": "imgF",
+     "label": "Imager feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -930.0,
+      2280.0,
+      300.0
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 69.1,
+     "cells": 50
+    }
+   ]
+  },
+  {
+   "case": "C6a",
+   "label": "Experiment C8",
+   "note": "Three units, so that nothing extracts from the RX bay",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STL_lo",
+     "return": "STR_lo",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "floExhaust",
+     "label": "FLO exhaust to the backpack HEPA",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -878.0,
+      1070.0,
+      40.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.3,
+     "Q_m3h": 97,
+     "cells": 1323
+    },
+    {
+     "name": "floIntake",
+     "label": "air drawn into the FLO front window",
+     "size": "150 mm",
+     "existing": true,
+     "centre": [
+      -664.0,
+      1170.0,
+      -80.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "Q_m3h": 97,
+     "cells": 1200
+    },
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 2.5,
+     "Q_m3h": 24.3,
+     "cells": 36
+    },
+    {
+     "name": "imgF",
+     "label": "Imager feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -930.0,
+      2280.0,
+      297.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 5.0,
+     "Q_m3h": 48.6,
+     "cells": 24
+    }
+   ]
+  },
+  {
+   "case": "C7a",
+   "label": "Experiment C9",
+   "note": "Experiment C5 with the RX feed fan at full speed",
+   "units": [
+    {
+     "supply": "RX_lo",
+     "return": "STR_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "FLO_lo",
+     "return": "STL_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STL_lo",
+     "return": "RX_hi",
+     "Q_m3h": 10.0
+    },
+    {
+     "supply": "STR_lo",
+     "return": "FLO_hi",
+     "Q_m3h": 10.0
+    }
+   ],
+   "fans": [
+    {
+     "name": "MW1_fan",
+     "label": "MW1 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1783.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "MW2_fan",
+     "label": "MW2 rear fan",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -599.0,
+      1970.0,
+      540.0
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "speed": 1.23,
+     "Q_m3h": 16,
+     "cells": 16
+    },
+    {
+     "name": "floExhaust",
+     "label": "FLO exhaust to the backpack HEPA",
+     "size": "60 mm",
+     "existing": true,
+     "centre": [
+      -878.0,
+      1070.0,
+      40.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.3,
+     "Q_m3h": 97,
+     "cells": 1323
+    },
+    {
+     "name": "floIntake",
+     "label": "air drawn into the FLO front window",
+     "size": "150 mm",
+     "existing": true,
+     "centre": [
+      -664.0,
+      1170.0,
+      -80.0
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "speed": 0.0,
+     "Q_m3h": 97,
+     "cells": 1200
+    },
+    {
+     "name": "corA",
+     "label": "Corridor fan 1",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      -340.0,
+      -840.0
+     ],
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "corB",
+     "label": "Corridor fan 2",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      0.0,
+      3560.0,
+      760.0
+     ],
+     "dir": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "bayF",
+     "label": "FLO bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      1510.0,
+      -270.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 103.7,
+     "cells": 352
+    },
+    {
+     "name": "bayR",
+     "label": "RX bay fan",
+     "size": "150 mm",
+     "existing": false,
+     "centre": [
+      -300.0,
+      2460.0,
+      -190.0
+     ],
+     "dir": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 3.0,
+     "Q_m3h": 155.5,
+     "cells": 512
+    },
+    {
+     "name": "rxF",
+     "label": "RX feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -650.0,
+      2260.0,
+      -122.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 5.0,
+     "Q_m3h": 48.6,
+     "cells": 36
+    },
+    {
+     "name": "imgF",
+     "label": "Imager feed fan",
+     "size": "60 mm",
+     "existing": false,
+     "centre": [
+      -930.0,
+      2280.0,
+      297.5
+     ],
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "speed": 5.0,
+     "Q_m3h": 48.6,
+     "cells": 24
+    }
+   ]
   }
  ],
  "ports": {

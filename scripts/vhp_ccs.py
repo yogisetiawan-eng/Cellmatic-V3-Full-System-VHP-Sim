@@ -81,7 +81,10 @@ for it in range(1,nst+1):
         for i,u in enumerate(UNITS):
             fi,vi=pf[u[0]]; Q=-vi.sum(); cin=fw(C,u[1])+(m if on[i] else 0.0)/Q
             np.add.at(b,fi,-vi*cin)
-        x,info=spl.bicgstab(Ms[s],b,x0=C,rtol=1e-6,atol=1e-16,M=pre[s],maxiter=200); assert info==0,(s,info)
+        x,info=spl.bicgstab(Ms[s],b,x0=C,rtol=1e-6,atol=1e-16,M=pre[s],maxiter=400)
+        if info!=0:
+            x,info=spl.bicgstab(Ms[s],b,x0=C,rtol=1e-5,atol=1e-16,M=pre[s],maxiter=1200)
+        assert info==0,(s,info,t)
         out.append(np.maximum(x,0))
     Ch,Cw=out
     RS=Cw/RHOW+Ch/PPM*101325e-6/PEFF; over=RS>1

@@ -68,7 +68,10 @@ connected to.</p>
 <p><em>Fig. 2 &mdash; every experiment in 3D: H&#8322;O&#8322; at 30 minutes, or air speed.</em></p>"""
 
 import json as _json
-CASES = [e["case"] for e in _json.load(open("scripts/experiments.json"))]
+EXP = _json.load(open("scripts/experiments.json"))
+CASES = [e["case"] for e in EXP]
+# "Experiment B3" -> its case directory, from the labels in experiments.json
+BYLABEL = {e["label"].split()[1]: e["case"] for e in EXP}
 
 text = SRC.read_text(encoding="utf-8")
 lines = text.split("\n")
@@ -121,11 +124,13 @@ nav = "\n".join(nav)
 
 
 def expbtn(m):
-    n = int(m.group("n"))
-    return m.group(0)[:-5] + f' <button class="see3d" data-case="{CASES[n-1]}">see in 3D</button></h2>'
+    case = BYLABEL.get(m.group("n"))
+    if not case:
+        return m.group(0)
+    return m.group(0)[:-5] + f' <button class="see3d" data-case="{case}">see in 3D</button></h2>'
 
 
-body = re.sub(r'<h2 id="[^"]*">Experiment (?P<n>\d+)[^<]*</h2>', expbtn, body)
+body = re.sub(r'<h2 id="[^"]*">Experiment (?P<n>[A-C]?\d+)[^<]*</h2>', expbtn, body)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(
