@@ -23,10 +23,11 @@ and if not, what has to change?
 | | |
 |---|---|
 | Today (1 unit, 0.7 mL/min, blower ~10 m³/h) | the whole chamber settles near **183 ppm** and stays there however long the dwell runs |
-| Recommended (experiment B3) | **2 Puroxia units, blowers at 50 m³/h**, 1.35 / 1.15 mL/min each, four 150 mm circulation fans, a 60 mm feed fan into the RX and a 60 mm feed fan at full speed into the imager, and **the FLO's own backpack fans left running** |
-| Result at 30 min | open chamber **470 ppm** mean, imager 332, RX 364, media warmers 438 / 397, Incubator Side Chamber 365, FLO 318 with a third of its interior still short |
+| Recommended (experiment C5) | **4 Puroxia units on all eight ports, blowers at the 10 m³/h they deliver today**, 1.35 / 1.15 mL/min each, chamber at 27 °C from 20% RH, four 150 mm circulation fans, a 60 mm feed fan into the RX and a 60 mm feed fan at full speed into the imager, and **the FLO's own backpack fans left running** |
+| Result at 30 min | open chamber **751 ppm** mean; of the machine's 5,109 litres of air, **8.7 L are still below 300 ppm** — 8.5 L of that one sealed slot behind the RX bay |
+| If the blowers can be opened to 50 m³/h | 2 units suffice (experiment B3): open chamber 470 ppm, but 113 L still short, 91 of them inside the FLO |
 
-Four findings drive it:
+Five findings drive it:
 
 1. One unit cannot overcome the wall loss — 52 m² of internal surface consumes peroxide as fast as
    0.7 mL/min supplies it.
@@ -36,14 +37,19 @@ Four findings drive it:
    divide that airflow rather than adding to it.
 4. **The FLO's own fans are the largest airflow in the machine** — 97 m³/h, measured at the backpack
    HEPA, not the 0.5 sccm the test plan assumes. They ventilate the FLO and starve the imager, which
-   is why the imager needs a fan of its own. The experiments come in two series: **A1–A8** have the
-   FLO's fan off, as the test plan assumes, and their instrument-interior numbers are not valid for
-   the real machine; **B1–B5** have it running, and the recommendation comes from those.
+   is why the imager needs a fan of its own.
+5. **A small blower is made up for by more units, not more liquid.** Four units at 10 m³/h treat the
+   machine better than two at 50, because four feed points make a better flow field than two.
+
+The experiments come in three series: **A1–A8** have the FLO's fan off, as the test plan assumes, and
+their instrument-interior numbers are not valid for the real machine; **B1–B5** have it running at
+50 m³/h per blower; **C1–C9** have it running with every blower capped at 10 m³/h, and the
+recommendation comes from those.
 
 ## Layout
 
 ```
-JOURNAL.md          the full write-up: requirement, references, architecture, experiments 1-8
+JOURNAL.md          the full write-up: requirement, references, architecture, 22 experiments
 index.html          the web version of the journal, with the sliceable 3D view
 viewer.js, lib/     the 3D view and its copy of three.js
 data/               the 30 mm ppm and air-speed volumes the 3D view reads

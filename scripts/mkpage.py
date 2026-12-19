@@ -115,6 +115,14 @@ def figures(m):
 body = re.sub(r'<p>(?:\s*<img alt="[^"]*" src="[^"]*"\s*/?>)+\s*</p>', figures, body)
 
 
+# Renumber every figure caption in page order, hand-written ones included.
+_fc = [0]
+def _renum(m):
+    _fc[0] += 1
+    return f"Fig. {_fc[0]} "
+body = re.sub(r"Fig\. \d+ ", _renum, body)
+
+
 # Contents rail, from the headings in order.
 nav = []
 for lvl, hid, txt in re.findall(r'<h([12]) id="([^"]+)">(.*?)</h[12]>', body, re.S):
