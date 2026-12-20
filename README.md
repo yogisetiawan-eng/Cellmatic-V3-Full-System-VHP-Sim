@@ -23,10 +23,11 @@ and if not, what has to change?
 | | |
 |---|---|
 | Today (1 unit, 0.7 mL/min, blower ~10 m³/h) | the whole chamber settles near **183 ppm** and stays there however long the dwell runs |
-| Recommended (experiment C5) | **4 Puroxia units on all eight ports, blowers at the 10 m³/h they deliver today**, 1.35 / 1.15 mL/min each, chamber at 27 °C from 20% RH, four 150 mm circulation fans, a 60 mm feed fan into the RX and a 60 mm feed fan at full speed into the imager, and **the FLO's own backpack fans left running** |
+| **Recommended (experiment D7)** | **2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO** — a 120 mm sealed stub from the cabinet skin to the imager's back panel and a 90 mm stub into the FLO — supplies at the two stack end walls, 2.5 then 2.1 mL/min each, the same five fans, chamber at 27 °C from 20% RH |
+| Result at 30 min | open chamber **696 ppm**; **12.1 of 5,109 litres still below 300 ppm**; the imager's lowest cell is 417 ppm. 96 g of film, or run 1.8 mL/min for 49 g and 24 L short |
+| Without drilling (experiment C5) | **4 Puroxia units on all eight ports, blowers at the 10 m³/h they deliver today**, 1.35 / 1.15 mL/min each, chamber at 27 °C from 20% RH, four 150 mm circulation fans, a 60 mm feed fan into the RX and a 60 mm feed fan at full speed into the imager, and **the FLO's own backpack fans left running** |
 | Result at 30 min | open chamber **751 ppm** mean; of the machine's 5,109 litres of air, **8.7 L are still below 300 ppm** — 8.5 L of that one sealed slot behind the RX bay |
 | If the blowers can be opened to 50 m³/h | 2 units suffice (experiment B3): open chamber 470 ppm, but 113 L still short, 91 of them inside the FLO |
-| If only 2 units may be used (experiment D7) | drill each unit's **return port into the enclosure it has to treat** — a 120 mm stub into the imager and a 90 mm stub into the FLO. Two units then leave **12.1 L** below 300 ppm, which is what four units achieve. Cost: 96 g of film and two holes through instruments |
 
 Eight findings drive it:
 

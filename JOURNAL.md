@@ -1,6 +1,6 @@
 # Cellmatic V3 (CCS10) full-system VHP simulation
 
-*Research journal · rev 6 · 19 December 2026*
+*Research journal · rev 7 · 20 December 2026*
 
 | Item | Value |
 |---|---|
@@ -9,7 +9,7 @@
 | Requirement | ≥ 300 ppm H₂O₂ everywhere, held ≥ 90 min |
 | Method | OpenFOAM steady airflow at 15 mm, then an H₂O₂ + water transport solver on that airflow |
 | Experiments | 37 in four series: **A1–A8** with the FLO's own fan off, as the test plan assumes; **B1–B5** with it running at the 97 m³/h the machine really moves; **C1–C15** with every Puroxia blower capped at the 10 m³/h it delivers today, C10–C15 asking how few units can do the job; and **D1–D9**, which allow new ports to be drilled and ask whether two units can then treat the whole machine. Each is one change from the last |
-| Answer | **4 Puroxia units on all eight ports at 10 m³/h**, 1.35 then 1.15 mL/min each, four 150 mm circulation fans, a 60 mm feed fan into the RX and one into the imager, the FLO's own backpack fan left running, chamber at 27 °C starting from 20% RH. Open chamber 751 ppm, and only 8.7 of the machine's 5,109 litres of air are still below 300 — 8.5 L of that one sealed slot. If the blowers can instead be opened to 50 m³/h, 2 units get most of the way there (experiment B3, 113 L short) and are simpler to fit. **Two units at 10 m³/h cannot finish the job on the existing ports** — the best such run leaves 34.9 L short (C12). With **two new return ports drilled into the imager and the FLO themselves**, two units reach 12.1 L (experiment D7), which is what four units on the existing ports achieve |
+| Answer | **2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO** (experiment D7), 2.5 then 2.1 mL/min each, supplies at the two stack end walls, four 150 mm circulation fans plus a 60 mm feed fan into the RX and one into the imager, the FLO's backpack fan left running, chamber at 27 °C from 20% RH. Open chamber 696 ppm and **12.1 of the machine's 5,109 litres still below 300** — the imager's lowest cell is 417 ppm. Without drilling, the same result needs **4 units on all eight ports** (experiment C5, 8.7 L short) |
 | Today's cycle | one unit, 10 m³/h: the whole machine settles at 183 ppm and stays there |
 | Code and data | [`scripts/`](scripts/), [`results/`](results/), [web version with the 3D view](https://yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim/) |
 
@@ -654,16 +654,61 @@ The imager — the enclosure that has fought every configuration in this study �
 
 ## 7. The recommended setup
 
-Which setup to build depends on two decisions: **how much air a Puroxia blower can actually move**, which nobody has measured, and **whether two holes may be drilled through an instrument**. All the options below use the same five added fans.
+**The recommendation is D7: two Puroxia units, and one new port drilled into each of the two enclosures that fail.** Drilling the instruments was confirmed acceptable on 20 December 2026, which settles the choice — two units and two holes treat the machine as well as four units do, with half the hardware to fit and half the liquid to aerate off.
 
-| If you can | build | litres still short |
-|---|---|---|
-| use four units | **C5** | 8.7 L |
-| use two units and drill into the imager and the FLO | **D7** | 12.1 L |
-| use two units, existing ports only | C12 | 34.9 L |
-| open the blowers to 50 m³/h | B3 | 113 L |
+All four setups below use the same five added fans. They differ in how many units there are and where the ports go.
 
-### If the blower can only reach about 10 m³/h — experiment C5
+| Setup | Units | New holes | Litres still below 300 ppm |
+|---|---|---|---|
+| **D7 — recommended** | **2** | **2, into the imager and the FLO** | **12.1 L** |
+| C5 — if no hole may be drilled | 4 | none | 8.7 L |
+| C12 — two units, no holes | 2 | none | 34.9 L |
+| B3 — only if the blower reaches 50 m³/h | 2 | none | 113 L |
+
+### D7 — the recommendation
+
+Each unit's **return port is drilled into the enclosure it has to treat**, so the unit's whole 10 m³/h has to leave through that enclosure, and the same 10 m³/h is drawn in through the imager's rear slot and the FLO's window. Nothing else in this study ventilates a closed instrument that reliably.
+
+| | Value |
+|---|---|
+| Units | **2** |
+| Puroxia 1 | supply `STL_lo` (0, −559, −928) → return **`IMG_in`**, a new 31 mm port through the imager's back panel at (−881, 2314, 344), reached by a 120 mm stub from the cabinet skin |
+| Puroxia 2 | supply `STR_lo` (0, 3761, −928) → return **`FLO_in`**, a new 31 mm port through the FLO's rear wall at (−911, 994, 44), a 90 mm stub |
+| Existing ports | all eight plugged |
+| Blower, each unit | 10 m³/h, as delivered |
+| Conditioning | **2.5 mL/min per unit**, 3000 s |
+| Dwell | **2.1 mL/min per unit**, at least 5400 s |
+| Solution, vaporiser | 35% H₂O₂, 125 °C |
+| Chamber | **27 °C, start at 20% RH** |
+| Fans | the same five as C5. Both feed fans stay — D6 shows the imager fan still earns its place even with the extraction behind it |
+| Cut-outs | 65% RH, 1000 ppm; the sensors settle at 519–528 ppm and 43% RH, so neither trips |
+
+Result at 30 minutes: **12.1 of the machine's 5,109 litres are still below 300 ppm.**
+
+| | mean | lowest cell | below 300 |
+|---|---|---|---|
+| Imager | **532** | 417 | none |
+| IS RX | 401 | 383 | none |
+| IS FLO | 507 | 98 | 2.4% |
+| MW1 / MW2 | 674 / 584 | 641 / 552 | none |
+| Incubator Side Chamber | 502 | 55 | 4.3% |
+| Open chamber | 696 | 35 | 0.1% |
+
+**Two things decide whether it works on the real machine.**
+
+**Seal the imager stub to the enclosure's back panel.** The 120 mm run from the cabinet skin to the imager's panel has to be a sealed tube, not an open hole at each end. If it leaks into the bay, the unit extracts bay air instead of imager air and the arrangement becomes D3 — 266 ppm inside the imager and 53 L short, four times worse. The same applies to the FLO's 90 mm stub, although it is shorter and easier to seal.
+
+**Choose the liquid rate against aeration time.** The rate does not change the flow field; it moves the machine along one line between coverage and film.
+
+| Rate per unit | Litres still short | Film after 30 min | Use it when |
+|---|---|---|---|
+| **2.5 / 2.1 mL/min (D7)** | **12.1 L** | 96 g | coverage matters most — this is the recommendation |
+| 1.8 / 1.55 mL/min (D9) | 24.1 L | 49 g | aeration time is the binding constraint; everything still passes except 4.7% of the FLO and 9% of the Incubator Side Chamber |
+| 1.35 / 1.15 mL/min (D8) | 63.8 L | 22 g | too dry — the IS RX drops to 265 ppm and fails almost entirely |
+
+There is no setting that is both dry and complete: two units that condense nothing at all would inject 0.9 mL/min between them and hold the machine at 180 ppm (D4). The film is the price of the 10 m³/h blower, not of where the holes are.
+
+### The four-unit alternative, with no drilling — experiment C5
 
 | | Value |
 |---|---|
@@ -682,26 +727,9 @@ Which setup to build depends on two decisions: **how much air a Puroxia blower c
 
 Result: **8.7 of the machine's 5,109 litres of air are still below 300 ppm** — 8.5 L of that is one sealed slot, and the rest is a corner of MW1. The costs are two extra units, a drier and slightly warmer start, and a wet cycle — about 117 g of film per half hour of injection, so aeration will take longer than it does today. Run `RX_hi` and `FLO_hi` as **returns**, not supplies: feeding those two high bay pockets instead (case C3, abandoned) put the chamber at 125 ppm and 40 g on the walls within five minutes, because a supply port has to discharge somewhere the air is already moving.
 
-### If only two units may be used — experiment D7
+### Two units with no drilling — experiment C12
 
-Two units reach what four reach, if each unit's **return port is drilled into the enclosure it has to treat**.
-
-| | Value |
-|---|---|
-| Units | **2** |
-| Puroxia 1 | supply `STL_lo` (0, −559, −928) → return **`IMG_in`**, a new 31 mm port through the imager's back panel at (−881, 2314, 344), reached by a 120 mm stub from the cabinet skin |
-| Puroxia 2 | supply `STR_lo` (0, 3761, −928) → return **`FLO_in`**, a new 31 mm port through the FLO's rear wall at (−911, 994, 44), a 90 mm stub |
-| Existing ports | all eight plugged |
-| Blower, each unit | 10 m³/h, as delivered |
-| Conditioning / dwell | 2.5 then 2.1 mL/min per unit |
-| Chamber | 27 °C, start at 20% RH |
-| Fans | the same five as C5 — both feed fans stay, D6 shows the imager fan still earns its place |
-
-Result: **12.1 of 5,109 litres below 300 ppm.** Imager 532 ppm with its lowest cell at 417, IS RX 401, MW1 674, MW2 584, open chamber 696; what remains is 6.4 L inside the FLO and 5.6 L of open chamber. The costs are 96 g of film and two holes through instruments rather than through the cabinet. At 1.8 mL/min (D9) the film falls to 49 g and 24 L stay short, which is the better setting if aeration time is the binding constraint.
-
-### If only two units are available — experiment C12
-
-The machine cannot be fully treated with two units at 10 m³/h, but C12 is the best it gets: supply `STL_lo` → return `RX_hi` and supply `STR_lo` → return `FLO_hi`, four plugged ports, the same five fans, 2.5 / 2.1 mL/min per unit, 27 °C from 20% RH. **34.9 litres stay below 300 ppm** — about a quarter of the imager's interior, an eighth of the Incubator Side Chamber, and 16 L of open chamber — and 98 g condenses. Use it only if two units is a hard constraint, and expect the imager and the side chamber to need indicator strips rather than trust.
+If neither a third and fourth unit nor a drilled hole is possible: supply `STL_lo` → return `RX_hi` and supply `STR_lo` → return `FLO_hi`, four ports plugged, the same five fans, 2.5 / 2.1 mL/min per unit. **34.9 litres stay below 300 ppm** — about a quarter of the imager's interior, an eighth of the Incubator Side Chamber and 16 L of open chamber — with 98 g of film. Expect the imager and the side chamber to need indicator strips rather than trust.
 
 ### If the blower can reach 50 m³/h — experiment B3
 
@@ -746,15 +774,17 @@ Three things about the fans, each learned the hard way:
 
 ## 8. What is still below 300 ppm
 
-The machine holds **5,109 litres** of air. The clearest way to compare the two setups is to ask how much of it is still short after 30 minutes:
+The machine holds **5,109 litres** of air. The clearest way to compare the setups is to ask how much of it is still short after 30 minutes:
 
 | Setup | Air still below 300 ppm | Where it is |
 |---|---|---|
 | Today, one unit (A1) | 5,029 L — **98.4%** | everywhere |
 | B3, 2 units at 50 m³/h | 113 L — 2.2% | 91 L inside the FLO, 7 L inside the imager, 14 L in the open chamber |
-| **C5, 4 units at 10 m³/h** | **8.7 L — 0.17%** | **8.5 L is one blind slot; 0.2 L is inside MW1** |
-| **D7, 2 units with ports into the enclosures** | **12.1 L — 0.24%** | 6.4 L inside the FLO, 5.6 L of open chamber |
+| C5, 4 units at 10 m³/h | 8.7 L — 0.17% | 8.5 L is one blind slot; 0.2 L is inside MW1 |
+| **D7 — recommended, 2 units with ports into the enclosures** | **12.1 L — 0.24%** | **6.4 L inside the FLO, 5.6 L of open chamber** |
 | C12, 2 units, existing ports | 34.9 L — 0.68% | imager 11 L, FLO 8 L, open 16 L |
+
+**Under D7 the remainder is 6.4 L inside the FLO** — its corridor-side lower corner, where the lowest cells reach 98 ppm — **and 5.6 L spread through the open chamber**, mostly the blind slot behind the RX bay and the back of the Incubator Side Chamber's middle shelf. The slot needs a vent or a thin tube whichever setup is built; the FLO corner would close with a third feed point, which is the four-unit setup again.
 
 Under C5, then, two places remain:
 
@@ -770,9 +800,10 @@ Under B3 the same three places that series B ended with are still short: the FLO
 1. **What can the Puroxia blower actually move?** It decides which of the setups in section 7 to build, and nothing else in this study depends on an unmeasured number as much. Measure the flow out of one port with the unit running.
 2. **Weigh the bottle.** The gap between the port arithmetic and the solver is the one place where the physics here is genuinely unsettled: at 27 °C and 20% RH the arithmetic says a 10 m³/h port can carry 0.41 mL/min and the solver says 1.35 mL/min still works, inefficiently. Weighing the solution bottle before and after one cycle, and looking for film around the supply ports, settles it in an afternoon.
 3. **Where are the real openings** in the imager and the RX? Every interior number is conditional on the assumed ones. The FLO's front window and backpack cut-out are now measured, so those two are not.
-4. **What is inside the FLO.** The model treats its interior as one open volume. If there are partitions or large components in the corridor-side half, the 34% that is short will be worse, not better.
+4. **What is inside the FLO.** The model treats its interior as one open volume. If there are partitions or large components in the corridor-side half, the 2.4% that is short under D7 will be worse, not better — and the FLO's return stub should be placed where it can actually draw from that half.
 5. **One calibration cycle.** A logged ppm trace from the sealed empty chamber would fix the wall-loss coefficient and turn these numbers from comparisons into predictions.
 6. **An indicator matched to the cycle**, rather than BT96.
+7. **Prove the imager stub is sealed** before trusting the D7 numbers. With the unit running and the chamber open, smoke or a vane at the imager's rear slot should show air moving *into* the enclosure. If the stub leaks to the bay the arrangement quietly degrades to D3, and the imager drops from 532 ppm to 266 with nothing visible from outside.
 
 ## 10. Reproducing it
 
