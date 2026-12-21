@@ -154,7 +154,7 @@ OUT.write_text(
     "<script>document.addEventListener('click', e => {\n"
     "  const b = e.target.closest('.see3d'); if (!b) return;\n"
     "  document.getElementById('explore').scrollIntoView({behavior:'smooth', block:'start'});\n"
-    '  document.querySelector(`#explore button[data-c="${b.dataset.case}"]`)?.click();\n'
+    "  document.getElementById('explore').dispatchEvent(new CustomEvent('showcase', {detail: b.dataset.case}));\n"
     "});</script>\n</body></html>\n",
     encoding="utf-8")
 print("wrote", OUT, OUT.stat().st_size, "bytes")

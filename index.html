@@ -1347,6 +1347,6 @@ geometry/, notes/   the air-void surface, the layout figure, the kill-target res
 <script>document.addEventListener('click', e => {
   const b = e.target.closest('.see3d'); if (!b) return;
   document.getElementById('explore').scrollIntoView({behavior:'smooth', block:'start'});
-  document.querySelector(`#explore button[data-c="${b.dataset.case}"]`)?.click();
+  document.getElementById('explore').dispatchEvent(new CustomEvent('showcase', {detail: b.dataset.case}));
 });</script>
 </body></html>
