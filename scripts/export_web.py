@@ -117,6 +117,16 @@ for c in cases:
                 gzip.GzipFile(fileobj=fh, mode='wb', mtime=0) as gz:
             gz.write(raw)
         entry['velMax'] = VEL_MAX
+    # the rise of each named region over the cycle, for the chart beside the view
+    try:
+        H = json.load(open(f'res/{name}/history.json'))['hist']
+        keys = list(H[0]['reg'])
+        entry['curve'] = {'t': [int(round(h['t'])) for h in H],
+                          'reg': {k: [int(round(h['reg'][k])) for h in H] for k in keys},
+                          'min': {k: [int(round(h['regmin'][k])) for h in H] for k in keys}
+                                 if 'regmin' in H[0] else None}
+    except Exception as e:
+        print('  no curve for', name, e)
     meta['cases'].append(entry)
     print(name, 'ppm max', np.nanmax(v).round(1), 'speed max', np.nanmax(s).round(1))
 

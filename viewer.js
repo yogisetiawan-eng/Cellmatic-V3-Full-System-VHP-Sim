@@ -52,6 +52,13 @@ const SPEED_BANDS = [
 ];
 const SOLID = [205, 208, 212];
 
+// The areas drawn on the chart beside the view, with their colours.
+const CHART_REGIONS = {
+  in_IMAGER: ['Imager', '#7048e8'], in_RX: ['IS RX', '#1d4ed8'], in_FLO: ['IS FLO', '#0891b2'],
+  in_MW1: ['MW1', '#16a34a'], in_MW2: ['MW2', '#65a30d'],
+  recess_cab1: ['Side chamber', '#e8590c'], open_all: ['Open chamber', '#334155'],
+};
+
 // The six faces of a cell: outward normal, then its four corners as 0/1 offsets.
 const FACES = [
   [[1, 0, 0], [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]]],
@@ -66,6 +73,30 @@ function bandColour(bands, v) {
   for (const b of bands) if (v < b[1]) return b[2];
   return bands[bands.length - 1][2];
 }
+
+// A continuous H2O2 ramp, so the rise through the cycle is visible instead of
+// jumping between six blocks.  Reds and ambers below the 300 ppm requirement,
+// greens above it, with a deliberate step at 300 so the threshold still reads.
+const PPM_RAMP = [
+  [0, [60, 10, 10]], [60, [140, 24, 24]], [150, [200, 48, 36]],
+  [230, [238, 118, 24]], [299, [250, 196, 60]],
+  [300, [190, 246, 205]], [380, [120, 220, 150]], [480, [64, 180, 100]],
+  [620, [28, 140, 70]], [800, [14, 90, 46]],
+];
+function rampColour(stops, v) {
+  if (v <= stops[0][0]) return stops[0][1];
+  for (let i = 1; i < stops.length; i++) {
+    if (v <= stops[i][0]) {
+      const [a, ca] = stops[i - 1], [b, cb] = stops[i];
+      const f = b === a ? 1 : (v - a) / (b - a);
+      return [0, 1, 2].map(k => Math.round(ca[k] + (cb[k] - ca[k]) * f));
+    }
+  }
+  return stops[stops.length - 1][1];
+}
+let SMOOTH = true;          // continuous ramp, or the old pass/fail blocks
+function ppmColour(v) { return SMOOTH ? rampColour(PPM_RAMP, v) : bandColour(PPM_BANDS, v); }
+function fieldColour(field, v) { return field === 'ppm' ? ppmColour(v) : bandColour(SPEED_BANDS, v); }
 
 function makeLabel(text, colour) {
   const pad = 8, f = 44;
@@ -173,15 +204,14 @@ class Viewer {
   // Colour (and pass/fail) of each of the 256 stored levels, for the current field.
   lut() {
     const key = this.field;
-    if (this._lutKey === key) return this._lut;
-    const bands = this.field === 'ppm' ? PPM_BANDS : SPEED_BANDS;
+    if (this._lutKey === key + (SMOOTH ? 's' : 'b')) return this._lut;
     const rgb = new Uint8Array(256 * 3), low = new Uint8Array(256);
     for (let q = 0; q < 256; q++) {
       const v = this.levelValue(q);
-      rgb.set(bandColour(bands, v), q * 3);
+      rgb.set(fieldColour(this.field, v), q * 3);
       low[q] = v < 300 ? 1 : 0;
     }
-    this._lutKey = key;
+    this._lutKey = key + (SMOOTH ? 's' : 'b');
     return (this._lut = {rgb, low});
   }
 
@@ -202,6 +232,9 @@ class Viewer {
         <span class="v3-group v3-parts" hidden>
           <label><input type="checkbox" class="v3-particles"> show the air moving</label>
         </span>
+        <span class="v3-group">
+          <label><input type="checkbox" class="v3-smooth" checked> smooth colour</label>
+        </span>
       </div>
       <div class="v3-bar v3-tools v3-timebar" hidden>
         <span class="v3-group">
@@ -210,6 +243,7 @@ class Viewer {
           <output class="v3-tout"></output>
         </span>
       </div>
+      <div class="v3-chart" hidden></div>
       <div class="v3-bar v3-tools">
         <span class="v3-group v3-sliders"></span>
         <span class="v3-group">
@@ -264,6 +298,9 @@ class Viewer {
     };
     this.host.querySelector('.v3-reset').onclick = () => this.resetView();
     this.host.querySelector('.v3-time').oninput = e => this.setTime(+e.target.value);
+    this.host.querySelector('.v3-smooth').onchange = e => {
+      SMOOTH = e.target.checked; this._lutKey = null; this.legend(); this.refresh();
+    };
     this.host.querySelector('.v3-play').onclick = () => this.togglePlay();
     this.host.querySelector('.v3-particles').onchange = e => this.setParticles(e.target.checked);
   }
@@ -421,6 +458,7 @@ class Viewer {
     this.timeIdx = Math.max(0, Math.min(ts.length - 1, i));
     this.host.querySelector('.v3-time').value = this.timeIdx;
     this.showTime();
+    this.chartAt(ts[this.timeIdx]);
     if (this.field === 'ppm') {
       this.vol = await this.volume(this.case, 'ppm', ts[this.timeIdx]);
       this.refresh();
@@ -524,6 +562,7 @@ class Viewer {
       this.setParticles(false);
     }
     this.timeUI();
+    this.chartUI();
     this.vol = await this.volume(cs, this.field,
       this.field === 'ppm' && this.times ? this.times[this.timeIdx] : null);
     this.drawFans();
@@ -619,11 +658,10 @@ class Viewer {
     const [W, H] = axis === 'x' ? [ny, nz] : axis === 'y' ? [nx, nz] : [nx, ny];
     const px = new Uint8Array(W * H * 4);
     const at = (a, b, c) => a + b * nx + c * nx * ny;
-    const bands = this.field === 'ppm' ? PPM_BANDS : SPEED_BANDS;
     for (let v = 0; v < H; v++) for (let u = 0; u < W; u++) {
       const n = axis === 'x' ? at(i, u, v) : axis === 'y' ? at(u, i, v) : at(u, v, i);
       const o = (v * W + u) * 4;
-      const c = this.air[n] < 32 ? SOLID : bandColour(bands, this.value(n));
+      const c = this.air[n] < 32 ? SOLID : fieldColour(this.field, this.value(n));
       px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255;
     }
     const t = new THREE.DataTexture(px, W, H);
@@ -745,16 +783,80 @@ class Viewer {
 
   legend() {
     const ppm = this.field === 'ppm';
-    const bands = ppm ? PPM_BANDS : SPEED_BANDS;
     const unit = ppm ? 'ppm H₂O₂' : 'mm/s';
-    const rows = [...bands].reverse().map(b =>
-      `<div class="v3-key"><i style="background:rgb(${b[2].join(',')})"></i>${b[3]}</div>`).join('');
+    let body;
+    if (ppm && SMOOTH) {
+      const stops = [];
+      for (let i = 0; i <= 40; i++) {
+        const v = i / 40 * 800;
+        stops.push(`rgb(${rampColour(PPM_RAMP, v).join(',')}) ${i / 40 * 100}%`);
+      }
+      body = `<div class="v3-ramp"><div class="v3-bar" style="background:linear-gradient(to top,${stops.join(',')})"></div>
+              <div class="v3-ticks"><span style="bottom:100%">800</span><span style="bottom:75%">600</span>
+              <span class="v3-req" style="bottom:37.5%">300 — the requirement</span>
+              <span style="bottom:12.5%">100</span><span style="bottom:0">0</span></div></div>
+              <div class="v3-split">everything below the line is short</div>`;
+    } else {
+      const bands = ppm ? PPM_BANDS : SPEED_BANDS;
+      body = [...bands].reverse().map(b =>
+        `<div class="v3-key"><i style="background:rgb(${b[2].join(',')})"></i>${b[3]}</div>`).join('')
+        + (ppm ? '<div class="v3-split">red = below the 300 ppm requirement</div>' : '');
+    }
     this.host.querySelector('.v3-legend').innerHTML =
-      `<div class="v3-ltitle">${unit}</div>${rows}
-       ${ppm ? '<div class="v3-split">red = below the 300 ppm requirement</div>' : ''}
+      `<div class="v3-ltitle">${unit}</div>${body}
        <div class="v3-ltitle">fans</div>
        <div class="v3-key"><i style="background:${hex(ADDED)}"></i>added by the proposal</div>
        <div class="v3-key"><i style="background:${hex(EXISTING)}"></i>already in the machine</div>`;
+  }
+
+  // ---- the chart of every area filling up over the cycle -------------------
+  get curve() { return (this.meta.cases.find(c => c.case === this.case) || {}).curve; }
+
+  chartUI() {
+    const box = this.host.querySelector('.v3-chart');
+    const cv = this.curve;
+    box.hidden = !cv;
+    if (!cv) return;
+    const W = 560, H = 190, PADL = 46, PADB = 26, PADT = 10, PADR = 150;
+    const T = cv.t[cv.t.length - 1], VMAX = 800;
+    const X = t => PADL + t / T * (W - PADL - PADR);
+    const Y = v => PADT + (1 - Math.min(v, VMAX) / VMAX) * (H - PADT - PADB);
+    const names = Object.keys(cv.reg).filter(k => CHART_REGIONS[k]);
+    const paths = names.map(k => {
+      const d = cv.reg[k].map((v, i) => `${i ? 'L' : 'M'}${X(cv.t[i]).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+      return `<path d="${d}" fill="none" stroke="${CHART_REGIONS[k][1]}" stroke-width="2"
+               stroke-linejoin="round" data-reg="${k}"/>`;
+    }).join('');
+    const keys = names.map((k, i) =>
+      `<text x="${W - PADR + 10}" y="${PADT + 14 + i * 15}" font-size="11" fill="${CHART_REGIONS[k][1]}"
+         data-key="${k}">${CHART_REGIONS[k][0]}<tspan class="v3-now" dx="6" font-weight="600"></tspan></text>`).join('');
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="v3-svg">
+      <line x1="${PADL}" y1="${Y(300)}" x2="${W - PADR}" y2="${Y(300)}" stroke="#b91c1c"
+            stroke-width="1.4" stroke-dasharray="5 4"/>
+      <text x="${PADL - 6}" y="${Y(300) + 4}" text-anchor="end" font-size="11" fill="#b91c1c">300</text>
+      <text x="${PADL - 6}" y="${Y(800) + 10}" text-anchor="end" font-size="11" fill="#667">800</text>
+      <text x="${PADL - 6}" y="${Y(0)}" text-anchor="end" font-size="11" fill="#667">0</text>
+      <line x1="${PADL}" y1="${Y(0)}" x2="${W - PADR}" y2="${Y(0)}" stroke="#ccd" stroke-width="1"/>
+      ${paths}
+      <line class="v3-cursor" x1="${X(T)}" y1="${PADT}" x2="${X(T)}" y2="${Y(0)}" stroke="#111" stroke-width="1.2"/>
+      <text x="${(PADL + W - PADR) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#667">
+        minutes into the cycle</text>
+      ${keys}</svg>`;
+    this._chart = {box, cv, X, Y, T, PADT, names};
+    this.chartAt(T);
+  }
+
+  chartAt(t) {
+    const c = this._chart;
+    if (!c) return;
+    const line = c.box.querySelector('.v3-cursor');
+    if (line) { line.setAttribute('x1', c.X(t)); line.setAttribute('x2', c.X(t)); }
+    let i = c.cv.t.findIndex(v => v >= t);
+    if (i < 0) i = c.cv.t.length - 1;
+    for (const k of c.names) {
+      const el = c.box.querySelector(`text[data-key="${k}"] .v3-now`);
+      if (el) el.textContent = c.cv.reg[k][i] + ' ppm';
+    }
   }
 }
 
