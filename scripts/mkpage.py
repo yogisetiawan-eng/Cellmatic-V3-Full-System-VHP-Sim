@@ -18,7 +18,7 @@ import markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "JOURNAL.md"
 OUT = ROOT / "index.html"
-REV = "rev 8 · 21 December 2026"
+REV = "rev 9 · 21 December 2026"
 
 # The heater journal's stylesheet, verbatim, plus the rules the 3D view needs.
 CSS = """

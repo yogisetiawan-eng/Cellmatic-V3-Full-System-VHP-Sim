@@ -94,7 +94,7 @@ button.see3d:hover{background:var(--acc);color:#fff}
 <a class="l1" href="#9-what-to-check-on-the-real-machine">9. What to check on the real machine</a>
 <a class="l1" href="#10-reproducing-it">10. Reproducing it</a></aside>
 <main>
-<p><em>Research journal &middot; rev 8 · 21 December 2026</em></p>
+<p><em>Research journal &middot; rev 9 · 21 December 2026</em></p>
 <table>
 <thead>
 <tr>
@@ -744,7 +744,7 @@ connected to.</p>
 <tr>
 <td><strong>1. D7 — recommended</strong></td>
 <td><strong>2</strong></td>
-<td><strong>2 new ports drilled into the imager and the FLO, + 6 fans</strong></td>
+<td><strong>2 new ports drilled into the imager and the FLO (used as the two returns, with 2 existing ports as the supplies), + 6 fans</strong></td>
 <td><strong>12.1 L</strong></td>
 </tr>
 <tr>
@@ -791,7 +791,7 @@ connected to.</p>
 <tr>
 <td>3</td>
 <td>The 8 existing ports</td>
-<td>plug all of them</td>
+<td><strong>keep <code>STL_lo</code> (0, −559, −928) and <code>STR_lo</code> (0, 3761, −928) in use as the two supplies</strong>; plug the other six — <code>FLO_lo</code>, <code>FLO_hi</code>, <code>RX_lo</code>, <code>RX_hi</code>, <code>STL_hi</code>, <code>STR_hi</code>. Each unit therefore uses one existing port in and one new port out</td>
 </tr>
 <tr>
 <td>4</td>
@@ -1042,7 +1042,7 @@ connected to.</p>
 </table>
 <p><strong>Total still short: 8.7 of 5,109 litres — 8.5 L of it the blind slot behind the RX bay. Film: 117 g.</strong> The bay ports <code>RX_hi</code> and <code>FLO_hi</code> must be <strong>returns</strong>: feeding them instead (C3, abandoned) put the chamber at 125 ppm and 40 g on the walls within five minutes.</p>
 <h2 id="73-option-3-two-units-and-no-drilling-experiment-c12">7.3 Option 3, two units and no drilling — experiment C12</h2>
-<p>Five fans only, no new holes, all four spare ports plugged. Unit 1 supply <code>STL_lo</code> → return <code>RX_hi</code>; unit 2 supply <code>STR_lo</code> → return <code>FLO_hi</code>; 2.5 then 2.1 mL/min each, 27 °C from 20% RH.</p>
+<p>Six fans, no new holes. Unit 1 supply <code>STL_lo</code> → return <code>RX_hi</code>; unit 2 supply <code>STR_lo</code> → return <code>FLO_hi</code>; the other four ports (<code>FLO_lo</code>, <code>RX_lo</code>, <code>STL_hi</code>, <code>STR_hi</code>) plugged; 2.5 then 2.1 mL/min each, 27 °C from 20% RH.</p>
 <table>
 <thead>
 <tr>
@@ -1099,7 +1099,7 @@ connected to.</p>
 </table>
 <p><strong>34.9 litres short, 98 g of film. This does not pass</strong> — a quarter of the imager and an eighth of the side chamber stay under 300. Use it only if neither drilling nor two more units is possible, and test those two places with indicator strips.</p>
 <h2 id="74-option-4-if-the-blower-turns-out-to-reach-50-m3h-experiment-b3">7.4 Option 4, if the blower turns out to reach 50 m³/h — experiment B3</h2>
-<p>Two units, no new holes, supply <code>RX_lo</code> → return <code>STR_hi</code> and supply <code>FLO_lo</code> → return <code>STL_hi</code>, 1.35 then 1.15 mL/min, 25 °C from 40% RH, six fans.</p>
+<p>Two units, no new holes, supply <code>RX_lo</code> → return <code>STR_hi</code> and supply <code>FLO_lo</code> → return <code>STL_hi</code>, the other four ports (<code>FLO_hi</code>, <code>RX_hi</code>, <code>STL_lo</code>, <code>STR_lo</code>) plugged, 1.35 then 1.15 mL/min, 25 °C from 40% RH, six fans.</p>
 <table>
 <thead>
 <tr>

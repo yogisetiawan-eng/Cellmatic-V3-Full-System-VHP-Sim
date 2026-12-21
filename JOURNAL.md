@@ -1,6 +1,6 @@
 # Cellmatic V3 (CCS10) full-system VHP simulation
 
-*Research journal · rev 8 · 21 December 2026*
+*Research journal · rev 9 · 21 December 2026*
 
 | Item | Value |
 |---|---|
@@ -658,7 +658,7 @@ Four build options. **Option 1 is the recommendation.** Each block below is self
 
 | | Units | What has to be changed on the machine | Litres still below 300 ppm |
 |---|---|---|---|
-| **1. D7 — recommended** | **2** | **2 new ports drilled into the imager and the FLO, + 6 fans** | **12.1 L** |
+| **1. D7 — recommended** | **2** | **2 new ports drilled into the imager and the FLO (used as the two returns, with 2 existing ports as the supplies), + 6 fans** | **12.1 L** |
 | 2. C5 — no drilling | 4 | 6 fans only; all 8 existing ports used | 8.7 L |
 | 3. C12 — no drilling, 2 units | 2 | 6 fans only | 34.9 L — does not pass |
 | 4. B3 — only if the blower reaches 50 m³/h | 2 | 6 fans only | 113 L — does not pass |
@@ -671,7 +671,7 @@ Four build options. **Option 1 is the recommendation.** Each block below is self
 |---|---|---|
 | 1 | **Imager enclosure** | drill a 31 mm port through its back panel at (−881, 2314, 344) and run a **sealed** 120 mm stub out through the cabinet skin. This is the one part that must not leak — check 7 in section 9 |
 | 2 | **IS FLO enclosure** | drill a 31 mm port through its rear wall at (−911, 994, 44), a 90 mm sealed stub out through the skin |
-| 3 | The 8 existing ports | plug all of them |
+| 3 | The 8 existing ports | **keep `STL_lo` (0, −559, −928) and `STR_lo` (0, 3761, −928) in use as the two supplies**; plug the other six — `FLO_lo`, `FLO_hi`, `RX_lo`, `RX_hi`, `STL_hi`, `STR_hi`. Each unit therefore uses one existing port in and one new port out |
 | 4 | Fans | add the six fans of 7.5 |
 | 5 | FLO backpack fans, MW1 and MW2 rear fans | leave running through the cycle |
 | 6 | STACK and RX instrument fans | off and sealed, as today |
@@ -743,7 +743,7 @@ Four build options. **Option 1 is the recommendation.** Each block below is self
 
 ### 7.3 Option 3, two units and no drilling — experiment C12
 
-Five fans only, no new holes, all four spare ports plugged. Unit 1 supply `STL_lo` → return `RX_hi`; unit 2 supply `STR_lo` → return `FLO_hi`; 2.5 then 2.1 mL/min each, 27 °C from 20% RH.
+Six fans, no new holes. Unit 1 supply `STL_lo` → return `RX_hi`; unit 2 supply `STR_lo` → return `FLO_hi`; the other four ports (`FLO_lo`, `RX_lo`, `STL_hi`, `STR_hi`) plugged; 2.5 then 2.1 mL/min each, 27 °C from 20% RH.
 
 | Sub-instrument | Mean ppm | Lowest cell | Below 300 |
 |---|---|---|---|
@@ -759,7 +759,7 @@ Five fans only, no new holes, all four spare ports plugged. Unit 1 supply `STL_l
 
 ### 7.4 Option 4, if the blower turns out to reach 50 m³/h — experiment B3
 
-Two units, no new holes, supply `RX_lo` → return `STR_hi` and supply `FLO_lo` → return `STL_hi`, 1.35 then 1.15 mL/min, 25 °C from 40% RH, six fans.
+Two units, no new holes, supply `RX_lo` → return `STR_hi` and supply `FLO_lo` → return `STL_hi`, the other four ports (`FLO_hi`, `RX_hi`, `STL_lo`, `STR_lo`) plugged, 1.35 then 1.15 mL/min, 25 °C from 40% RH, six fans.
 
 | Sub-instrument | Mean ppm | Lowest cell | Below 300 |
 |---|---|---|---|
