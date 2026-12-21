@@ -18,7 +18,7 @@ import markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "JOURNAL.md"
 OUT = ROOT / "index.html"
-REV = "rev 12 · 21 December 2026"
+REV = "rev 13 · 21 December 2026"
 # bumped whenever viewer.js or viewer.css changes, so browsers do not serve a cached copy
 import subprocess as _sp, hashlib as _hl, pathlib as _pl
 ASSETV = _hl.sha1(b"".join(_pl.Path(ROOT, f).read_bytes() for f in ("viewer.js", "viewer.css"))).hexdigest()[:8]

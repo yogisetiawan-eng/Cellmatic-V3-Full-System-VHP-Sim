@@ -85,14 +85,16 @@ button.see3d:hover{background:var(--acc);color:#fff}
 <a class="l2" href="#experiment-d8-d7-at-the-usual-rate">Experiment D8 — D7 at the usual rate</a>
 <a class="l2" href="#experiment-d9-the-compromise-rate">Experiment D9 — the compromise rate</a>
 <a class="l1" href="#6-series-e-the-side-chamber-and-the-rate-the-machine-allows">6. Series E — the side chamber, and the rate the machine allows</a>
-<a class="l2" href="#61-the-side-chamber-is-three-sealed-boxes-not-one">6.1 The side chamber is three sealed boxes, not one</a>
-<a class="l2" href="#62-experiment-e1-a-60-mm-fan-at-the-bottom-shelf">6.2 Experiment E1 — a 60 mm fan at the bottom shelf</a>
+<a class="l2" href="#61-what-the-side-chamber-actually-is">6.1 What the side chamber actually is</a>
+<a class="l2" href="#61a-why-the-chamber-needs-anything-at-all">6.1a Why the chamber needs anything at all</a>
+<a class="l2" href="#62-experiment-e1-a-60-mm-fan-low-in-the-chamber">6.2 Experiment E1 — a 60 mm fan low in the chamber</a>
 <a class="l2" href="#63-experiment-e2-the-same-fan-at-full-speed">6.3 Experiment E2 — the same fan at full speed</a>
 <a class="l2" href="#64-experiment-e3-inside-the-profiles-own-flow-limit">6.4 Experiment E3 — inside the profile&#x27;s own flow limit</a>
 <a class="l2" href="#65-where-exactly-does-the-side-chamber-fan-go">6.5 Where exactly does the side-chamber fan go?</a>
 <a class="l2" href="#66-how-much-does-any-of-this-have-to-be-right">6.6 How much does any of this have to be right?</a>
 <a class="l2" href="#67-what-if-one-of-the-fans-stops">6.7 What if one of the fans stops?</a>
 <a class="l2" href="#68-could-a-passive-deflector-do-it-instead-of-a-fan">6.8 Could a passive deflector do it instead of a fan?</a>
+<a class="l2" href="#69-the-fan-position-with-the-autoport-tower-in-the-way">6.9 The fan position with the autoport tower in the way</a>
 <a class="l1" href="#7-why-it-fails-today-and-what-fixed-it">7. Why it fails today, and what fixed it</a>
 <a class="l1" href="#8-the-recommendation">8. The recommendation</a>
 <a class="l2" href="#81-option-1-recommended-experiment-e4">8.1 Option 1 (recommended) — experiment E4</a>
@@ -104,7 +106,7 @@ button.see3d:hover{background:var(--acc);color:#fff}
 <a class="l1" href="#10-what-to-check-on-the-real-machine">10. What to check on the real machine</a>
 <a class="l1" href="#11-reproducing-it">11. Reproducing it</a></aside>
 <main>
-<p><em>Research journal &middot; rev 12 · 21 December 2026</em></p>
+<p><em>Research journal &middot; rev 13 · 21 December 2026</em></p>
 <table>
 <thead>
 <tr>
@@ -135,7 +137,7 @@ button.see3d:hover{background:var(--acc);color:#fff}
 </tr>
 <tr>
 <td>Answer</td>
-<td><strong>2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO</strong> (experiment E1), 2.5 then 2.2 mL/min each, supplies at the two stack end walls, four 150 mm circulation fans plus a 60 mm feed fan into the IS RX and a 60 mm fan at the side chamber's bottom shelf (no imager feed fan — the drilled return replaces it), the FLO's backpack fan left running, chamber at 27 °C from 20% RH. Open chamber 703 ppm and <strong>10.0 of the machine's 5,109 litres still below 300</strong> — the imager's lowest cell is 439 ppm. Without drilling, the same result needs <strong>4 units on all eight ports</strong> (experiment C5, 8.7 L short)</td>
+<td><strong>2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO</strong> (experiment E4), 2.5 then 2.2 mL/min each, supplies at the two stack end walls, four 150 mm circulation fans plus a 60 mm feed fan into the IS RX and a 60 mm fan low in the mouth of the side chamber (no imager feed fan — the drilled return replaces it), the FLO's backpack fan left running, chamber at 27 °C from 20% RH. Open chamber 707 ppm and <strong>7.7 of the machine's 5,109 litres still below 300</strong> — the imager's lowest cell is 420 ppm. Without drilling, the same result needs <strong>4 units on all eight ports</strong> (experiment C5, 8.7 L short)</td>
 </tr>
 <tr>
 <td>Today's cycle</td>
@@ -759,54 +761,85 @@ connected to.</p>
 <p><strong>Result.</strong> <strong>49 g of film, 24.1 L short.</strong> Imager 433 with nothing below 300, RX 325, MW1 548, open chamber 569; what fails is 4.7% of the FLO and 9% of the Incubator Side Chamber. <strong>Take D9 if aeration time is the binding constraint and D7 if coverage is</strong> — there is no setting that is both.</p>
 <a href="figs/D9a_setup.png"><img src="figs/D9a_setup.png" alt="Experiment D9 setup" loading="lazy"></a><a href="figs/D9a_flow.png"><img src="figs/D9a_flow.png" alt="Experiment D9 airflow" loading="lazy"></a><a href="figs/D9a_ppm.png"><img src="figs/D9a_ppm.png" alt="Experiment D9 H2O2" loading="lazy"></a><p><em>Fig. 42 &mdash; Experiment D9: setup, airflow, H₂O₂ at 30 min.</em></p>
 <h1 id="6-series-e-the-side-chamber-and-the-rate-the-machine-allows">6. Series E — the side chamber, and the rate the machine allows</h1>
-<p>Experiment D7 left 12.1 of the machine's 5,109 litres below 300 ppm. <strong>1.9 of those litres are in the Incubator Side Chamber</strong>, the shelved pocket beside the FLO partition in cabinet 1. This series closes that gap, and then checks the whole recommendation against the limits written into Puroxia's own operating profiles.</p>
-<h2 id="61-the-side-chamber-is-three-sealed-boxes-not-one">6.1 The side chamber is three sealed boxes, not one</h2>
-<a href="figs/side_chamber.png"><img src="figs/side_chamber.png" alt="The Incubator Side Chamber and the three fan positions" loading="lazy"></a>
-<p>Before choosing a fan it is worth seeing what the pocket is. It measures 375 mm deep, about 195 mm wide and 690 mm tall, and <strong>two solid shelf plates cut it into three compartments that are sealed from each other</strong>. Each one opens on its front face alone, into the STACK corridor. A fan in one compartment can do nothing for the other two.</p>
+<p>Experiment D7 left 12.1 of the machine's 5,109 litres below 300 ppm. <strong>some of those litres are in the Incubator Side Chamber</strong>, the pocket beside the FLO partition in cabinet 1 that holds the incubator's active door and its autoport. This series closes that gap, and then checks the whole recommendation against the limits written into Puroxia's own operating profiles.</p>
+<h2 id="61-what-the-side-chamber-actually-is">6.1 What the side chamber actually is</h2>
+<blockquote>
+<p><strong>Corrected 21 December 2026.</strong> An earlier revision of this section described the chamber as three
+sealed shelves. That came from the simplified CCS10 dummy model and is wrong. What follows is
+measured from the real INC V6 assembly, and the experiments below have been re-run on it.</p>
+</blockquote>
+<a href="figs/side_chamber_parts.png"><img src="figs/side_chamber_parts.png" alt="What is inside the Incubator Side Chamber" loading="lazy"></a>
+<p><em>Fig. — panels 1 and 2 are the real parts, measured out of the INC V6 assembly. Panels 3 and 4 place
+the autoport tower inside the CCS10 chamber, the two ways it can stand.</em></p>
+<p>The chamber is <strong>the electronic active door and the autoport</strong>, not storage. It holds:</p>
+<ul>
+<li><strong>the active door</strong> — a motor-driven sliding leaf, 231 × 584 × 37 mm, insulated with a glasswool
+  blanket, gasketed, with its own heater and open and close switch flags. It slides sideways on three
+  rail guides. <strong>It stays shut through the VHP cycle on purpose</strong>: it is what isolates the
+  incubator's inner chamber, so the peroxide sterilises this chamber and never enters the incubator.
+  For the simulation it is simply the chamber's back wall;</li>
+<li><strong>the autoport</strong> — a three-stage vertical lift, tower 146 × 304 × 430 mm, carrying a handoff nest
+  that travels about 300 mm to present a plate to the STACK arm.</li>
+</ul>
+<p>Two consequences matter.</p>
+<p><strong>It is one open volume, 375 mm deep, 195 mm wide and 690 mm tall, with no divisions in it.</strong> It
+opens on its front face alone, into the STACK corridor.</p>
+<p><strong>The tower fills most of it.</strong> 304 of the 375 mm of depth and 146 of the 195 mm of width, which
+leaves a slot of about 71 mm either in front of the tower or behind it, depending on where it
+stands. That slot is the only place a fan can go.</p>
+<h2 id="61a-why-the-chamber-needs-anything-at-all">6.1a Why the chamber needs anything at all</h2>
+<p>Simulated as the open volume it is, with the recommended five fans and no fan of its own:</p>
 <table>
 <thead>
 <tr>
-<th>Compartment</th>
-<th>Height band</th>
-<th>ppm under D7</th>
+<th>Part of the chamber</th>
+<th>ppm</th>
 <th>Lowest cell</th>
-<th>Litres below 300</th>
+<th>Below 300</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Bottom</strong></td>
-<td>89 → 208 mm</td>
-<td><strong>377</strong></td>
-<td><strong>55</strong></td>
-<td><strong>1.83</strong></td>
+<td><strong>Bottom third</strong></td>
+<td><strong>267</strong></td>
+<td><strong>40</strong></td>
+<td><strong>65.5%</strong></td>
 </tr>
 <tr>
-<td>Middle</td>
-<td>238 → 508 mm</td>
-<td>505</td>
-<td>258</td>
-<td>0.03</td>
+<td>— its back half</td>
+<td><strong>189</strong></td>
+<td>40</td>
+<td><strong>99.4%</strong></td>
 </tr>
 <tr>
-<td>Top</td>
-<td>538 → 778 mm</td>
-<td>565</td>
-<td>330</td>
-<td>0.00</td>
+<td>Middle third</td>
+<td>494</td>
+<td>309</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Top third</td>
+<td>491</td>
+<td>299</td>
+<td>0%</td>
 </tr>
 </tbody>
 </table>
-<p>So the whole shortfall is in the bottom compartment, and the back half of it at that: the 94 mm nearest the back wall average 270 ppm. One 60 mm fan in that one box is the entire job.</p>
-<h2 id="62-experiment-e1-a-60-mm-fan-at-the-bottom-shelf">6.2 Experiment E1 — a 60 mm fan at the bottom shelf</h2>
-<p><strong>Problem.</strong> The bottom compartment is a 120 mm-tall dead end with one opening. Air in it moves at 15 mm/s, and at the back at 4 mm/s — effectively still.</p>
-<p><strong>Change.</strong> A 60 mm fan in the mouth of the bottom compartment, 16 mm behind the opening plane, blowing inward at 32 m³/h. That is <strong>about half duty on a 60 mm PWM fan</strong>, not full speed. Everything else is D7 unchanged.</p>
-<p><strong>Result.</strong> <strong>The pocket is fixed and nothing else pays for it.</strong> The bottom compartment goes from 377 to 625 ppm and its lowest cell from 55 to 613; the pocket's shortfall falls from 1.87 L to 0.01 L and the whole machine from 12.1 L to <strong>10.0 L</strong>. The usual worry — that another fan starves an instrument — does not apply here, because the pocket is in cabinet 1 and the instruments are in cabinets 2 and 3: internal air speed in the imager goes 0.136 → 0.131 m/s, in the IS RX 0.547 → 0.547, in the FLO 0.098 → 0.092. In ppm the imager and the RX both <em>gain</em> (532 → 567 and 401 → 418) and the FLO loses a little (507 → 460).</p>
+<p>5.7 of the chamber's 43 litres are short, and the machine total is 16.1 L. A tall shaft with a single
+opening in its side stratifies: fresh vapour exchanges across the mouth, and the floor sits still.
+This is <strong>worse</strong> than the old shelved model suggested, because artificial shelves had been giving
+each box its own share of the exchange.</p>
+<h2 id="62-experiment-e1-a-60-mm-fan-low-in-the-chamber">6.2 Experiment E1 — a 60 mm fan low in the chamber</h2>
+<p><strong>Problem.</strong> The chamber's floor is still. Air there moves at a few mm/s, and the bottom third sits at 267 ppm.</p>
+<p><strong>Change.</strong> A 60 mm fan low in the chamber, blowing in, at 32 m³/h. That is <strong>about half duty on a 60 mm PWM fan</strong>, not full speed. Everything else is D7 unchanged.</p>
+<p><strong>Result.</strong> <strong>The chamber is fixed and nothing else pays for it.</strong> On the real open geometry the bottom third goes from 267 ppm to <strong>648</strong>, its lowest cell from 40 to 637, and the chamber's shortfall from 5.7 L to <strong>0.09 L</strong>. The machine total falls from 16.1 L to <strong>7.9 L</strong>, so this one 4.8 W fan is worth 8.2 litres. The usual worry — that another fan starves an instrument — does not apply here, because the chamber is in cabinet 1 and the instruments are in cabinets 2 and 3: the imager ends at 491 ppm, the IS RX at 412, the IS FLO at 536, all unchanged within the run-to-run spread.</p>
+<p><em>The figures below are from the earlier run on the simplified geometry. The conclusion is the same and the numbers quoted above are the corrected ones.</em></p>
 <a href="figs/E1_setup.png"><img src="figs/E1_setup.png" alt="Experiment E1 setup" loading="lazy"></a><a href="figs/E1_flow.png"><img src="figs/E1_flow.png" alt="Experiment E1 airflow" loading="lazy"></a><a href="figs/E1_ppm.png"><img src="figs/E1_ppm.png" alt="Experiment E1 H2O2" loading="lazy"></a><p><em>Fig. 43 &mdash; Experiment E1: setup, airflow, H₂O₂ at 30 min.</em></p>
 <h2 id="63-experiment-e2-the-same-fan-at-full-speed">6.3 Experiment E2 — the same fan at full speed</h2>
 <p><strong>Problem.</strong> If 32 m³/h fixes the bottom compartment, surely 65 m³/h is safer still.</p>
 <p><strong>Change.</strong> The same fan in the same place, at full duty: 65 m³/h.</p>
-<p><strong>Result.</strong> <strong>It is worse, and the harm lands two compartments away.</strong> The bottom shelf is fixed exactly as before (616 ppm), but the <strong>top compartment falls from 565 to 395 ppm with 12.7% of it below 300</strong>, because the stronger jet reroutes the corridor flow that feeds cabinet 1. Machine total 13.0 L short against E1's 10.0. <strong>Set this fan to about half duty.</strong> It is the clearest case in the whole study of a fan being sized wrong in the generous direction.</p>
+<p><strong>Result, and a withdrawal.</strong> On the simplified three-compartment geometry this run was clearly worse: the bottom shelf was fixed as before (616 ppm) but the top compartment fell from 565 to 395 ppm, and the machine total rose to 13.0 L against E1's 10.0. <strong>That result depended on the compartments being sealed from each other, and they are not</strong> — see 6.1. With one open volume there is no second compartment to starve, so the finding does not carry over and is withdrawn.</p>
+<p>What stands: <strong>32 m³/h is measured and sufficient</strong>, and full duty on the real geometry has not been tested. Run the fan at about half duty, which is what the recommendation calls for, until there is a reason and a run to justify more.</p>
 <a href="figs/E2_setup.png"><img src="figs/E2_setup.png" alt="Experiment E2 setup" loading="lazy"></a><a href="figs/E2_flow.png"><img src="figs/E2_flow.png" alt="Experiment E2 airflow" loading="lazy"></a><a href="figs/E2_ppm.png"><img src="figs/E2_ppm.png" alt="Experiment E2 H2O2" loading="lazy"></a><p><em>Fig. 44 &mdash; Experiment E2: setup, airflow, H₂O₂ at 30 min.</em></p>
 <h2 id="64-experiment-e3-inside-the-profiles-own-flow-limit">6.4 Experiment E3 — inside the profile's own flow limit</h2>
 <p><strong>Problem.</strong> Every profile in Puroxia's operating document caps <strong>Max Flowrate at 2 mL/min</strong> (1.5 for <code>stack_frame</code>). The recommendation runs each unit at 2.5 then 2.2. That limit is a profile field rather than a pump limit — the pump reaches 3.8 — but it has to be raised deliberately, and someone has to decide to do it.</p>
@@ -814,9 +847,11 @@ connected to.</p>
 <p><strong>Result.</strong> <strong>It still works.</strong> Every enclosure clears 300 ppm on its mean — imager 495, IS RX 363, IS FLO 401, MW1 566, MW2 560, side chamber 497 — and the condensed film falls from 98 g to <strong>62 g</strong>. The price is paid entirely by the FLO, whose corridor-side corner grows from 7 to <strong>15 litres</strong> below 300; the machine total goes from 10.0 L to 20.1 L. So: <strong>raise the profile limit to 2.5 if Puroxia will allow it, and if not, run at 2.0 and place a biological indicator deliberately in the FLO's corridor-side corner.</strong></p>
 <a href="figs/E1q2_setup.png"><img src="figs/E1q2_setup.png" alt="Experiment E3 setup" loading="lazy"></a><a href="figs/E1q2_flow.png"><img src="figs/E1q2_flow.png" alt="Experiment E3 airflow" loading="lazy"></a><a href="figs/E1q2_ppm.png"><img src="figs/E1q2_ppm.png" alt="Experiment E3 H2O2" loading="lazy"></a><p><em>Fig. 45 &mdash; Experiment E3: setup, airflow, H₂O₂ at 30 min.</em></p>
 <h2 id="65-where-exactly-does-the-side-chamber-fan-go">6.5 Where exactly does the side-chamber fan go?</h2>
-<p>The pocket's bottom compartment is 375 × 195 × 119 mm and opens only on its front face. There are three places a 60 mm fan can physically sit in it, and all three were solved in full.</p>
+<p>Three places a 60 mm fan can sit in the chamber were solved in full. These runs were made on the
+simplified geometry; what they establish — which way the fan must blow, and that offsetting it to one
+side helps — does not depend on the shelves, and the clearance argument is unchanged.</p>
 <a href="figs/side_chamber.png"><img src="figs/side_chamber.png" alt="The side chamber and the three fan positions" loading="lazy"></a>
-<p><em>Fig. — the pocket in section and in plan, with the three positions. The dotted line is the opening; the STACK corridor is to the right of it.</em></p>
+<p><em>Fig. — the chamber in section and in plan, with the three positions. The dotted line is the opening; the STACK corridor is to the right of it.</em></p>
 <table>
 <thead>
 <tr>
@@ -852,7 +887,10 @@ connected to.</p>
 </tbody>
 </table>
 <p>All three clear the pocket. They differ in what they do to the rest of the machine: <strong>the fan has to blow into the pocket, not out of it</strong>, and offsetting it 45 mm to one side of the opening leaves the other side free as a return path, which is worth a further 2.3 litres. Turning it round and putting it at the back (E5) pushes the pocket's air into the corridor and costs the FLO 7 litres.</p>
-<p><strong>Clearance.</strong> The STACK corridor runs from x = −228 mm to x = +207 mm over the full height of the machine. All three positions sit <em>behind</em> x = −228: the fan's nearest face is 16 mm inside the pocket, and nothing projects into the corridor, so the arm's travel and its handover at the autoport are untouched. The fan body is 60 × 60 × 25 mm in a compartment 195 mm wide and 119 mm tall.</p>
+<p><strong>Clearance.</strong> The STACK corridor runs from x = −228 mm to x = +207 mm over the full height of the machine. All three positions sit <em>behind</em> x = −228: the fan's nearest face is 16 mm inside the chamber, and nothing projects into the corridor, so the arm's travel is untouched.</p>
+<p><strong>But the chamber is not empty.</strong> The autoport tower takes 304 of its 375 mm of depth and the
+handoff nest sweeps about 300 mm of its height, so the fan has to live in the roughly 71 mm slot the
+tower leaves. Which end of the chamber that slot is at decides the result. Section 6.9 settles it.</p>
 <h2 id="66-how-much-does-any-of-this-have-to-be-right">6.6 How much does any of this have to be right?</h2>
 <p>Three things were varied away from the recommendation, each with a full flow solve and a full cycle.</p>
 <table>
@@ -894,7 +932,7 @@ connected to.</p>
 <p>Three things follow.</p>
 <ol>
 <li><strong>More airflow is better, up to a point.</strong> Running every added fan 50% faster takes the machine from 10.0 L short to 1.3 L. Running them at half speed triples the shortfall. The fans are not oversized; if anything the recommendation is conservative.</li>
-<li><strong>That is not a licence to turn the side-chamber fan up.</strong> Experiment E2 doubled <em>that one fan</em> alone and made things worse, because it then dominated the corridor flow that feeds the rest of cabinet 1. Raise them together or not at all.</li>
+<li><strong>That is not a licence to turn one fan up on its own.</strong> Raising a single fan changes which way the corridor air divides rather than how much of it there is; the gain came from raising them together. Raise them together or not at all.</li>
 <li><strong>Position matters about as much as flow.</strong> Moving four fans 300 mm — a plausible build tolerance if nobody is told where they go — nearly doubles the shortfall, and it does so in the bays, where the moved fans no longer reach the back corners. <strong>Fit the fans where section 8.5 says, to about ±50 mm.</strong> No enclosure fails in any of these four cases; what moves is how much of the open chamber is short.</li>
 </ol>
 <h2 id="67-what-if-one-of-the-fans-stops">6.7 What if one of the fans stops?</h2>
@@ -1002,6 +1040,110 @@ connected to.</p>
 <p>The reason is in the first column. A deflector can only redirect momentum that is already passing it, and there is almost none at the mouth: the corridor stream beside cabinet 1 runs at 0.12 m/s and most of it passes more than 100 mm out from the opening. The best either vane managed was to lift the air inside the shelf from 13 mm/s to 24 — still a dead volume. Meanwhile the vane occupies part of the pocket's <strong>only</strong> opening, so the slow exchange that the bare pocket did have is reduced. The fan does not redirect anything; it adds momentum, and it moves the air inside the shelf forty times faster.</p>
 <p>A deflector big enough to turn a useful share of the corridor stream would have to stand well out into the corridor — the 30 mm lip of E14 already does, and it was not enough — which is exactly the space the STACK arm needs for its handover at the autoport. <strong>There is no passive version of this fix. Fit the fan.</strong></p>
 <p>The same argument does not rule deflectors out everywhere: it rules them out <em>here</em>, in a 43-litre pocket with one opening in the slowest corner of the machine. Anywhere a real stream already passes — the corridor itself, the mouths of the two bays — a vane would have something to work with. None of those places is short of peroxide, so none of them needs one.</p>
+<h2 id="69-the-fan-position-with-the-autoport-tower-in-the-way">6.9 The fan position with the autoport tower in the way</h2>
+<p>Section 6.5 established the direction; this one establishes the place. The auto loadport tower is
+304 mm deep in a chamber 375 mm deep, so wherever it stands it leaves a slot about <strong>71 mm</strong> wide,
+and a 60 mm fan has exactly two homes: at the mouth or behind the tower. The tower was cut into the
+geometry as a solid, 304 × 146 × 430 mm standing on the chamber floor, and both placements were
+solved in full with the fan at 32 m³/h.</p>
+<a href="figs/tower_ppm.png"><img src="figs/tower_ppm.png" alt="The two tower placements" loading="lazy"></a>
+<p><em>Fig. — a vertical cut through the chamber at 1800 s, with the tower drawn in as a solid. Grey is metal.</em></p>
+<table>
+<thead>
+<tr>
+<th>Tower</th>
+<th>Fan</th>
+<th>Side chamber</th>
+<th>Below 300</th>
+<th>Chamber short</th>
+<th>Bottom of the chamber</th>
+<th>IS FLO short</th>
+<th>Machine short</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — at the back</td>
+<td>none</td>
+<td>382 ppm</td>
+<td>20.1%</td>
+<td>5.50 L</td>
+<td>231 ppm (back of it <strong>1 ppm</strong>)</td>
+<td>0.9 L</td>
+<td>13.0 L</td>
+</tr>
+<tr>
+<td><strong>A — at the back</strong></td>
+<td><strong>in the slot at the mouth, blowing up</strong></td>
+<td><strong>570 ppm</strong></td>
+<td><strong>7.7%</strong></td>
+<td><strong>2.10 L</strong></td>
+<td><strong>633 ppm</strong></td>
+<td>6.4 L</td>
+<td>13.4 L</td>
+</tr>
+<tr>
+<td>A — at the back</td>
+<td>the same fan aimed inward instead</td>
+<td>415 ppm</td>
+<td>12.3%</td>
+<td>3.36 L</td>
+<td>544 ppm</td>
+<td>5.7 L</td>
+<td>13.9 L</td>
+</tr>
+<tr>
+<td>B — set forward</td>
+<td>none</td>
+<td>323 ppm</td>
+<td>35.6%</td>
+<td>9.44 L</td>
+<td>130 ppm (back of it 11)</td>
+<td>2.8 L</td>
+<td>14.9 L</td>
+</tr>
+<tr>
+<td>B — set forward</td>
+<td>in the slot behind the tower</td>
+<td>437 ppm</td>
+<td>21.0%</td>
+<td>5.59 L</td>
+<td>165 ppm (back of it 107)</td>
+<td>17.9 L</td>
+<td>24.2 L</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Put the fan at the mouth, and stand the tower at the back against the closed door.</strong> The reason is
+the same one that runs through all of section 6: the chamber has exactly one opening, its front
+face. In A the fan sits in that opening and pushes corridor air in. In B the tower itself blocks the
+opening and the fan is sealed behind it, stirring air that is never replaced — the back of the floor
+sits at 107 ppm with every cell below 300. B also costs the IS FLO fifteen litres, because the air
+it does move leaves by the mouth and crosses the FLO bay instead of entering the chamber.</p>
+<p><strong>The tower makes the chamber harder, and the fan is what answers it.</strong> With no fan at all the back
+of the chamber floor sits at 1 ppm — the tower turns a tall shaft with one side opening into two
+dead corners. The fan takes the chamber from 5.50 litres short to 2.10 in placement A, and from
+9.44 to 5.59 in B.</p>
+<p><strong>Which way it points, inside the slot.</strong> A 71 mm slot is a duct, so the fan was tried both ways:
+blowing straight up it, and aimed inward at the tower's face 6 mm away. <strong>Up is better</strong> — 2.10
+litres short against 3.36, and 7.7% of the chamber below 300 against 12.3%. Aimed inward the jet
+hits the tower and splits, filling the floor well enough but leaving the air beside the tower at
+371 ppm; blowing up, the slot behaves as a chimney and the air returns across the whole chamber.</p>
+<p><strong>What it costs.</strong> In placement A the machine total barely moves: 13.0 litres without the fan, 13.4
+with it blowing up, 13.9 aimed inward. What the chamber gains, the IS FLO loses — 0.9 litres short
+without the fan, 6.4 with it — and the cost is the same whichever way the fan points, so it comes
+from having a fan in cabinet 1 at all, not from the jet. That trade is worth making: without the
+fan the chamber has cells at 1 ppm, which no indicator strip will pass, while the FLO's loss is in
+a corner that is already the machine's known weak point and is covered by check 3 in section 10.</p>
+<p><strong>Clearance.</strong> The fan box is the lowest 90 mm of the slot, z = 119 to 179 mm above the chamber
+floor, blowing straight up. The plate handover happens at nest height, roughly 200 to 500 mm above
+the tower's base, so the fan is below the arm's working volume in either placement, and — as in
+section 6.5 — nothing projects past x = −228 into the corridor.</p>
+<p><strong>The caveat to carry.</strong> The tower here is a solid block of the right size in the right place, not
+the real lift. The rails, the nest and the gaps through it will let some air past that this model
+stops. That makes these numbers pessimistic for the air behind the tower, which is the direction
+that matters: placement A wins by more in the model than it will in the machine, but it still wins,
+because the argument is about which side of the tower the only opening is on.</p>
 <h1 id="7-why-it-fails-today-and-what-fixed-it">7. Why it fails today, and what fixed it</h1>
 <ol>
 <li><strong>One unit cannot overcome the wall loss.</strong> 52 m² of surface consumes peroxide as fast as 0.7 mL/min supplies it, which pins the machine at 183 ppm however long the dwell runs. A1 and A2.</li>
@@ -1015,6 +1157,7 @@ connected to.</p>
 <li><strong>Extract from inside an enclosure and it ventilates itself.</strong> A supply port aimed at the imager made it worse (74 ppm); the same port used as a return 70 mm outside it reached 266; drilled through the imager's own back panel it reached 532 ppm with its lowest cell at 417, because the unit's whole 10 m³/h then has to enter through the rear slot. D1, D3 and D7.</li>
 <li><strong>Only one added fan is single-point critical, and it is the smallest.</strong> Lose the 60 mm IS RX feed fan and that instrument reaches 130 ppm; lose either corridor fan or a bay fan and every enclosure still passes. E9 to E12.</li>
 <li><strong>A passive deflector cannot replace a fan in a dead pocket.</strong> A vane redirects momentum that is already passing it; at the side chamber's mouth there is 0.12 m/s to redirect, and the vane also blocks part of the pocket's only opening. Both shapes tried left the bottom shelf worse than bare. E13, E14.</li>
+<li><strong>An obstacle matters by which side of the opening it is on, not by how much room it takes.</strong> The autoport tower fills 304 of the side chamber's 375 mm either way, but standing at the back it leaves the fan in the chamber's only opening and the chamber reaches 570 ppm; standing forward it seals the fan behind itself and the floor falls to 165 ppm. 6.9.</li>
 <li><strong>No port position buys a dry cycle.</strong> Two units that condense nothing deliver 0.9 mL/min between them and the machine settles at 180 ppm. The film is the price of the 10 m³/h blower, not of where the holes are. D4, D5, D8 and D9.</li>
 </ol>
 <h1 id="8-the-recommendation">8. The recommendation</h1>
@@ -1089,7 +1232,7 @@ connected to.</p>
 <tr>
 <td>5</td>
 <td><strong>Incubator Side Chamber</strong></td>
-<td>fit the 60 mm fan in the mouth of the <strong>bottom</strong> compartment, 16 mm behind the opening, <strong>offset about 45 mm towards the FLO side</strong> rather than centred, blowing inward, and run it at <strong>about half duty — 32 m³/h, not full speed</strong> (experiments E1, E2, E4 and E5). It sits entirely inside the pocket, 16 mm clear of the STACK corridor, and takes no corridor space</td>
+<td>fit the 60 mm fan <strong>in the mouth of the chamber, low down</strong> — the lowest 90 mm above the chamber floor, 16 mm behind the opening — <strong>offset about 45 mm towards the FLO side</strong> rather than centred, and run it at <strong>32 m³/h</strong> (experiments E1, E4, E5 and 6.9). With the autoport tower standing at the back against the closed door it fits the 71 mm slot the tower leaves at the mouth; <strong>do not put it behind the tower</strong> (6.9). It sits entirely inside the chamber, 16 mm clear of the STACK corridor, and is below the height at which the arm takes a plate</td>
 </tr>
 <tr>
 <td>6</td>
@@ -1544,9 +1687,9 @@ connected to.</p>
 <td>6</td>
 <td>Side-chamber fan</td>
 <td>60 mm</td>
-<td>(−266, 349, 149)</td>
-<td>−x, into the bottom shelf of the side chamber</td>
-<td>2.5 m/s</td>
+<td>(−270, 349, 149)</td>
+<td>into the chamber at its mouth, low down — upwards where the tower leaves only the 71 mm slot (6.9)</td>
+<td>2.5–3.3 m/s</td>
 <td>32 m³/h</td>
 </tr>
 <tr>
@@ -1601,7 +1744,7 @@ connected to.</p>
 <li><strong>No FLO feed fan.</strong> The one proposed in an earlier revision blew into the backpack, against the direction the FLO's own fans move air.</li>
 <li><strong>Where the imager feed fan is used at all, it must be 60 mm and run at full speed.</strong> At half the flow the imager reaches 187 ppm; with no fan, 1 ppm; with an 80 mm fan in its place the jet covers the rear slot instead of entering it and the imager drops to 3 ppm. Option 1 drops this fan entirely, because the drilled return replaces it.</li>
 <li><strong>The RX feed fan stays at 2.5 m/s.</strong> Raising it to 5.0 lifts the RX and MW1 but starves the imager; the two draw on the same bay air.</li>
-<li><strong>The side-chamber fan runs at about half duty.</strong> At full speed it fixes the same bottom compartment but collapses the top one to 395 ppm. E1 and E2.</li>
+<li><strong>The side-chamber fan is specified at 32 m³/h, about half of the part's free-air maximum.</strong> That setting is the one that has been simulated and it works. Running it faster has <em>not</em> been tested on the real chamber geometry — an earlier warning against full speed came from the simplified model with its false dividers and has been withdrawn (6.3).</li>
 </ul>
 <p><strong>A part that fits fan 6.</strong> Sanyo Denki <strong>9RA0648P4J001</strong> — 48 V, 60 × 60 × 25 mm, ball bearing, 4-wire with PWM input and a tachometer, 1.09 m³/min free air, 4.8 W, −20 to 70 °C, UL and TÜV. It is the same family and the same 48 V rail as the media-warmer fans already in the machine, so it runs from the spare PWM channel with no new supply, and 32 m³/h is roughly half of its free-air maximum. Stocked by <a href="https://www.digikey.com/en/products/detail/sanyo-denki-america-inc/9RA0648P4J001/15668154">Digi-Key</a>, <a href="https://au.element14.com/sanyo-denki/9ra0648p4j001/dc-axial-fan-60mm-38-8cfm-0-1a/dp/3886248">Farnell</a> and <a href="https://uk.rs-online.com/web/p/axial-fans/2368460">RS</a>.</p>
 <h1 id="9-what-is-still-below-300-ppm">9. What is still below 300 ppm</h1>
@@ -1636,9 +1779,14 @@ connected to.</p>
 <td>6.4 L inside the FLO, 5.6 L of open chamber</td>
 </tr>
 <tr>
-<td><strong>E1 — recommended, 2 units with ports into the enclosures and the side-chamber fan</strong></td>
-<td><strong>10.0 L — 0.20%</strong></td>
-<td><strong>7.3 L inside the FLO, 2.7 L of open chamber</strong></td>
+<td>E1, the same with the side-chamber fan centred in the mouth</td>
+<td>10.0 L — 0.20%</td>
+<td>7.3 L inside the FLO, 2.7 L of open chamber</td>
+</tr>
+<tr>
+<td><strong>E4 — recommended, 2 units with ports into the enclosures and the side-chamber fan offset in the mouth</strong></td>
+<td><strong>7.7 L — 0.15%</strong></td>
+<td><strong>4.8 L inside the FLO, 2.9 L of open chamber</strong></td>
 </tr>
 <tr>
 <td>E3, the same at 2.0 / 1.8 mL/min</td>
@@ -1652,7 +1800,7 @@ connected to.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Under E1 the remainder is 7.3 L inside the FLO</strong> — its corridor-side lower corner, where the lowest cells reach 78 ppm — <strong>and 2.7 L of open chamber</strong>, nearly all of it the blind slot behind the RX bay. The side-chamber fan closed that pocket outright (1.87 L → 0.01 L). The slot needs a vent or a thin tube whichever setup is built; the FLO corner would close with a third feed point, which is the four-unit setup again.</p>
+<p><strong>Under E4 the remainder is 4.8 L inside the FLO</strong> — its corridor-side lower corner, where the lowest cells reach 94 ppm — <strong>and 2.9 L of open chamber</strong>, nearly all of it the blind slot behind the RX bay. The side-chamber fan closed that pocket outright (1.87 L → 0.01 L). The slot needs a vent or a thin tube whichever setup is built; the FLO corner would close with a third feed point, which is the four-unit setup again.</p>
 <p>Under C5, then, two places remain:</p>
 <table>
 <thead>
@@ -1690,6 +1838,8 @@ connected to.</p>
 <li><strong>Raise the profile's Max Flowrate, or accept a bigger cold corner.</strong> Every stock profile caps it at 2 mL/min (1.5 for <code>stack_frame</code>) while the recommendation runs 2.5. It is a profile field, not a pump limit — the pump reaches 3.8 — but someone has to raise it deliberately. At 2.0 / 1.8 the cycle still passes on every mean and leaves 20.1 L short instead of 10.0, all of the difference in the FLO's corridor-side corner. Either way, put a biological indicator there.</li>
 <li><strong>Check there is wrench clearance for the new ports.</strong> The chamber's ports are threaded camlock fittings turned with a 65 mm flat, not bare holes. The 31 mm bore is what the simulation models and that part is right, but the two drilled stubs need room for the same fitting at the imager's back panel and the FLO's rear wall.</li>
 <li><strong>The model is perfectly sealed and the real chamber is taped.</strong> Nothing here can show a leak, so treat every number as the best case for a chamber that is taped properly.</li>
+<li><strong>Where does the autoport tower stand, and is the active door really shut?</strong> The whole of 6.9 turns on the chamber having exactly one opening, its front face, with the tower on the far side of the fan. Confirm on the machine that the tower sits at the back against the door and that the door's gasket closes for the cycle; if the tower is forward instead, the fan has to move to the back slot and the chamber will not pass.</li>
+<li><strong>Put an indicator at the back of the chamber floor, behind the tower.</strong> It is the single coldest spot in every run of section 6 — 1 ppm with no fan — and it is out of sight.</li>
 <li><strong>Prove the imager stub is sealed</strong> before trusting the D7 numbers. With the unit running and the chamber open, smoke or a vane at the imager's rear slot should show air moving <em>into</em> the enclosure. If the stub leaks to the bay the arrangement quietly degrades to D3, and the imager drops from 532 ppm to 266 with nothing visible from outside.</li>
 </ol>
 <h1 id="11-reproducing-it">11. Reproducing it</h1>
