@@ -79,6 +79,8 @@ meta = {'N': list(N2), 'P': P * 2, 'LO': LO.tolist(), 'ppmMax': PPM_MAX,
         'spdLo': SPD_LO, 'spdHi': SPD_HI, 'snap': SNAP, 'cases': []}
 
 for c in cases:
+    if not pathlib.Path(f"res/{c['case']}/results.npz").exists():
+        print('skip', c['case']); continue  # SKIP_MISSING
     name = c['case']
     gc = GI[c.get('mesh', 'a')]
     ppm = np.load(f'res/{name}/results.npz')[f"ppm_{c.get('snap', SNAP)}"]

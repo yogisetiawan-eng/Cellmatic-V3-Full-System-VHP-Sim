@@ -23,8 +23,8 @@ and if not, what has to change?
 | | |
 |---|---|
 | Today (1 unit, 0.7 mL/min, blower ~10 m³/h) | the whole chamber settles near **183 ppm** and stays there however long the dwell runs |
-| **Recommended (experiment D7)** | **2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO** — a 120 mm sealed stub from the cabinet skin to the imager's back panel and a 90 mm stub into the FLO — supplies at the two stack end walls, 2.5 then 2.1 mL/min each, five added fans (four 150 mm circulation fans and the 60 mm RX feed fan — the drilled return makes the imager feed fan unnecessary), chamber at 27 °C from 20% RH |
-| Result at 30 min | imager **532 ppm**, IS RX 401, IS FLO 507, MW1 674, MW2 584, Incubator Side Chamber 502, open chamber 696; **12.1 of 5,109 litres still below 300 ppm** and the imager's lowest cell is 417. 96 g of film, or run 1.8 mL/min for 49 g and 24 L short |
+| **Recommended (experiment E1)** | **2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO** — a 120 mm sealed stub from the cabinet skin to the imager's back panel and a 90 mm stub into the FLO — supplies at the two stack end walls, 2.5 then 2.2 mL/min each, six added fans (four 150 mm circulation fans, the 60 mm IS RX feed fan and a 60 mm fan at the bottom shelf of the Incubator Side Chamber run at half duty — the drilled return makes an imager feed fan unnecessary), chamber at 27 °C from 20% RH |
+| Result at 30 min | imager **567 ppm**, IS RX 418, IS FLO 460, MW1 648, MW2 642, Incubator Side Chamber 570, open chamber 703; **10.0 of 5,109 litres still below 300 ppm** and the imager's lowest cell is 439. 98 g of film, or run 2.0 / 1.8 mL/min — inside the stock profile's Max Flowrate — for 62 g and 20 L short |
 | Without drilling (experiment C5) | **4 Puroxia units on all eight ports, blowers at the 10 m³/h they deliver today**, 1.35 / 1.15 mL/min each, chamber at 27 °C from 20% RH, four 150 mm circulation fans, a 60 mm feed fan into the RX and a 60 mm feed fan at full speed into the imager, and **the FLO's own backpack fans left running** |
 | Result at 30 min | open chamber **751 ppm** mean; of the machine's 5,109 litres of air, **8.7 L are still below 300 ppm** — 8.5 L of that one sealed slot behind the RX bay |
 | If the blowers can be opened to 50 m³/h | 2 units suffice (experiment B3): open chamber 470 ppm, but 113 L still short, 91 of them inside the FLO |
@@ -43,6 +43,7 @@ Eight findings drive it:
 5. **A small blower is made up for by more units, not more liquid.** Four units at 10 m³/h treat the
    machine better than two at 50, because four feed points make a better flow field than two.
 6. **Extraction from inside an enclosure ventilates it.** A supply port aimed at the imager made it worse (74 ppm); the same hole used as a return just outside the box gave 266; drilled through the box's own back panel it gave 532 ppm with the lowest cell at 417 (D1, D3, D7).
+7. **A fan can be too big.** The 60 mm fan that fixes the Incubator Side Chamber's bottom shelf at 32 m³/h collapses its *top* shelf, two compartments away, when run at 65 (E1, E2).
 7. **No port position buys a dry cycle.** Two units that condense nothing deliver 0.9 mL/min between them and the machine settles at 180 ppm (D4). The film is the price of the 10 m³/h blower, not of where the holes are.
 8. **It is the number of feed points, not the millilitres.** Two units at 2.5 mL/min and four at
    1.35 inject nearly the same liquid, and the four-unit cycle leaves four times less air below

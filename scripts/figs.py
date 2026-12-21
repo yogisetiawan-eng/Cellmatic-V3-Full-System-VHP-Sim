@@ -127,7 +127,9 @@ def setup_fig(case,label,note,mesh='a',src=None):
     plt.savefig(f'{OUT}/{case}_setup.png',dpi=85,bbox_inches='tight'); plt.close()
 if __name__=='__main__':
     EXP=json.load(open('/home/user/ccs/scripts/experiments.json'))
+    if len(sys.argv)>1: EXP=[e for e in EXP if e['case'] in sys.argv[1:]]
     for e in EXP:
+        if not os.path.exists(f"/home/user/ccs/res/{e['case']}/results.npz"): print('skip',e['case']); continue  # SKIP_MISSING
         m=e.get('mesh','a')
         setup_fig(e['case'],e['label'],e['note'],m,e.get('flow')); ppm_fig(e['case'],e['label'],snap=e.get('snap',1800),mesh=m); flow_fig(e['case'],e['label'],e.get('flow'),mesh=m)
         print('done',e['case'],flush=True)

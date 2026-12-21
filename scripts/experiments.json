@@ -284,5 +284,110 @@
   "mesh": "b",
   "flow": "D7",
   "floflow": "on"
+ },
+ {
+  "case": "E1",
+  "label": "Experiment E1 (recommended)",
+  "note": "D7 plus a 60 mm fan at the bottom shelf of the Incubator Side Chamber, 32 m3/h",
+  "mesh": "b",
+  "flow": "E1",
+  "floflow": "on",
+  "anim": true
+ },
+ {
+  "case": "E2",
+  "label": "Experiment E2",
+  "note": "The same fan at full speed, 65 m3/h",
+  "mesh": "b",
+  "flow": "E2",
+  "floflow": "on"
+ },
+ {
+  "case": "E1q2",
+  "label": "Experiment E3",
+  "note": "The recommendation at 2.0 then 1.8 mL/min, inside the profile Max Flowrate",
+  "mesh": "b",
+  "flow": "E1",
+  "floflow": "on"
+ },
+ {
+  "case": "P2",
+  "label": "Experiment E4",
+  "note": "The side-chamber fan at the back wall, blowing out",
+  "mesh": "b",
+  "flow": "P2",
+  "floflow": "on"
+ },
+ {
+  "case": "P3",
+  "label": "Experiment E5",
+  "note": "The side-chamber fan pushed to one side of the mouth",
+  "mesh": "b",
+  "flow": "P3",
+  "floflow": "on"
+ },
+ {
+  "case": "S50",
+  "label": "Experiment E6",
+  "note": "Every added fan at half its flow",
+  "mesh": "b",
+  "flow": "S50",
+  "floflow": "on"
+ },
+ {
+  "case": "S150",
+  "label": "Experiment E7",
+  "note": "Every added fan at half again its flow",
+  "mesh": "b",
+  "flow": "S150",
+  "floflow": "on"
+ },
+ {
+  "case": "SPOS",
+  "label": "Experiment E8",
+  "note": "Bay fans moved 300 mm, side-chamber fan moved up a shelf",
+  "mesh": "b",
+  "flow": "SPOS",
+  "floflow": "on"
+ },
+ {
+  "case": "K1",
+  "label": "Experiment E9",
+  "note": "Corridor fan 1 fails",
+  "mesh": "b",
+  "flow": "K1",
+  "floflow": "on"
+ },
+ {
+  "case": "K2",
+  "label": "Experiment E10",
+  "note": "Corridor fan 2 fails",
+  "mesh": "b",
+  "flow": "K2",
+  "floflow": "on"
+ },
+ {
+  "case": "K3",
+  "label": "Experiment E11",
+  "note": "The FLO bay fan fails",
+  "mesh": "b",
+  "flow": "K3",
+  "floflow": "on"
+ },
+ {
+  "case": "K4",
+  "label": "Experiment E12",
+  "note": "The RX bay fan fails",
+  "mesh": "b",
+  "flow": "K4",
+  "floflow": "on"
+ },
+ {
+  "case": "K5",
+  "label": "Experiment E13",
+  "note": "The RX feed fan fails",
+  "mesh": "b",
+  "flow": "K5",
+  "floflow": "on"
  }
 ]
