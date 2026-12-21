@@ -105,6 +105,8 @@ class Viewer {
     this.showFans = true;
     this.showLabels = true;
     this.dirty = true;
+    this.timeIdx = -1;
+    this.particlesOn = false;
     this.build();
   }
 
@@ -196,6 +198,16 @@ class Viewer {
         <span class="v3-group v3-field">
           <button data-f="ppm" class="on">H&#8322;O&#8322;</button><button data-f="spd">air speed</button>
         </span>
+        <span class="v3-group v3-parts" hidden>
+          <label><input type="checkbox" class="v3-particles"> show the air moving</label>
+        </span>
+      </div>
+      <div class="v3-bar v3-tools v3-timebar" hidden>
+        <span class="v3-group">
+          <button class="v3-play">&#9654; play the cycle</button>
+          <input type="range" class="v3-time" min="0" max="0" value="0" style="width:220px">
+          <output class="v3-tout"></output>
+        </span>
       </div>
       <div class="v3-bar v3-tools">
         <span class="v3-group v3-sliders"></span>
@@ -250,13 +262,17 @@ class Viewer {
       this.redraw();
     };
     this.host.querySelector('.v3-reset').onclick = () => this.resetView();
+    this.host.querySelector('.v3-time').oninput = e => this.setTime(+e.target.value);
+    this.host.querySelector('.v3-play').onclick = () => this.togglePlay();
+    this.host.querySelector('.v3-particles').onchange = e => this.setParticles(e.target.checked);
   }
 
   async setField(f) {
     this.field = f;
     this.host.querySelectorAll('.v3-field button')
       .forEach(b => b.classList.toggle('on', b.dataset.f === f));
-    this.vol = await this.volume(this.case, f);
+    this.vol = await this.volume(this.case, f,
+      f === 'ppm' && this.times ? this.times[this.timeIdx] : null);
     this.legend();
     this.refresh();
   }
@@ -350,6 +366,7 @@ class Viewer {
       requestAnimationFrame(this.loop);
       const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
       if (w !== this._w || h !== this._h) { this._w = w; this._h = h; this.resize(); }
+      this.stepParticles();
       if (this.ctrl.update() || this.dirty) {
         this.dirty = false;
         this.renderer.render(this.scene, this.camera);
@@ -359,24 +376,155 @@ class Viewer {
   }
 
   wake() {
+    if (this.particlesOn) this.dirty = true;
     if (this.loop && this.onScreen && !this.running) {
       this.running = true;
       requestAnimationFrame(this.loop);
     }
   }
 
-  async volume(cs, field) {
-    const key = cs + '_' + field;
+  async volume(cs, field, t) {
+    const key = (field === 'ppm' && t != null) ? `${cs}_ppm_${t}` : `${cs}_${field}`;
     if (!this.cache.has(key))
-      this.cache.set(key, fetchBytes(`${DATA}${cs}_${field}.bin.gz`));
+      this.cache.set(key, fetchBytes(`${DATA}${key}.bin.gz`));
     return this.cache.get(key);
+  }
+
+  // --------------------------------------------------- the cycle, snapshot by snapshot
+  get times() { return (this.meta.cases.find(c => c.case === this.case) || {}).times; }
+
+  timeUI() {
+    const bar = this.host.querySelector('.v3-timebar');
+    const ts = this.times;
+    bar.hidden = !ts;
+    this.host.querySelector('.v3-parts').hidden = !this.velUrl;
+    this.stopPlay();
+    if (!ts) { this.timeIdx = -1; return; }
+    const sl = this.host.querySelector('.v3-time');
+    sl.max = ts.length - 1;
+    this.timeIdx = ts.length - 1;
+    sl.value = this.timeIdx;
+    this.showTime();
+  }
+
+  showTime() {
+    const ts = this.times;
+    if (!ts) return;
+    this.host.querySelector('.v3-tout').textContent =
+      `${Math.round(ts[this.timeIdx] / 60)} min into the cycle`;
+  }
+
+  async setTime(i) {
+    const ts = this.times;
+    if (!ts) return;
+    this.timeIdx = Math.max(0, Math.min(ts.length - 1, i));
+    this.host.querySelector('.v3-time').value = this.timeIdx;
+    this.showTime();
+    if (this.field === 'ppm') {
+      this.vol = await this.volume(this.case, 'ppm', ts[this.timeIdx]);
+      this.refresh();
+    }
+  }
+
+  togglePlay() {
+    if (this._play) { this.stopPlay(); return; }
+    const ts = this.times;
+    if (!ts) return;
+    if (this.field !== 'ppm') this.setField('ppm');
+    this.host.querySelector('.v3-play').innerHTML = '&#9632; stop';
+    let i = 0;
+    const step = () => { this.setTime(i); i = (i + 1) % ts.length; };
+    step();
+    this._play = setInterval(step, 1200);
+  }
+
+  stopPlay() {
+    if (this._play) clearInterval(this._play);
+    this._play = 0;
+    const b = this.host.querySelector('.v3-play');
+    if (b) b.innerHTML = '&#9654; play the cycle';
+  }
+
+  // ------------------------------------------------------ air moving as particles
+  async setParticles(on) {
+    this.particlesOn = on;
+    if (!on) {
+      if (this.points) this.points.visible = false;
+      this.redraw();
+      return;
+    }
+    if (!this.vel || this.velCase !== this.case) {
+      this.vel = await fetchBytes(this.velUrl);
+      this.velCase = this.case;
+      this.velMax = (this.meta.cases.find(c => c.case === this.case) || {}).velMax || 1500;
+    }
+    if (!this.points) {
+      const M = 5000;
+      this.pN = M;
+      this.pPos = new Float32Array(M * 3);
+      this.pAge = new Float32Array(M);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(this.pPos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(M * 3), 3));
+      this.points = new THREE.Points(geo, new THREE.PointsMaterial(
+        {size: 0.016, vertexColors: true, sizeAttenuation: true}));
+      this.scene.add(this.points);
+      for (let m = 0; m < M; m++) this.seed(m);
+    }
+    this.points.visible = true;
+    this.wake();
+  }
+
+  seed(m) {
+    const n = this.airList[(Math.random() * this.airList.length) | 0];
+    const i = n % this.nx, j = ((n / this.nx) | 0) % this.ny, k = (n / (this.nx * this.ny)) | 0;
+    this.pPos[m * 3] = (this.lo[0] + (i + Math.random()) * this.P) * S;
+    this.pPos[m * 3 + 1] = (this.lo[1] + (j + Math.random()) * this.P) * S;
+    this.pPos[m * 3 + 2] = (this.lo[2] + (k + Math.random()) * this.P) * S;
+    this.pAge[m] = Math.random() * 180;
+  }
+
+  stepParticles() {
+    if (!this.particlesOn || !this.points || !this.vel) return;
+    const {nx, ny, nz, P} = this, L = this.lo, V = this.vel, air = this.air;
+    const col = this.points.geometry.attributes.color.array;
+    const DT = 0.9;                       // seconds of chamber time per frame
+    for (let m = 0; m < this.pN; m++) {
+      const px = this.pPos[m * 3] / S, py = this.pPos[m * 3 + 1] / S, pz = this.pPos[m * 3 + 2] / S;
+      const i = Math.floor((px - L[0]) / P), j = Math.floor((py - L[1]) / P),
+            k = Math.floor((pz - L[2]) / P);
+      if (i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz) { this.seed(m); continue; }
+      const n = (k * ny + j) * nx + i;
+      if (air[n] < 32) { this.seed(m); continue; }
+      const ux = (V[n * 3] - 128) / 127 * this.velMax;
+      const uy = (V[n * 3 + 1] - 128) / 127 * this.velMax;
+      const uz = (V[n * 3 + 2] - 128) / 127 * this.velMax;
+      const sp = Math.hypot(ux, uy, uz);
+      this.pPos[m * 3] += ux * DT * S;
+      this.pPos[m * 3 + 1] += uy * DT * S;
+      this.pPos[m * 3 + 2] += uz * DT * S;
+      const c = bandColour(SPEED_BANDS, sp);
+      col[m * 3] = c[0] / 255; col[m * 3 + 1] = c[1] / 255; col[m * 3 + 2] = c[2] / 255;
+      if ((this.pAge[m] += 1) > 240 || sp < 0.4) this.seed(m);
+    }
+    this.points.geometry.attributes.position.needsUpdate = true;
+    this.points.geometry.attributes.color.needsUpdate = true;
+    this.dirty = true;
   }
 
   async setCase(cs) {
     this.case = cs;
     this.host.querySelectorAll('.v3-cases button')
       .forEach(b => b.classList.toggle('on', b.dataset.c === cs));
-    this.vol = await this.volume(cs, this.field);
+    const info = this.meta.cases.find(c => c.case === cs) || {};
+    this.velUrl = info.velMax ? `${DATA}${cs}_vel.bin.gz` : null;
+    if (!this.velUrl) {
+      this.host.querySelector('.v3-particles').checked = false;
+      this.setParticles(false);
+    }
+    this.timeUI();
+    this.vol = await this.volume(cs, this.field,
+      this.field === 'ppm' && this.times ? this.times[this.timeIdx] : null);
     this.drawFans();
     this.legend();
     this.refresh();

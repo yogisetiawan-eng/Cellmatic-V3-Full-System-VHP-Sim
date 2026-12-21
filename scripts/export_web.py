@@ -97,7 +97,25 @@ for c in cases:
     ls = ls / (np.log10(SPD_HI) - np.log10(SPD_LO)) * 255
     save(ls.round().astype(np.uint8), f'{OUT}/{name}_spd.bin.gz')
 
-    meta['cases'].append({'case': name, 'label': c['label'], 'note': c['note']})
+    entry = {'case': name, 'label': c['label'], 'note': c['note']}
+    if c.get('anim'):
+        z = np.load(f'res/{name}/results.npz')
+        times = sorted(int(k[4:]) for k in z.files if k.startswith('ppm_'))
+        for t in times:
+            vt = coarse_mean(scatter(z['ppm_%d' % t], gc))
+            save((np.clip(np.nan_to_num(vt) / PPM_MAX, 0, 1) * 255).round().astype(np.uint8),
+                 f'{OUT}/{name}_ppm_{t}.bin.gz')
+        entry['times'] = times
+        VEL_MAX = 1500.0            # mm/s at the ends of the stored range
+        comp = [np.nan_to_num(coarse_mean(scatter((U[:, ax] * 1000.0).astype(np.float32), gc)))
+                for ax in range(3)]
+        vel = np.stack([np.clip(cv / VEL_MAX, -1, 1) * 127 + 128 for cv in comp], -1)
+        raw = vel.round().astype(np.uint8).transpose(2, 1, 0, 3).ravel().tobytes()
+        with open(f'{OUT}/{name}_vel.bin.gz', 'wb') as fh, \
+                gzip.GzipFile(fileobj=fh, mode='wb', mtime=0) as gz:
+            gz.write(raw)
+        entry['velMax'] = VEL_MAX
+    meta['cases'].append(entry)
     print(name, 'ppm max', np.nanmax(v).round(1), 'speed max', np.nanmax(s).round(1))
 
 json.dump(meta, open(f'{OUT}/grid.json', 'w'), indent=1)
@@ -139,6 +157,7 @@ FAN_LABEL = {
     'bayF': ('FLO bay fan', '150 mm'), 'bayR': ('RX bay fan', '150 mm'),
     'floF': ('FLO feed fan', '60 mm'), 'rxF': ('RX feed fan', '60 mm'),
     'imgF': ('Imager feed fan', '60 mm'), 'slotF': ('Blind-slot fan', '60 mm'),
+    'incF': ('Side-chamber fan', '60 mm'),
 }
 
 
