@@ -89,7 +89,7 @@ button.see3d:hover{background:var(--acc);color:#fff}
 <a class="l2" href="#72-option-2-no-drilling-experiment-c5">7.2 Option 2, no drilling — experiment C5</a>
 <a class="l2" href="#73-option-3-two-units-and-no-drilling-experiment-c12">7.3 Option 3, two units and no drilling — experiment C12</a>
 <a class="l2" href="#74-option-4-if-the-blower-turns-out-to-reach-50-m3h-experiment-b3">7.4 Option 4, if the blower turns out to reach 50 m³/h — experiment B3</a>
-<a class="l2" href="#75-the-six-fans-to-add-the-same-in-every-option">7.5 The six fans to add — the same in every option</a>
+<a class="l2" href="#75-the-fans-to-add">7.5 The fans to add</a>
 <a class="l1" href="#8-what-is-still-below-300-ppm">8. What is still below 300 ppm</a>
 <a class="l1" href="#9-what-to-check-on-the-real-machine">9. What to check on the real machine</a>
 <a class="l1" href="#10-reproducing-it">10. Reproducing it</a></aside>
@@ -125,7 +125,7 @@ button.see3d:hover{background:var(--acc);color:#fff}
 </tr>
 <tr>
 <td>Answer</td>
-<td><strong>2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO</strong> (experiment D7), 2.5 then 2.1 mL/min each, supplies at the two stack end walls, four 150 mm circulation fans plus a 60 mm feed fan into the RX and one into the imager, the FLO's backpack fan left running, chamber at 27 °C from 20% RH. Open chamber 696 ppm and <strong>12.1 of the machine's 5,109 litres still below 300</strong> — the imager's lowest cell is 417 ppm. Without drilling, the same result needs <strong>4 units on all eight ports</strong> (experiment C5, 8.7 L short)</td>
+<td><strong>2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO</strong> (experiment D7), 2.5 then 2.1 mL/min each, supplies at the two stack end walls, four 150 mm circulation fans plus a 60 mm feed fan into the RX (no imager feed fan — the drilled return replaces it), the FLO's backpack fan left running, chamber at 27 °C from 20% RH. Open chamber 696 ppm and <strong>12.1 of the machine's 5,109 litres still below 300</strong> — the imager's lowest cell is 417 ppm. Without drilling, the same result needs <strong>4 units on all eight ports</strong> (experiment C5, 8.7 L short)</td>
 </tr>
 <tr>
 <td>Today's cycle</td>
@@ -654,7 +654,7 @@ connected to.</p>
 <a href="figs/D6a_setup.png"><img src="figs/D6a_setup.png" alt="Experiment D6 setup" loading="lazy"></a><a href="figs/D6a_flow.png"><img src="figs/D6a_flow.png" alt="Experiment D6 airflow" loading="lazy"></a><a href="figs/D6a_ppm.png"><img src="figs/D6a_ppm.png" alt="Experiment D6 H2O2" loading="lazy"></a><p><em>Fig. 39 &mdash; Experiment D6: setup, airflow, H₂O₂ at 30 min.</em></p>
 <h2 id="experiment-d7-put-the-port-inside-the-enclosure">Experiment D7 — put the port <em>inside</em> the enclosure</h2>
 <p><strong>Problem.</strong> D3 showed extraction is the right idea and that 70 mm outside the box is too far away. Take it the rest of the way.</p>
-<p><strong>Change.</strong> Each unit's <strong>return port is drilled through the enclosure's own back panel</strong>: a 120 mm stub from the cabinet skin into the imager at (−881, 2314, 344), and a 90 mm stub into the FLO at (−911, 994, 44). Supplies stay low at the two stack end walls. All six fans, 2.5 / 2.1 mL/min.</p>
+<p><strong>Change.</strong> Each unit's <strong>return port is drilled through the enclosure's own back panel</strong>: a 120 mm stub from the cabinet skin into the imager at (−881, 2314, 344), and a 90 mm stub into the FLO at (−911, 994, 44). Supplies stay low at the two stack end walls. <strong>Five fans — the four circulation fans and the RX feed fan, with no imager feed fan</strong>, because the extraction now does that fan's job. 2.5 / 2.1 mL/min.</p>
 <p><strong>Result.</strong> <strong>12.1 litres short — two units doing what previously took four.</strong> The unit's entire 10 m³/h now has to leave through the enclosure, so the same 10 m³/h is pulled in through the imager's rear slot and the FLO's window.</p>
 <table>
 <thead>
@@ -730,7 +730,7 @@ connected to.</p>
 <li><strong>No port position buys a dry cycle.</strong> Two units that condense nothing deliver 0.9 mL/min between them and the machine settles at 180 ppm. The film is the price of the 10 m³/h blower, not of where the holes are. D4, D5, D8 and D9.</li>
 </ol>
 <h1 id="7-the-recommendation">7. The recommendation</h1>
-<p>Four build options. <strong>Option 1 is the recommendation.</strong> Each block below is self-contained: what to change on the machine, what to set on the Puroxia, and what every sub-instrument ends up at. All four use the same six added fans, listed once in 7.5.</p>
+<p>Four build options. <strong>Option 1 is the recommendation.</strong> Each block below is self-contained: what to change on the machine, what to set on the Puroxia, and what every sub-instrument ends up at. The added fans are listed once in 7.5; options 2 to 4 use all six, and the recommendation needs only five of them.</p>
 <table>
 <thead>
 <tr>
@@ -744,13 +744,13 @@ connected to.</p>
 <tr>
 <td><strong>1. D7 — recommended</strong></td>
 <td><strong>2</strong></td>
-<td><strong>2 new ports drilled into the imager and the FLO (used as the two returns, with 2 existing ports as the supplies), + 6 fans</strong></td>
+<td><strong>2 new ports drilled into the imager and the FLO (used as the two returns, with 2 existing ports as the supplies), + 5 fans</strong></td>
 <td><strong>12.1 L</strong></td>
 </tr>
 <tr>
 <td>2. C5 — no drilling</td>
 <td>4</td>
-<td>6 fans only; all 8 existing ports used</td>
+<td>6 fans; all 8 existing ports used</td>
 <td>8.7 L</td>
 </tr>
 <tr>
@@ -796,7 +796,7 @@ connected to.</p>
 <tr>
 <td>4</td>
 <td>Fans</td>
-<td>add the six fans of 7.5</td>
+<td>add <strong>five</strong> of the six fans in 7.5 — the four 150 mm circulation fans and the 60 mm RX feed fan. <strong>No imager feed fan is needed</strong>: the drilled return draws air through the imager's rear slot far harder than that fan did (simulated without it, and the imager still reaches 532 ppm)</td>
 </tr>
 <tr>
 <td>5</td>
@@ -1155,7 +1155,7 @@ connected to.</p>
 </tbody>
 </table>
 <p><strong>113 litres short, 43 g of film. This does not pass either</strong>, but it is the driest cycle of the four and needs no change beyond the fans.</p>
-<h2 id="75-the-six-fans-to-add-the-same-in-every-option">7.5 The six fans to add — the same in every option</h2>
+<h2 id="75-the-fans-to-add">7.5 The fans to add</h2>
 <table>
 <thead>
 <tr>
@@ -1201,14 +1201,6 @@ connected to.</p>
 <td>156 m³/h</td>
 </tr>
 <tr>
-<td>Imager feed fan</td>
-<td>60 mm</td>
-<td>(−930, 2280, 298)</td>
-<td>+x, into the imager's rear slot</td>
-<td>5.0 m/s</td>
-<td>48 m³/h</td>
-</tr>
-<tr>
 <td>RX feed fan</td>
 <td>60 mm</td>
 <td>(−650, 2260, −122)</td>
@@ -1216,9 +1208,17 @@ connected to.</p>
 <td>2.5 m/s</td>
 <td>24 m³/h</td>
 </tr>
+<tr>
+<td>Imager feed fan (options 2–4 only)</td>
+<td>60 mm</td>
+<td>(−930, 2280, 298)</td>
+<td>+x, into the imager's rear slot</td>
+<td>5.0 m/s</td>
+<td>48 m³/h</td>
+</tr>
 </tbody>
 </table>
-<p><em>The centre is the middle of the fan's cell zone in model coordinates; "blows towards" is the direction the air leaves it. Below, the three fans the machine already has, which must keep running.</em></p>
+<p><em>Options 2, 3 and 4 use all six. <strong>Option 1 (D7) uses the first five only</strong> — with the imager's return port drilled in, the imager feed fan is not needed. The centre is the middle of the fan's cell zone in model coordinates; "blows towards" is the direction the air leaves it. Below, the three fans the machine already has, which must keep running.</em></p>
 <table>
 <thead>
 <tr>
@@ -1256,7 +1256,7 @@ connected to.</p>
 <p>Three rules about the fans, each learned the hard way:</p>
 <ul>
 <li><strong>No FLO feed fan.</strong> The one proposed in an earlier revision blew into the backpack, against the direction the FLO's own fans move air.</li>
-<li><strong>The imager feed fan must be 60 mm and run at full speed.</strong> At half the flow the imager reaches 187 ppm; with no fan, 1 ppm; with an 80 mm fan in its place the jet covers the rear slot instead of entering it and the imager drops to 3 ppm.</li>
+<li><strong>Where the imager feed fan is used at all, it must be 60 mm and run at full speed.</strong> At half the flow the imager reaches 187 ppm; with no fan, 1 ppm; with an 80 mm fan in its place the jet covers the rear slot instead of entering it and the imager drops to 3 ppm. Option 1 drops this fan entirely, because the drilled return replaces it.</li>
 <li><strong>The RX feed fan stays at 2.5 m/s.</strong> Raising it to 5.0 lifts the RX and MW1 but starves the imager; the two draw on the same bay air.</li>
 </ul>
 <h1 id="8-what-is-still-below-300-ppm">8. What is still below 300 ppm</h1>
