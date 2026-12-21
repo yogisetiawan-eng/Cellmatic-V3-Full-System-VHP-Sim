@@ -655,7 +655,7 @@ The imager — the enclosure that has fought every configuration in this study �
 
 Experiment D7 left 12.1 of the machine's 5,109 litres below 300 ppm. **1.9 of those litres are in the Incubator Side Chamber**, the shelved pocket beside the FLO partition in cabinet 1. This series closes that gap, and then checks the whole recommendation against the limits written into Puroxia's own operating profiles.
 
-### The side chamber is three sealed boxes, not one
+### 6.1 The side chamber is three sealed boxes, not one
 
 ![The Incubator Side Chamber and the three fan positions](figs/side_chamber.png)
 
@@ -669,7 +669,7 @@ Before choosing a fan it is worth seeing what the pocket is. It measures 375 mm 
 
 So the whole shortfall is in the bottom compartment, and the back half of it at that: the 94 mm nearest the back wall average 270 ppm. One 60 mm fan in that one box is the entire job.
 
-### Experiment E1 — a 60 mm fan at the bottom shelf
+### 6.2 Experiment E1 — a 60 mm fan at the bottom shelf
 
 **Problem.** The bottom compartment is a 120 mm-tall dead end with one opening. Air in it moves at 15 mm/s, and at the back at 4 mm/s — effectively still.
 
@@ -681,7 +681,7 @@ So the whole shortfall is in the bottom compartment, and the back half of it at 
 ![Experiment E1 airflow](figs/E1_flow.png)
 ![Experiment E1 H2O2](figs/E1_ppm.png)
 
-### Experiment E2 — the same fan at full speed
+### 6.3 Experiment E2 — the same fan at full speed
 
 **Problem.** If 32 m³/h fixes the bottom compartment, surely 65 m³/h is safer still.
 
@@ -693,7 +693,7 @@ So the whole shortfall is in the bottom compartment, and the back half of it at 
 ![Experiment E2 airflow](figs/E2_flow.png)
 ![Experiment E2 H2O2](figs/E2_ppm.png)
 
-### Experiment E3 — inside the profile's own flow limit
+### 6.4 Experiment E3 — inside the profile's own flow limit
 
 **Problem.** Every profile in Puroxia's operating document caps **Max Flowrate at 2 mL/min** (1.5 for `stack_frame`). The recommendation runs each unit at 2.5 then 2.2. That limit is a profile field rather than a pump limit — the pump reaches 3.8 — but it has to be raised deliberately, and someone has to decide to do it.
 
@@ -704,6 +704,84 @@ So the whole shortfall is in the bottom compartment, and the back half of it at 
 ![Experiment E3 setup](figs/E1q2_setup.png)
 ![Experiment E3 airflow](figs/E1q2_flow.png)
 ![Experiment E3 H2O2](figs/E1q2_ppm.png)
+
+### 6.5 Where exactly does the side-chamber fan go?
+
+The pocket's bottom compartment is 375 × 195 × 119 mm and opens only on its front face. There are three places a 60 mm fan can physically sit in it, and all three were solved in full.
+
+![The side chamber and the three fan positions](figs/side_chamber.png)
+
+*Fig. — the pocket in section and in plan, with the three positions. The dotted line is the opening; the STACK corridor is to the right of it.*
+
+| | Where it sits | Side chamber short | IS FLO short | Machine short |
+|---|---|---|---|---|
+| **E4 — best** | in the mouth, pushed to one side, blowing in | 0.00 L | 4.8 L | **7.7 L** |
+| E1 | in the middle of the mouth, blowing in | 0.00 L | 7.3 L | 10.0 L |
+| E5 | against the back wall, blowing out | 0.03 L | 11.6 L | 18.5 L |
+
+All three clear the pocket. They differ in what they do to the rest of the machine: **the fan has to blow into the pocket, not out of it**, and offsetting it 45 mm to one side of the opening leaves the other side free as a return path, which is worth a further 2.3 litres. Turning it round and putting it at the back (E5) pushes the pocket's air into the corridor and costs the FLO 7 litres.
+
+**Clearance.** The STACK corridor runs from x = −228 mm to x = +207 mm over the full height of the machine. All three positions sit *behind* x = −228: the fan's nearest face is 16 mm inside the pocket, and nothing projects into the corridor, so the arm's travel and its handover at the autoport are untouched. The fan body is 60 × 60 × 25 mm in a compartment 195 mm wide and 119 mm tall.
+
+### 6.6 How much does any of this have to be right?
+
+Three things were varied away from the recommendation, each with a full flow solve and a full cycle.
+
+| | What changed | Machine short | Worst region |
+|---|---|---|---|
+| E6 | every added fan at **1.5×** its flow | **1.3 L** | FLO 1.2 L |
+| E1 | the recommendation | 10.0 L | FLO 7.3 L |
+| E7 | every added fan at **half** its flow | 34.8 L | FLO 22.6 L, open 12.2 L |
+| E8 | bay fans moved 300 mm, side fan moved up one shelf | 18.8 L | bay FLO 7.5 L, bay RX 5.8 L |
+
+Three things follow.
+
+1. **More airflow is better, up to a point.** Running every added fan 50% faster takes the machine from 10.0 L short to 1.3 L. Running them at half speed triples the shortfall. The fans are not oversized; if anything the recommendation is conservative.
+2. **That is not a licence to turn the side-chamber fan up.** Experiment E2 doubled *that one fan* alone and made things worse, because it then dominated the corridor flow that feeds the rest of cabinet 1. Raise them together or not at all.
+3. **Position matters about as much as flow.** Moving four fans 300 mm — a plausible build tolerance if nobody is told where they go — nearly doubles the shortfall, and it does so in the bays, where the moved fans no longer reach the back corners. **Fit the fans where section 8.5 says, to about ±50 mm.** No enclosure fails in any of these four cases; what moves is how much of the open chamber is short.
+
+### 6.7 What if one of the fans stops?
+
+Each added fan was switched off in turn, one at a time, with everything else at the recommendation.
+
+| Fan that fails | Machine short | What goes short | Does any instrument fail? |
+|---|---|---|---|
+| none (E1) | 10.0 L | FLO corner | no |
+| Corridor fan 2 (E10) | 12.6 L | RX bay 9.4 L | no |
+| RX bay fan (E11) | 15.5 L | open chamber 11.3 L | no |
+| Corridor fan 1 (E9) | 23.0 L | RX bay 11.2 L, side chamber top shelf 5.7 L | no, but the pocket's top shelf falls to 361 ppm with 37% of it below 300 |
+| **RX feed fan (E12)** | 20.2 L | **the IS RX itself, 10.3 L** | **yes — the IS RX falls to 130 ppm, 99.5% of it below 300** |
+
+**Only one of the five fans is single-point critical, and it is the smallest one.** The 60 mm feed fan at the IS RX front slot is what pushes bay air through that instrument; without it the IS RX is not sterilised at all, while everything else still passes. The four large fans degrade the cycle but break nothing: lose either corridor fan or the RX bay fan and every enclosure still clears 300 ppm on its mean.
+
+That gives a clear rule for the machine:
+
+- **The IS RX feed fan must be monitored.** Use the tachometer wire — the part in 8.5 has one — and abort the cycle if it stops. A failed cycle that looks normal is the dangerous outcome.
+- The other four can be confirmed by their tachometers after the run; if one stopped, the cycle is still likely to have worked, but repeat it.
+- The side-chamber fan was not failed on its own because its failure is already measured: it is experiment D7, the configuration without it, at 12.1 L short with 1.9 L of that inside the pocket.
+
+### 6.8 Could a passive deflector do it instead of a fan?
+
+A vane costs nothing to run, needs no power inside the chamber and cannot fail. It is the right thing to try before accepting a fan. Two shapes were cut into the geometry and solved in full, both **without** the side-chamber fan, everything else at the recommendation.
+
+![What each option does to the air inside the bottom compartment](figs/deflector.png)
+
+*Fig. — looking down on the bottom compartment. Colour is air speed on a log scale. The dotted line is the pocket opening; the STACK corridor is to its right.*
+
+| | What it is | Air inside the shelf | Bottom shelf | Pocket short | Machine short |
+|---|---|---|---|---|---|
+| D7 | nothing — the bare pocket | 0.013 m/s | 377 ppm | 1.9 L | 12.1 L |
+| **E13** | a flat vane angled inside the pocket, nothing in the corridor | 0.015 m/s | **321 ppm** | **6.6 L** | 16.6 L |
+| **E14** | a solid wedge with a 30 mm lip reaching into the corridor | 0.024 m/s | **168 ppm** | **8.7 L** | 18.0 L |
+| E1 | the 60 mm fan at 32 m³/h | **0.98 m/s** | **625 ppm** | **0.0 L** | 10.0 L |
+
+**Both deflectors make the pocket worse than leaving it alone.** The wedge is the worse of the two: it takes the bottom shelf from 377 ppm to 168, with every cell of the back half below 300.
+
+The reason is in the first column. A deflector can only redirect momentum that is already passing it, and there is almost none at the mouth: the corridor stream beside cabinet 1 runs at 0.12 m/s and most of it passes more than 100 mm out from the opening. The best either vane managed was to lift the air inside the shelf from 13 mm/s to 24 — still a dead volume. Meanwhile the vane occupies part of the pocket's **only** opening, so the slow exchange that the bare pocket did have is reduced. The fan does not redirect anything; it adds momentum, and it moves the air inside the shelf forty times faster.
+
+A deflector big enough to turn a useful share of the corridor stream would have to stand well out into the corridor — the 30 mm lip of E14 already does, and it was not enough — which is exactly the space the STACK arm needs for its handover at the autoport. **There is no passive version of this fix. Fit the fan.**
+
+The same argument does not rule deflectors out everywhere: it rules them out *here*, in a 43-litre pocket with one opening in the slowest corner of the machine. Anywhere a real stream already passes — the corridor itself, the mouths of the two bays — a vane would have something to work with. None of those places is short of peroxide, so none of them needs one.
 
 ## 7. Why it fails today, and what fixed it
 
@@ -716,7 +794,9 @@ So the whole shortfall is in the bottom compartment, and the back half of it at 
 7. **The blower sets what a port can carry before it condenses.** The saturated liquid rate is proportional to the blower flow — about 0.27 mL/min per unit at 10 m³/h and 1.33 at 50, at 27 °C. Past it, the surplus leaves as film at the port: C5 condensed 117 g of the 183 g injected, and in C2 87% of the film lay within 200 mm of the supply-port height while the chamber stayed at 53% RH. It is a price rather than a wall, and worth paying, but it is the reason a 10 m³/h cycle is wet. C2 to C5.
 8. **Feed points, not millilitres.** Two units at 2.5 mL/min and four at 1.35 inject almost the same liquid — 5.0 against 5.4 mL/min — and the four-unit cycle leaves four times less air below 300 ppm (8.7 L against 34.9 L). One unit cannot cover both the FLO and the imager at any rate, with a stirring fan (C14) or with a second unit dedicated to the FLO (C15). C10 to C15.
 9. **Extract from inside an enclosure and it ventilates itself.** A supply port aimed at the imager made it worse (74 ppm); the same port used as a return 70 mm outside it reached 266; drilled through the imager's own back panel it reached 532 ppm with its lowest cell at 417, because the unit's whole 10 m³/h then has to enter through the rear slot. D1, D3 and D7.
-10. **No port position buys a dry cycle.** Two units that condense nothing deliver 0.9 mL/min between them and the machine settles at 180 ppm. The film is the price of the 10 m³/h blower, not of where the holes are. D4, D5, D8 and D9.
+10. **Only one added fan is single-point critical, and it is the smallest.** Lose the 60 mm IS RX feed fan and that instrument reaches 130 ppm; lose either corridor fan or a bay fan and every enclosure still passes. E9 to E12.
+11. **A passive deflector cannot replace a fan in a dead pocket.** A vane redirects momentum that is already passing it; at the side chamber's mouth there is 0.12 m/s to redirect, and the vane also blocks part of the pocket's only opening. Both shapes tried left the bottom shelf worse than bare. E13, E14.
+12. **No port position buys a dry cycle.** Two units that condense nothing deliver 0.9 mL/min between them and the machine settles at 180 ppm. The film is the price of the 10 m³/h blower, not of where the holes are. D4, D5, D8 and D9.
 
 ## 8. The recommendation
 
@@ -724,12 +804,12 @@ Four build options. **Option 1 is the recommendation.** Each block below is self
 
 | | Units | What has to be changed on the machine | Litres still below 300 ppm |
 |---|---|---|---|
-| **1. E1 — recommended** | **2** | **2 new ports drilled into the imager and the FLO (used as the two returns, with 2 existing ports as the supplies), + 6 fans** | **10.0 L** |
+| **1. E4 — recommended** | **2** | **2 new ports drilled into the imager and the FLO (used as the two returns, with 2 existing ports as the supplies), + 6 fans** | **7.7 L** |
 | 2. C5 — no drilling | 4 | 6 fans; all 8 existing ports used | 8.7 L |
 | 3. C12 — no drilling, 2 units | 2 | 6 fans only | 34.9 L — does not pass |
 | 4. B3 — only if the blower reaches 50 m³/h | 2 | 6 fans only | 113 L — does not pass |
 
-### 8.1 Option 1 (recommended) — experiment E1
+### 8.1 Option 1 (recommended) — experiment E4
 
 **Add or modify**
 
@@ -739,7 +819,7 @@ Four build options. **Option 1 is the recommendation.** Each block below is self
 | 2 | **IS FLO enclosure** | drill a 31 mm port through its rear wall at (−911, 994, 44), a 90 mm sealed stub out through the skin |
 | 3 | The 8 existing ports | **keep `STL_lo` (0, −559, −928) and `STR_lo` (0, 3761, −928) in use as the two supplies**; plug the other six — `FLO_lo`, `FLO_hi`, `RX_lo`, `RX_hi`, `STL_hi`, `STR_hi`. Each unit therefore uses one existing port in and one new port out |
 | 4 | Fans | add the **six** fans listed in 8.5 — four 150 mm circulation fans, the 60 mm IS RX feed fan and the 60 mm side-chamber fan. **No imager feed fan is needed**: the drilled return draws air through the imager's rear slot far harder than that fan did (simulated without it, and the imager still reaches 567 ppm) |
-| 5 | **Incubator Side Chamber** | fit the 60 mm fan in the mouth of the **bottom** compartment, 16 mm behind the opening, blowing inward, and run it at **about half duty — 32 m³/h, not full speed** (experiments E1 and E2). It sits entirely inside the pocket and takes no corridor space |
+| 5 | **Incubator Side Chamber** | fit the 60 mm fan in the mouth of the **bottom** compartment, 16 mm behind the opening, **offset about 45 mm towards the FLO side** rather than centred, blowing inward, and run it at **about half duty — 32 m³/h, not full speed** (experiments E1, E2, E4 and E5). It sits entirely inside the pocket, 16 mm clear of the STACK corridor, and takes no corridor space |
 | 6 | FLO backpack fans, MW1 and MW2 rear fans | leave running through the cycle |
 | 7 | STACK and RX instrument fans | off and sealed, as today |
 
@@ -761,21 +841,21 @@ Four build options. **Option 1 is the recommendation.** Each block below is self
 
 | Sub-instrument | Mean ppm | Lowest cell | Below 300 |
 |---|---|---|---|
-| Imager | 567 | 439 | — |
-| IS RX | 418 | 399 | — |
-| IS FLO | 460 | 78 | 2.7% |
-| MW1 | 648 | 578 | — |
-| MW2 | 642 | 610 | — |
-| Incubator Side Chamber | 570 | 244 | 0.0% |
-| Open chamber | 703 | 45 | 0.05% |
+| Imager | 567 | 420 | — |
+| IS RX | 402 | 384 | — |
+| IS FLO | 518 | 94 | 1.8% |
+| MW1 | 652 | 598 | — |
+| MW2 | 647 | 614 | — |
+| Incubator Side Chamber | 592 | 255 | 0.0% |
+| Open chamber | 707 | 45 | 0.1% |
 
-**Total still short: 10.0 of 5,109 litres. Film: 98 g.**
+**Total still short: 7.7 of 5,109 litres. Film: 97 g.** Sensors read 555 and 525 ppm at 42% RH, so neither cut-out trips.
 
 Two settings trade coverage against how wet the cycle is. Pick one deliberately:
 
 | | Litres short | Film | Where it is short |
 |---|---|---|---|
-| **2.5 / 2.2 mL/min** (recommended) | **10.0 L** | 98 g | 7 L in the FLO's corridor-side corner, 3 L open |
+| **2.5 / 2.2 mL/min** (recommended) | **7.7 L** | 97 g | 5 L in the FLO's corridor-side corner, 3 L open |
 | 2.0 / 1.8 mL/min (E3, inside the stock profile limit) | 20.1 L | 62 g | 15 L in the same FLO corner |
 | 1.8 / 1.55 mL/min (D9, without the side-chamber fan) | 24.1 L | 49 g | the FLO and the side chamber |
 

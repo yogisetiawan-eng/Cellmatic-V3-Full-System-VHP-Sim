@@ -4,7 +4,7 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, FancyArrow, FancyArrowPatch
 sys.path.insert(0,'/home/user/ccs/scripts'); from foamio import read_field
 OUT='/mnt/project-files/ccs10-separated/journal/figs'
-g=json.load(open('/home/user/ccs/out/geom15.json')); P=g['P']; LO=np.array(g['LO']); MESHES={'a':'/home/user/ccs/out/fluid15.npy','b':'/home/user/ccs/out/fluid15b.npy'}
+g=json.load(open('/home/user/ccs/out/geom15.json')); P=g['P']; LO=np.array(g['LO']); MESHES={'a':'/home/user/ccs/out/fluid15.npy','b':'/home/user/ccs/out/fluid15b.npy','V1':'/home/user/ccs/out/fluid15_V1.npy','V3':'/home/user/ccs/out/fluid15_V3.npy'}
 fl=np.load(MESHES['b']); N=fl.shape
 def _gi(path):
     a=np.load(path); idx=np.nonzero(a.transpose(2,1,0).ravel())[0]

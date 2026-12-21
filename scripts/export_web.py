@@ -24,7 +24,7 @@ SPD_LO, SPD_HI = 1.0, 1000.0   # mm/s, log scale
 g = json.load(open('out/geom15.json'))
 P = g['P']
 LO = np.array(g['LO'])
-MESHES = {'a': 'out/fluid15.npy', 'b': 'out/fluid15b.npy'}
+MESHES = {'a': 'out/fluid15.npy', 'b': 'out/fluid15b.npy', 'V1': 'out/fluid15_V1.npy', 'V3': 'out/fluid15_V3.npy'}
 fl = np.load(MESHES['b'])          # the newer mask is a superset; use it for the scene
 N = fl.shape
 

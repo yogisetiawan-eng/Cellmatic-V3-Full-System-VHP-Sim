@@ -38,7 +38,7 @@ for z in (208, 238, 508, 538):
 a.annotate('shelf plate', (-650, 223), (-680, 300), fontsize=8, color='#55606e',
            arrowprops=dict(arrowstyle='->', color='#55606e'))
 a.axvline(-228, color='#b91c1c', lw=1.2, ls=':')
-a.annotate('the only opening is this\nfront face, into the corridor', (-228, 700), (-560, 660),
+a.annotate('the only opening is this front face.\nThe STACK corridor starts here;\nno fan position reaches it', (-228, 700), (-560, 660),
            fontsize=8.5, color='#b91c1c', arrowprops=dict(arrowstyle='->', color='#b91c1c'))
 # ---------- plan of the bottom shelf ----------
 b = ax[1]
@@ -68,7 +68,8 @@ b.axvline(-228, color='#b91c1c', lw=1.2, ls=':')
 b.text(-224, 480, 'pocket opening', color='#b91c1c', fontsize=8.5, rotation=90, va='top')
 fig.text(0.5, 0.015,
          'Grey = solid, pale = air. Every fan position sits entirely inside the pocket; none of them reaches past the opening at x = -228 mm.\n'
-         'P1 ' + '\u2014' + ' green, P2 ' + '\u2014' + ' blue, P3 ' + '\u2014' + ' orange. The arrow is the direction the air leaves the fan.',
+         'P1 ' + '\u2014' + ' green, P2 ' + '\u2014' + ' blue, P3 ' + '\u2014' + ' orange. The arrow is the direction the air leaves the fan.\n'
+         'Measured at 32 m\u00b3/h: P1 leaves 10.0 L of the machine under 300 ppm, P2 18.5 L, P3 7.7 L. All three clear the pocket itself; P3 is the best of them.',
          ha='center', va='bottom', fontsize=9)
 fig.subplots_adjust(left=0.06, right=0.99, top=0.93, bottom=0.17, wspace=0.40)
 plt.savefig(OUT + '/side_chamber.png', dpi=90, bbox_inches='tight'); plt.close()

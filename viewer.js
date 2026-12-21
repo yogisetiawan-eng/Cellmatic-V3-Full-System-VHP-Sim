@@ -130,7 +130,8 @@ class Viewer {
     const airP = fetchBytes(DATA + 'air.bin.gz');
     const [meta, air] = await Promise.all([metaP, airP, loadThree()]);
     this.meta = meta;
-    const first = this.wanted || meta.cases.at(-1).case;
+    const rec = meta.cases.filter(c => /recommended/i.test(c.label || '')).at(-1);
+    const first = this.wanted || (rec ? rec.case : meta.cases.at(-1).case);
     this.volume(first, this.field);                 // start the download now
     [this.nx, this.ny, this.nz] = this.meta.N;
     this.air = air;

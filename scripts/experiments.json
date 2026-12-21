@@ -287,7 +287,7 @@
  },
  {
   "case": "E1",
-  "label": "Experiment E1 (recommended)",
+  "label": "Experiment E1",
   "note": "D7 plus a 60 mm fan at the bottom shelf of the Incubator Side Chamber, 32 m3/h",
   "mesh": "b",
   "flow": "E1",
@@ -311,35 +311,36 @@
   "floflow": "on"
  },
  {
+  "case": "P3",
+  "label": "Experiment E4 (recommended)",
+  "note": "The side-chamber fan pushed to one side of the mouth",
+  "mesh": "b",
+  "flow": "P3",
+  "floflow": "on",
+  "anim": true
+ },
+ {
   "case": "P2",
-  "label": "Experiment E4",
+  "label": "Experiment E5",
   "note": "The side-chamber fan at the back wall, blowing out",
   "mesh": "b",
   "flow": "P2",
   "floflow": "on"
  },
  {
-  "case": "P3",
-  "label": "Experiment E5",
-  "note": "The side-chamber fan pushed to one side of the mouth",
+  "case": "S150",
+  "label": "Experiment E6",
+  "note": "Every added fan at half again its flow",
   "mesh": "b",
-  "flow": "P3",
+  "flow": "S150",
   "floflow": "on"
  },
  {
   "case": "S50",
-  "label": "Experiment E6",
+  "label": "Experiment E7",
   "note": "Every added fan at half its flow",
   "mesh": "b",
   "flow": "S50",
-  "floflow": "on"
- },
- {
-  "case": "S150",
-  "label": "Experiment E7",
-  "note": "Every added fan at half again its flow",
-  "mesh": "b",
-  "flow": "S150",
   "floflow": "on"
  },
  {
@@ -367,16 +368,8 @@
   "floflow": "on"
  },
  {
-  "case": "K3",
-  "label": "Experiment E11",
-  "note": "The FLO bay fan fails",
-  "mesh": "b",
-  "flow": "K3",
-  "floflow": "on"
- },
- {
   "case": "K4",
-  "label": "Experiment E12",
+  "label": "Experiment E11",
   "note": "The RX bay fan fails",
   "mesh": "b",
   "flow": "K4",
@@ -384,10 +377,26 @@
  },
  {
   "case": "K5",
-  "label": "Experiment E13",
+  "label": "Experiment E12",
   "note": "The RX feed fan fails",
   "mesh": "b",
   "flow": "K5",
+  "floflow": "on"
+ },
+ {
+  "case": "V1",
+  "label": "Experiment E13",
+  "note": "A passive vane inside the pocket, no fan",
+  "mesh": "V1",
+  "flow": "V1",
+  "floflow": "on"
+ },
+ {
+  "case": "V3",
+  "label": "Experiment E14",
+  "note": "A passive wedge with a 30 mm lip, no fan",
+  "mesh": "V3",
+  "flow": "V3",
   "floflow": "on"
  }
 ]

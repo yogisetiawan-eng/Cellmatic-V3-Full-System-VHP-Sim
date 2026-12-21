@@ -1,8 +1,8 @@
 """Markdown table of the worst regions for a set of cases, at one snapshot.
 usage: sensitivity.py <snap> <case>[:label] ..."""
-import numpy as np, json, sys
+import numpy as np, json, sys, os
 g = json.load(open('/home/user/ccs/out/geom15.json'))
-fl = np.load('/home/user/ccs/out/fluid15b.npy'); N = fl.shape
+fl = np.load(os.environ.get('FLUID','/home/user/ccs/out/fluid15b.npy')); N = fl.shape
 gidx = np.nonzero(fl.transpose(2, 1, 0).ravel())[0]
 gi = np.stack([gidx % N[0], (gidx // N[0]) % N[1], gidx // (N[0] * N[1])], 1)
 h = g['P'] / 1000.0; xc = np.array(g['LO']) / 1000.0 + (gi + 0.5) * h; V = h ** 3 * 1000.0

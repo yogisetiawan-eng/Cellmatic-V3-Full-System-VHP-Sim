@@ -1,9 +1,9 @@
 """Litres of chamber air still below 300 ppm at a snapshot, per case, split by region.
 Uses the same cell ordering and region definitions as scripts/vhp_ccs.py."""
-import numpy as np, json, sys
+import numpy as np, json, sys, os
 g = json.load(open('/home/user/ccs/out/geom15.json'))
 def mapping(mesh='b'):
-    fl = np.load('/home/user/ccs/out/fluid15%s.npy' % ('b' if mesh == 'b' else ''))
+    fl = np.load(os.environ.get('FLUID','/home/user/ccs/out/fluid15%s.npy' % ('b' if mesh == 'b' else '')))
     N = fl.shape
     gidx = np.nonzero(fl.transpose(2, 1, 0).ravel())[0]
     gi = np.stack([gidx % N[0], (gidx // N[0]) % N[1], gidx // (N[0] * N[1])], 1)
