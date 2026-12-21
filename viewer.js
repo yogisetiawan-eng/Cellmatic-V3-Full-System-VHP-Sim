@@ -1,8 +1,29 @@
 // The CCS10 chamber in 3D: H2O2 concentration or air speed, as a solid block of
 // air with a corner cut away, as three flat cuts, or as only the places that
 // miss 300 ppm. Ports, Puroxia units and fans are drawn where they sit.
-import * as THREE from './lib/three.module.min.js';
-import {OrbitControls} from './lib/OrbitControls.js';
+//
+// Kept light on purpose: three.js and the data are only fetched when the viewer
+// comes near the screen (or a "see in 3D" button is pressed), the volumes are
+// gzipped and unpacked here, and the scene is only redrawn when something moves.
+let THREE, OrbitControls;
+async function loadThree() {
+  if (!THREE) {
+    const [t, o] = await Promise.all([import('./lib/three.module.min.js'),
+                                      import('./lib/OrbitControls.js')]);
+    THREE = t; OrbitControls = o.OrbitControls;
+  }
+}
+
+// A uint8 volume; files ending .gz are gzipped and unpacked in the browser.
+async function fetchBytes(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  let b = new Uint8Array(await r.arrayBuffer());
+  if (b[0] === 0x1f && b[1] === 0x8b)           // not already unpacked by the server
+    b = new Uint8Array(await new Response(
+      new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  return b;
+}
 
 const DATA = 'data/';
 const S = 0.001;                                   // millimetres -> scene metres
@@ -29,6 +50,16 @@ const SPEED_BANDS = [
   [300, 1e9, [165, 0, 38], 'over 300'],
 ];
 const SOLID = [205, 208, 212];
+
+// The six faces of a cell: outward normal, then its four corners as 0/1 offsets.
+const FACES = [
+  [[1, 0, 0], [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]]],
+  [[-1, 0, 0], [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]]],
+  [[0, 1, 0], [[0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0]]],
+  [[0, -1, 0], [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]]],
+  [[0, 0, 1], [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]],
+  [[0, 0, -1], [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]]],
+];
 
 function bandColour(bands, v) {
   for (const b of bands) if (v < b[1]) return b[2];
@@ -72,25 +103,82 @@ class Viewer {
     this.mode = 'cut';
     this.showFans = true;
     this.showLabels = true;
+    this.dirty = true;
     this.build();
   }
 
-  async start() {
-    this.meta = await (await fetch(DATA + 'grid.json')).json();
+  // Bring the viewer up, on case `want` if given (else the last experiment).
+  start(want) {
+    if (this.booting) {
+      if (want) { if (this.ready) this.setCase(want); else this.wanted = want; }
+      return;
+    }
+    this.booting = true;
+    this.wanted = want || null;
+    this.host.querySelector('.v3-note').textContent = 'Loading the 3D view\u2026';
+    this.boot().catch(e => {
+      console.error(e);
+      this.host.querySelector('.v3-note').textContent = 'The 3D view could not be loaded.';
+    });
+  }
+
+  async boot() {
+    const metaP = fetch(DATA + 'grid.json').then(r => r.json());
+    const airP = fetchBytes(DATA + 'air.bin.gz');
+    const [meta, air] = await Promise.all([metaP, airP, loadThree()]);
+    this.meta = meta;
+    const first = this.wanted || meta.cases.at(-1).case;
+    this.volume(first, this.field);                 // start the download now
     [this.nx, this.ny, this.nz] = this.meta.N;
-    this.air = new Uint8Array(await (await fetch(DATA + 'air.bin')).arrayBuffer());
+    this.air = air;
     this.lo = this.meta.LO; this.P = this.meta.P;
     this.hi = [this.lo[0] + this.nx * this.P, this.lo[1] + this.ny * this.P,
                this.lo[2] + this.nz * this.P];
     this.idx = [Math.round(this.nx * 0.55), Math.round(this.ny * 0.45),
                 Math.round(this.nz * 0.45)];
-    this.airList = [];
-    for (let n = 0; n < this.air.length; n++) if (this.air[n] >= 32) this.airList.push(n);
-    this.airList = Int32Array.from(this.airList);
+    this.prepare();
     this.scene3d();
     this.controlsUI();
-    await this.setCase(this.meta.cases.at(-1).case);
+    await this.setCase(first);
     this.animate();
+    this.ready = true;
+    if (this.wanted && this.wanted !== first) this.setCase(this.wanted);
+  }
+
+  // Done once: the air cells, their grid position, and which neighbours are air.
+  prepare() {
+    const {nx, ny, nz} = this, air = this.air;
+    let count = 0;
+    for (let n = 0; n < air.length; n++) if (air[n] >= 32) count++;
+    const list = new Int32Array(count), ci = new Uint16Array(count),
+          cj = new Uint16Array(count), ck = new Uint16Array(count),
+          nb = new Uint8Array(count);
+    const step = [1, -1, nx, -nx, nx * ny, -nx * ny];
+    let a = 0;
+    for (let k = 0, n = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++, n++) {
+      if (air[n] < 32) continue;
+      const inside = [i < nx - 1, i > 0, j < ny - 1, j > 0, k < nz - 1, k > 0];
+      let m = 0;
+      for (let d = 0; d < 6; d++) if (inside[d] && air[n + step[d]] >= 32) m |= 1 << d;
+      list[a] = n; ci[a] = i; cj[a] = j; ck[a] = k; nb[a] = m; a++;
+    }
+    Object.assign(this, {airList: list, ci, cj, ck, nb, step,
+                         kept: new Uint8Array(air.length)});
+  }
+
+  // Colour (and pass/fail) of each of the 256 stored levels, for the current field.
+  lut() {
+    const key = this.field;
+    if (this._lutKey === key) return this._lut;
+    const bands = this.field === 'ppm' ? PPM_BANDS : SPEED_BANDS;
+    const rgb = new Uint8Array(256 * 3), low = new Uint8Array(256);
+    for (let q = 0; q < 256; q++) {
+      const v = this.levelValue(q);
+      rgb.set(bandColour(bands, v), q * 3);
+      low[q] = v < 300 ? 1 : 0;
+    }
+    this._lutKey = key;
+    return (this._lut = {rgb, low});
   }
 
   build() {
@@ -152,11 +240,13 @@ class Viewer {
     };
     this.host.querySelector('.v3-fans').onchange = e => {
       this.showFans = e.target.checked; this.fanGroup.visible = this.showFans;
+      this.redraw();
     };
     this.host.querySelector('.v3-labels').onchange = e => {
       this.showLabels = e.target.checked;
       this.labelGroup.visible = this.showLabels;
       this.fanGroup.traverse(o => { if (o.isSprite) o.visible = this.showLabels; });
+      this.redraw();
     };
     this.host.querySelector('.v3-reset').onclick = () => this.resetView();
   }
@@ -231,6 +321,7 @@ class Viewer {
     this.camera.position.set(this.mid[0] - d * 0.58, this.mid[1] - d * 0.70, this.mid[2] + d * 0.46);
     this.ctrl.target.set(...this.mid);
     this.ctrl.update();
+    this.redraw();
   }
 
   resize() {
@@ -239,23 +330,44 @@ class Viewer {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.dirty = true;
   }
 
+  redraw() { this.dirty = true; this.wake(); }
+
+  // Draw only while the viewer is on screen, and only when something changed:
+  // a turn or zoom (OrbitControls.update() says so), a rebuild, or a resize.
   animate() {
-    const loop = () => {
-      requestAnimationFrame(loop);
-      this.resize();
-      this.ctrl.update();
-      this.renderer.render(this.scene, this.camera);
+    this.onScreen = true;
+    new IntersectionObserver(es => {
+      this.onScreen = es[0].isIntersecting;
+      this.wake();
+    }).observe(this.host);
+    this.ctrl.addEventListener('start', () => this.wake());
+    this.loop = () => {
+      if (!this.onScreen) { this.running = false; return; }
+      requestAnimationFrame(this.loop);
+      const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
+      if (w !== this._w || h !== this._h) { this._w = w; this._h = h; this.resize(); }
+      if (this.ctrl.update() || this.dirty) {
+        this.dirty = false;
+        this.renderer.render(this.scene, this.camera);
+      }
     };
-    loop();
+    this.wake();
+  }
+
+  wake() {
+    if (this.loop && this.onScreen && !this.running) {
+      this.running = true;
+      requestAnimationFrame(this.loop);
+    }
   }
 
   async volume(cs, field) {
     const key = cs + '_' + field;
     if (!this.cache.has(key))
-      this.cache.set(key, new Uint8Array(
-        await (await fetch(`${DATA}${cs}_${field}.bin`)).arrayBuffer()));
+      this.cache.set(key, fetchBytes(`${DATA}${cs}_${field}.bin.gz`));
     return this.cache.get(key);
   }
 
@@ -272,8 +384,10 @@ class Viewer {
   }
 
   // Raw value of a cell in the unit the legend uses.
-  value(n) {
-    const q = this.vol[n] / 255;
+  value(n) { return this.levelValue(this.vol[n]); }
+
+  levelValue(level) {
+    const q = level / 255;
     if (this.field === 'ppm') return q * this.meta.ppmMax;
     const a = Math.log10(this.meta.spdLo), b = Math.log10(this.meta.spdHi);
     return Math.pow(10, a + q * (b - a));
@@ -292,59 +406,60 @@ class Viewer {
     for (const a of 'xyz') this.planes[a].visible = slices && this.show[a];
     this.solid.visible = !slices;
     if (slices) this.buildPlanes(); else this.buildSolid();
+    this.redraw();
   }
 
   // ------------------------------------------------- the solid cut-away block
   buildSolid() {
-    const {nx, ny, nz, P} = this, L = this.lo, bands =
-      this.field === 'ppm' ? PPM_BANDS : SPEED_BANDS;
+    const {nx, ny, P, airList, ci, cj, ck, nb, step, kept, vol} = this;
+    const L = this.lo, {rgb, low} = this.lut();
     const [cx, cy, cz] = this.idx;
     const failOnly = this.mode === 'fail';
+    const A = airList.length;
     // kept: everything except the corner the three sliders cut out
-    const keep = n => {
-      const i = n % nx, j = ((n / nx) | 0) % ny, k = (n / (nx * ny)) | 0;
-      if (failOnly) return this.value(n) < 300;
-      return !(i <= cx && j <= cy && k >= cz);
-    };
-    const inAir = n => n >= 0 && n < this.air.length && this.air[n] >= 32;
-    const pos = [], col = [], nor = [];
-    const S2 = P * S, o = [L[0] * S, L[1] * S, L[2] * S];
-    const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-    const kept = new Uint8Array(this.air.length);
-    for (const n of this.airList) if (keep(n)) kept[n] = 1;
-    for (const n of this.airList) {
+    kept.fill(0);
+    for (let a = 0; a < A; a++)
+      kept[airList[a]] = failOnly ? low[vol[airList[a]]]
+                                  : !(ci[a] <= cx && cj[a] <= cy && ck[a] >= cz) ? 1 : 0;
+    // count the faces that show: kept cells whose neighbour is solid or cut away
+    let F = 0;
+    for (let a = 0; a < A; a++) {
+      const n = airList[a];
       if (!kept[n]) continue;
-      const i = n % nx, j = ((n / nx) | 0) % ny, k = (n / (nx * ny)) | 0;
-      const c = bandColour(bands, this.value(n)).map(v => v / 255);
-      for (const [dx, dy, dz] of DIRS) {
-        const ii = i + dx, jj = j + dy, kk = k + dz;
-        const m = ii + jj * nx + kk * nx * ny;
-        const inside = ii >= 0 && ii < nx && jj >= 0 && jj < ny && kk >= 0 && kk < nz
-                       && inAir(m) && kept[m];
-        if (inside) continue;
-        // the quad on this face of the cell
-        const x0 = o[0] + i * S2, y0 = o[1] + j * S2, z0 = o[2] + k * S2;
-        const x1 = x0 + S2, y1 = y0 + S2, z1 = z0 + S2;
-        let q;
-        if (dx === 1) q = [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]];
-        else if (dx === -1) q = [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]];
-        else if (dy === 1) q = [[x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]];
-        else if (dy === -1) q = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]];
-        else if (dz === 1) q = [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
-        else q = [[x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]];
-        for (const t of [0, 1, 2, 0, 2, 3]) {
-          pos.push(q[t][0], q[t][1], q[t][2]);
-          col.push(c[0], c[1], c[2]);
-          nor.push(dx, dy, dz);
+      for (let d = 0; d < 6; d++)
+        if (!(nb[a] & (1 << d)) || !kept[n + step[d]]) F++;
+    }
+    const pos = new Float32Array(F * 12), col = new Uint8Array(F * 12),
+          nor = new Int8Array(F * 12), ind = new Uint32Array(F * 6);
+    const S2 = P * S, ox = L[0] * S, oy = L[1] * S, oz = L[2] * S;
+    let f = 0;
+    for (let a = 0; a < A; a++) {
+      const n = airList[a];
+      if (!kept[n]) continue;
+      const x0 = ox + ci[a] * S2, y0 = oy + cj[a] * S2, z0 = oz + ck[a] * S2;
+      const c = vol[n] * 3, r = rgb[c], g = rgb[c + 1], bl = rgb[c + 2];
+      for (let d = 0; d < 6; d++) {
+        if ((nb[a] & (1 << d)) && kept[n + step[d]]) continue;
+        const [nrm, q] = FACES[d];
+        for (let v = 0; v < 4; v++) {
+          const o = (f * 4 + v) * 3;
+          pos[o] = x0 + q[v][0] * S2; pos[o + 1] = y0 + q[v][1] * S2; pos[o + 2] = z0 + q[v][2] * S2;
+          col[o] = r; col[o + 1] = g; col[o + 2] = bl;
+          nor[o] = nrm[0] * 127; nor[o + 1] = nrm[1] * 127; nor[o + 2] = nrm[2] * 127;
         }
+        const b4 = f * 4, i6 = f * 6;
+        ind[i6] = b4; ind[i6 + 1] = b4 + 1; ind[i6 + 2] = b4 + 2;
+        ind[i6 + 3] = b4; ind[i6 + 4] = b4 + 2; ind[i6 + 5] = b4 + 3;
+        f++;
       }
     }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3, true));
+    geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3, true));
+    geo.setIndex(new THREE.BufferAttribute(ind, 1));
     this.solid.geometry.dispose();
-    this.solid.geometry = g;
+    this.solid.geometry = geo;
   }
 
   // ------------------------------------------------------------ the flat cuts
@@ -434,6 +549,7 @@ class Viewer {
     }
     this.fanGroup.visible = this.showFans;
     this.fanGroup.traverse(o => { if (o.isSprite) o.visible = this.showLabels; });
+    this.redraw();
   }
 
   drawUnit(u, i) {
@@ -492,4 +608,13 @@ class Viewer {
   }
 }
 
-for (const host of document.querySelectorAll('.viewer3d')) new Viewer(host).start();
+// Start each viewer when it comes within a screen or so of view, or at once when
+// asked for a case (the "see in 3D" buttons send a 'showcase' event).
+for (const host of document.querySelectorAll('.viewer3d')) {
+  const v = host.viewer = new Viewer(host);
+  host.addEventListener('showcase', e => v.start(e.detail));
+  const io = new IntersectionObserver(es => {
+    if (es.some(e => e.isIntersecting)) { io.disconnect(); v.start(); }
+  }, {rootMargin: '1200px 0px'});
+  io.observe(host);
+}

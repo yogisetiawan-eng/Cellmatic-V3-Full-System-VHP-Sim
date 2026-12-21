@@ -2,9 +2,11 @@
 """Export the 3D viewer's data: a 30 mm grid of H2O2 ppm and air speed per experiment.
 
 Usage: python scripts/export_web.py OUTDIR
-Writes OUTDIR/grid.json, OUTDIR/air.bin and, per case, OUTDIR/<case>_ppm.bin and
-OUTDIR/<case>_spd.bin -- all uint8 volumes in i-fastest order.
+Writes OUTDIR/grid.json, OUTDIR/air.bin.gz and, per case, OUTDIR/<case>_ppm.bin.gz and
+OUTDIR/<case>_spd.bin.gz -- all uint8 volumes in i-fastest order, gzipped (the web
+viewer unpacks them; GitHub Pages does not compress .bin files itself).
 """
+import gzip
 import json
 import pathlib
 import sys
@@ -61,10 +63,16 @@ def coarse_mean(vol):
         return np.nanmean(b, axis=(1, 3, 5))
 
 
+def save(vol, path):
+    """One uint8 volume, i-fastest, gzipped with a fixed timestamp."""
+    raw = vol.transpose(2, 1, 0).ravel().tobytes()
+    with open(path, 'wb') as fh, gzip.GzipFile(fileobj=fh, mode='wb', mtime=0) as gz:
+        gz.write(raw)
+
+
 air = coarse_mean(scatter(np.ones(len(gi), np.float32)))
 airmask = np.nan_to_num(air, nan=0.0)
-(np.round(airmask * 255).astype(np.uint8)
- .transpose(2, 1, 0).ravel().tofile(f'{OUT}/air.bin'))
+save(np.round(airmask * 255).astype(np.uint8), f'{OUT}/air.bin.gz')
 
 cases = json.load(open('scripts/experiments.json'))
 meta = {'N': list(N2), 'P': P * 2, 'LO': LO.tolist(), 'ppmMax': PPM_MAX,
@@ -76,7 +84,7 @@ for c in cases:
     ppm = np.load(f'res/{name}/results.npz')[f"ppm_{c.get('snap', SNAP)}"]
     v = coarse_mean(scatter(ppm, gc))
     q = np.clip(np.nan_to_num(v) / PPM_MAX, 0, 1) * 255
-    q.round().astype(np.uint8).transpose(2, 1, 0).ravel().tofile(f'{OUT}/{name}_ppm.bin')
+    save(q.round().astype(np.uint8), f'{OUT}/{name}_ppm.bin.gz')
 
     flow = c.get('flow', name)
     tdir = max((d for d in pathlib.Path(f'case/{flow}').iterdir()
@@ -87,7 +95,7 @@ for c in cases:
     s = coarse_mean(scatter(spd.astype(np.float32), gc))
     ls = (np.log10(np.clip(np.nan_to_num(s), SPD_LO, SPD_HI)) - np.log10(SPD_LO))
     ls = ls / (np.log10(SPD_HI) - np.log10(SPD_LO)) * 255
-    ls.round().astype(np.uint8).transpose(2, 1, 0).ravel().tofile(f'{OUT}/{name}_spd.bin')
+    save(ls.round().astype(np.uint8), f'{OUT}/{name}_spd.bin.gz')
 
     meta['cases'].append({'case': name, 'label': c['label'], 'note': c['note']})
     print(name, 'ppm max', np.nanmax(v).round(1), 'speed max', np.nanmax(s).round(1))
