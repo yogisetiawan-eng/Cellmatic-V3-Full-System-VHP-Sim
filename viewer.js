@@ -26,6 +26,10 @@ async function fetchBytes(url) {
 }
 
 const DATA = 'data/';
+// The page loads this module with ?v=<hash>; reuse it so the data files are
+// never served from a stale cache either.
+const VER = (new URL(import.meta.url)).searchParams.get('v');
+const bust = u => VER ? `${u}?v=${VER}` : u;
 const S = 0.001;                                   // millimetres -> scene metres
 const UNIT_COLOUR = [0xe8590c, 0x7048e8, 0x0b7285, 0xc2255c];   // Puroxia 1, 2, 3, 4
 const unitColour = i => UNIT_COLOUR[i % UNIT_COLOUR.length];
@@ -157,8 +161,8 @@ class Viewer {
   }
 
   async boot() {
-    const metaP = fetch(DATA + 'grid.json').then(r => r.json());
-    const airP = fetchBytes(DATA + 'air.bin.gz');
+    const metaP = fetch(bust(DATA + 'grid.json')).then(r => r.json());
+    const airP = fetchBytes(bust(DATA + 'air.bin.gz'));
     const [meta, air] = await Promise.all([metaP, airP, loadThree()]);
     this.meta = meta;
     const rec = meta.cases.filter(c => /recommended/i.test(c.label || '')).at(-1);
@@ -424,7 +428,7 @@ class Viewer {
   async volume(cs, field, t) {
     const key = (field === 'ppm' && t != null) ? `${cs}_ppm_${t}` : `${cs}_${field}`;
     if (!this.cache.has(key))
-      this.cache.set(key, fetchBytes(`${DATA}${key}.bin.gz`));
+      this.cache.set(key, fetchBytes(bust(`${DATA}${key}.bin.gz`)));
     return this.cache.get(key);
   }
 
@@ -556,7 +560,7 @@ class Viewer {
     this.host.querySelectorAll('.v3-cases button')
       .forEach(b => b.classList.toggle('on', b.dataset.c === cs));
     const info = this.meta.cases.find(c => c.case === cs) || {};
-    this.velUrl = info.velMax ? `${DATA}${cs}_vel.bin.gz` : null;
+    this.velUrl = info.velMax ? bust(`${DATA}${cs}_vel.bin.gz`) : null;
     if (!this.velUrl) {
       this.host.querySelector('.v3-particles').checked = false;
       this.setParticles(false);

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Cellmatic V3 (CCS10) full-system VHP simulation</title>
-<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="viewer.css?v=0a5d2ffd">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <style>
 :root{--ink:#1f2d3d;--mut:#5b6b7b;--line:#d5dde5;--head:#e6eef6;--acc:#1f5fa8}
@@ -104,7 +104,7 @@ button.see3d:hover{background:var(--acc);color:#fff}
 <a class="l1" href="#10-what-to-check-on-the-real-machine">10. What to check on the real machine</a>
 <a class="l1" href="#11-reproducing-it">11. Reproducing it</a></aside>
 <main>
-<p><em>Research journal &middot; rev 11 · 21 December 2026</em></p>
+<p><em>Research journal &middot; rev 12 · 21 December 2026</em></p>
 <table>
 <thead>
 <tr>
@@ -1701,7 +1701,7 @@ results/            summary.json and each experiment's history
 geometry/, notes/   the air-void surface, the layout figure, the kill-target research</code></p>
 <p><code>scripts/voxelise15.py</code> builds the air mask, <code>scripts/mkbase.py</code> and <code>scripts/mkmesh.sh</code> build the mesh, <code>scripts/mkflow.py NAME '&lt;json config&gt;'</code> writes the flow case, <code>scripts/solve.sh NAME</code> runs it, and <code>scripts/vhp_ccs.py case/NAME TIME res/NAME</code> runs the vapour transport. <code>scripts/figs.py</code> redraws the figures, <code>scripts/export_web.py</code> the 3D data and <code>scripts/mkpage.py</code> the web page. Every experiment's configuration is in <code>results/summary.json</code>.</p>
 </main></div>
-<script type="module" src="viewer.js"></script>
+<script type="module" src="viewer.js?v=0a5d2ffd"></script>
 <script>document.addEventListener('click', e => {
   const b = e.target.closest('.see3d'); if (!b) return;
   document.getElementById('explore').scrollIntoView({behavior:'smooth', block:'start'});

@@ -18,7 +18,10 @@ import markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "JOURNAL.md"
 OUT = ROOT / "index.html"
-REV = "rev 11 · 21 December 2026"
+REV = "rev 12 · 21 December 2026"
+# bumped whenever viewer.js or viewer.css changes, so browsers do not serve a cached copy
+import subprocess as _sp, hashlib as _hl, pathlib as _pl
+ASSETV = _hl.sha1(b"".join(_pl.Path(ROOT, f).read_bytes() for f in ("viewer.js", "viewer.css"))).hexdigest()[:8]
 
 # The heater journal's stylesheet, verbatim, plus the rules the 3D view needs.
 CSS = """
@@ -148,12 +151,12 @@ OUT.write_text(
     f"<!DOCTYPE html><html lang=en><head><meta charset=utf-8>"
     f"<meta name=viewport content='width=device-width,initial-scale=1'>"
     f"<title>{html.escape(title)}</title>\n"
-    f'<link rel="stylesheet" href="viewer.css">\n'
+    f'<link rel="stylesheet" href="viewer.css?v={ASSETV}">\n'
     f'<script type="importmap">{{"imports":{{"three":"./lib/three.module.min.js"}}}}</script>\n'
     f"<style>{CSS}</style></head><body><div class=wrap>"
     f"<aside><b>Contents</b>\n{nav}</aside>\n<main>\n"
     f"<p><em>Research journal &middot; {REV}</em></p>\n{body}\n</main></div>\n"
-    '<script type="module" src="viewer.js"></script>\n'
+    f'<script type="module" src="viewer.js?v={ASSETV}"></script>\n'
     "<script>document.addEventListener('click', e => {\n"
     "  const b = e.target.closest('.see3d'); if (!b) return;\n"
     "  document.getElementById('explore').scrollIntoView({behavior:'smooth', block:'start'});\n"
