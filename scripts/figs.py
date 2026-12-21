@@ -17,7 +17,7 @@ PORTS={'FLO_lo':(716,-321),'FLO_hi':(716,409),'RX_lo':(2519,-321),'RX_hi':(2519,
        'STL_hi':(-559,928),'STL_lo':(-559,-928),'STR_hi':(3759,928),'STR_lo':(3759,-928),
        'IMG_back':(2280,298),'FLO_win':(1170,-80),'IMG_in':(2314,344),'FLO_in':(994,44)}
 NEWPORTS={'IMG_back','FLO_win','IMG_in','FLO_in'}   # ports this study proposes drilling
-UNITCOL=['#e8590c','#7048e8','#0b7285']
+UNITCOL=['#e8590c','#7048e8','#0b7285','#c2255c']
 FANLBL={'corA':'corridor fan 1','corB':'corridor fan 2','bayF':'FLO bay fan','bayR':'RX bay fan',
         'imgF':'imager feed fan','rxF':'RX feed fan','floF':'FLO feed fan','slotF':'slot fan (no cells)','floExhaust':'FLO backpack fan'}
 def grid(v,g=None):
@@ -107,7 +107,7 @@ def setup_fig(case,label,note,mesh='a',src=None):
         a.annotate(FANLBL.get(f['name'],f['name']),(cy,cz),(cy,cz+(205 if f['name'] in ('rxF','bayR','corB') else -175)),ha='center',fontsize=8,color='#14406e' if f.get('existing') else '#166534',weight='bold')
     # the Puroxia units themselves, standing on the floor, with their hoses
     for i,u in enumerate(cfg['units']):
-        col=UNITCOL[i%3]; sy,sz=PORTS[u[0]]; ry,rz=PORTS[u[1]]
+        col=UNITCOL[i%len(UNITCOL)]; sy,sz=PORTS[u[0]]; ry,rz=PORTS[u[1]]
         ux=np.clip(sy+(380 if i%2 else -380),-300,3500); uz=-1480
         a.add_patch(Rectangle((ux-190,uz-130),380,300,fc=col,ec=col,alpha=.22,lw=2,zorder=7))
         a.text(ux,uz-165,f'Puroxia {i+1}',ha='center',va='top',fontsize=10,color=col,weight='bold',zorder=8)

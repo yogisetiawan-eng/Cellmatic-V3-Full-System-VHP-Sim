@@ -84,17 +84,17 @@ button.see3d:hover{background:var(--acc);color:#fff}
 <a class="l2" href="#experiment-d8-d7-at-the-usual-rate">Experiment D8 — D7 at the usual rate</a>
 <a class="l2" href="#experiment-d9-the-compromise-rate">Experiment D9 — the compromise rate</a>
 <a class="l1" href="#6-why-it-fails-today-and-what-fixed-it">6. Why it fails today, and what fixed it</a>
-<a class="l1" href="#7-the-recommended-setup">7. The recommended setup</a>
-<a class="l2" href="#d7-the-recommendation">D7 — the recommendation</a>
-<a class="l2" href="#the-four-unit-alternative-with-no-drilling-experiment-c5">The four-unit alternative, with no drilling — experiment C5</a>
-<a class="l2" href="#two-units-with-no-drilling-experiment-c12">Two units with no drilling — experiment C12</a>
-<a class="l2" href="#if-the-blower-can-reach-50-m3h-experiment-b3">If the blower can reach 50 m³/h — experiment B3</a>
-<a class="l2" href="#fans">Fans</a>
+<a class="l1" href="#7-the-recommendation">7. The recommendation</a>
+<a class="l2" href="#71-option-1-recommended-experiment-d7">7.1 Option 1 (recommended) — experiment D7</a>
+<a class="l2" href="#72-option-2-no-drilling-experiment-c5">7.2 Option 2, no drilling — experiment C5</a>
+<a class="l2" href="#73-option-3-two-units-and-no-drilling-experiment-c12">7.3 Option 3, two units and no drilling — experiment C12</a>
+<a class="l2" href="#74-option-4-if-the-blower-turns-out-to-reach-50-m3h-experiment-b3">7.4 Option 4, if the blower turns out to reach 50 m³/h — experiment B3</a>
+<a class="l2" href="#75-the-six-fans-to-add-the-same-in-every-option">7.5 The six fans to add — the same in every option</a>
 <a class="l1" href="#8-what-is-still-below-300-ppm">8. What is still below 300 ppm</a>
 <a class="l1" href="#9-what-to-check-on-the-real-machine">9. What to check on the real machine</a>
 <a class="l1" href="#10-reproducing-it">10. Reproducing it</a></aside>
 <main>
-<p><em>Research journal &middot; rev 7 · 20 December 2026</em></p>
+<p><em>Research journal &middot; rev 8 · 21 December 2026</em></p>
 <table>
 <thead>
 <tr>
@@ -398,7 +398,7 @@ connected to.</p>
 <p><em>C1 and C2 ran at 25 °C from 40% RH, to compare directly with series B. C3 to C9 ran at <strong>27 °C from 20% RH</strong> — the most the instruments allow and the driest sensible start, which buys about half as much again in port capacity.</em></p>
 <h2 id="experiment-c1-two-units-blower-capped">Experiment C1 — two units, blower capped <button class="see3d" data-case="C1a">see in 3D</button></h2>
 <p><strong>Problem.</strong> What does series B's hardware do if the blower can only reach 10 m³/h?</p>
-<p><strong>Change.</strong> B3 exactly — same two units, same five fans — with each blower at 10 instead of 50, and a gentle 0.6 / 0.5 mL/min.</p>
+<p><strong>Change.</strong> B3 exactly — same two units, same six fans — with each blower at 10 instead of 50, and a gentle 0.6 / 0.5 mL/min.</p>
 <p><strong>Result.</strong> <strong>The machine falls apart:</strong> 234 ppm open, imager 55, RX 170, FLO 147. Almost nothing condenses (1 g), which is the point — at this rate everything injected travels, and there is simply not enough of it.</p>
 <a href="figs/C1a_setup.png"><img src="figs/C1a_setup.png" alt="Experiment C1 setup" loading="lazy"></a><a href="figs/C1a_flow.png"><img src="figs/C1a_flow.png" alt="Experiment C1 airflow" loading="lazy"></a><a href="figs/C1a_ppm.png"><img src="figs/C1a_ppm.png" alt="Experiment C1 H2O2" loading="lazy"></a><p><em>Fig. 18 &mdash; Experiment C1: setup, airflow, H₂O₂ at 30 min.</em></p>
 <h2 id="experiment-c2-the-same-two-units-more-liquid">Experiment C2 — the same two units, more liquid <button class="see3d" data-case="C1b">see in 3D</button></h2>
@@ -624,7 +624,7 @@ connected to.</p>
 </table>
 <h2 id="experiment-d1-point-a-new-supply-port-at-each-problem">Experiment D1 — point a new supply port at each problem <button class="see3d" data-case="D1a">see in 3D</button></h2>
 <p><strong>Problem.</strong> The imager and the FLO are the two enclosures that fail. Put a port where it can blow straight into each.</p>
-<p><strong>Change.</strong> Two new 31 mm holes in the bay outer wall: one at (−1001, 2280, 298), 70 mm behind the imager's rear slot, and one at (−1001, 1170, −80), facing the FLO's window. Both are supplies; the returns stay at the stack end walls. All five fans kept, 2.5 / 2.1 mL/min.</p>
+<p><strong>Change.</strong> Two new 31 mm holes in the bay outer wall: one at (−1001, 2280, 298), 70 mm behind the imager's rear slot, and one at (−1001, 1170, −80), facing the FLO's window. Both are supplies; the returns stay at the stack end walls. All six fans kept, 2.5 / 2.1 mL/min.</p>
 <p><strong>Result.</strong> <strong>Worse, not better: 81 L short.</strong> The imager falls from 334 ppm (C12) to <strong>74</strong>, with 100% of it below 300. The port jet and the imager feed fan are 100 mm apart and push against each other; between them they deflect the bay flow past the slot instead of into it.</p>
 <a href="figs/D1a_setup.png"><img src="figs/D1a_setup.png" alt="Experiment D1 setup" loading="lazy"></a><a href="figs/D1a_flow.png"><img src="figs/D1a_flow.png" alt="Experiment D1 airflow" loading="lazy"></a><a href="figs/D1a_ppm.png"><img src="figs/D1a_ppm.png" alt="Experiment D1 H2O2" loading="lazy"></a><p><em>Fig. 34 &mdash; Experiment D1: setup, airflow, H₂O₂ at 30 min.</em></p>
 <h2 id="experiment-d2-do-the-ports-replace-the-feed-fans">Experiment D2 — do the ports replace the feed fans? <button class="see3d" data-case="D2a">see in 3D</button></h2>
@@ -654,7 +654,7 @@ connected to.</p>
 <a href="figs/D6a_setup.png"><img src="figs/D6a_setup.png" alt="Experiment D6 setup" loading="lazy"></a><a href="figs/D6a_flow.png"><img src="figs/D6a_flow.png" alt="Experiment D6 airflow" loading="lazy"></a><a href="figs/D6a_ppm.png"><img src="figs/D6a_ppm.png" alt="Experiment D6 H2O2" loading="lazy"></a><p><em>Fig. 39 &mdash; Experiment D6: setup, airflow, H₂O₂ at 30 min.</em></p>
 <h2 id="experiment-d7-put-the-port-inside-the-enclosure">Experiment D7 — put the port <em>inside</em> the enclosure</h2>
 <p><strong>Problem.</strong> D3 showed extraction is the right idea and that 70 mm outside the box is too far away. Take it the rest of the way.</p>
-<p><strong>Change.</strong> Each unit's <strong>return port is drilled through the enclosure's own back panel</strong>: a 120 mm stub from the cabinet skin into the imager at (−881, 2314, 344), and a 90 mm stub into the FLO at (−911, 994, 44). Supplies stay low at the two stack end walls. All five fans, 2.5 / 2.1 mL/min.</p>
+<p><strong>Change.</strong> Each unit's <strong>return port is drilled through the enclosure's own back panel</strong>: a 120 mm stub from the cabinet skin into the imager at (−881, 2314, 344), and a 90 mm stub into the FLO at (−911, 994, 44). Supplies stay low at the two stack end walls. All six fans, 2.5 / 2.1 mL/min.</p>
 <p><strong>Result.</strong> <strong>12.1 litres short — two units doing what previously took four.</strong> The unit's entire 10 m³/h now has to leave through the enclosure, so the same 10 m³/h is pulled in through the imager's rear slot and the FLO's window.</p>
 <table>
 <thead>
@@ -729,47 +729,88 @@ connected to.</p>
 <li><strong>Extract from inside an enclosure and it ventilates itself.</strong> A supply port aimed at the imager made it worse (74 ppm); the same port used as a return 70 mm outside it reached 266; drilled through the imager's own back panel it reached 532 ppm with its lowest cell at 417, because the unit's whole 10 m³/h then has to enter through the rear slot. D1, D3 and D7.</li>
 <li><strong>No port position buys a dry cycle.</strong> Two units that condense nothing deliver 0.9 mL/min between them and the machine settles at 180 ppm. The film is the price of the 10 m³/h blower, not of where the holes are. D4, D5, D8 and D9.</li>
 </ol>
-<h1 id="7-the-recommended-setup">7. The recommended setup</h1>
-<p><strong>The recommendation is D7: two Puroxia units, and one new port drilled into each of the two enclosures that fail.</strong> Drilling the instruments was confirmed acceptable on 20 December 2026, which settles the choice — two units and two holes treat the machine as well as four units do, with half the hardware to fit and half the liquid to aerate off.</p>
-<p>All four setups below use the same five added fans. They differ in how many units there are and where the ports go.</p>
+<h1 id="7-the-recommendation">7. The recommendation</h1>
+<p>Four build options. <strong>Option 1 is the recommendation.</strong> Each block below is self-contained: what to change on the machine, what to set on the Puroxia, and what every sub-instrument ends up at. All four use the same six added fans, listed once in 7.5.</p>
 <table>
 <thead>
 <tr>
-<th>Setup</th>
+<th></th>
 <th>Units</th>
-<th>New holes</th>
+<th>What has to be changed on the machine</th>
 <th>Litres still below 300 ppm</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>D7 — recommended</strong></td>
+<td><strong>1. D7 — recommended</strong></td>
 <td><strong>2</strong></td>
-<td><strong>2, into the imager and the FLO</strong></td>
+<td><strong>2 new ports drilled into the imager and the FLO, + 6 fans</strong></td>
 <td><strong>12.1 L</strong></td>
 </tr>
 <tr>
-<td>C5 — if no hole may be drilled</td>
+<td>2. C5 — no drilling</td>
 <td>4</td>
-<td>none</td>
+<td>6 fans only; all 8 existing ports used</td>
 <td>8.7 L</td>
 </tr>
 <tr>
-<td>C12 — two units, no holes</td>
+<td>3. C12 — no drilling, 2 units</td>
 <td>2</td>
-<td>none</td>
-<td>34.9 L</td>
+<td>6 fans only</td>
+<td>34.9 L — does not pass</td>
 </tr>
 <tr>
-<td>B3 — only if the blower reaches 50 m³/h</td>
+<td>4. B3 — only if the blower reaches 50 m³/h</td>
 <td>2</td>
-<td>none</td>
-<td>113 L</td>
+<td>6 fans only</td>
+<td>113 L — does not pass</td>
 </tr>
 </tbody>
 </table>
-<h2 id="d7-the-recommendation">D7 — the recommendation</h2>
-<p>Each unit's <strong>return port is drilled into the enclosure it has to treat</strong>, so the unit's whole 10 m³/h has to leave through that enclosure, and the same 10 m³/h is drawn in through the imager's rear slot and the FLO's window. Nothing else in this study ventilates a closed instrument that reliably.</p>
+<h2 id="71-option-1-recommended-experiment-d7">7.1 Option 1 (recommended) — experiment D7</h2>
+<p><strong>Add or modify</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Component</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Imager enclosure</strong></td>
+<td>drill a 31 mm port through its back panel at (−881, 2314, 344) and run a <strong>sealed</strong> 120 mm stub out through the cabinet skin. This is the one part that must not leak — check 7 in section 9</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>IS FLO enclosure</strong></td>
+<td>drill a 31 mm port through its rear wall at (−911, 994, 44), a 90 mm sealed stub out through the skin</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The 8 existing ports</td>
+<td>plug all of them</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Fans</td>
+<td>add the six fans of 7.5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FLO backpack fans, MW1 and MW2 rear fans</td>
+<td>leave running through the cycle</td>
+</tr>
+<tr>
+<td>6</td>
+<td>STACK and RX instrument fans</td>
+<td>off and sealed, as today</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Puroxia settings</strong></p>
 <table>
 <thead>
 <tr>
@@ -780,31 +821,27 @@ connected to.</p>
 <tbody>
 <tr>
 <td>Units</td>
-<td><strong>2</strong></td>
+<td>2</td>
 </tr>
 <tr>
-<td>Puroxia 1</td>
-<td>supply <code>STL_lo</code> (0, −559, −928) → return <strong><code>IMG_in</code></strong>, a new 31 mm port through the imager's back panel at (−881, 2314, 344), reached by a 120 mm stub from the cabinet skin</td>
+<td>Unit 1</td>
+<td>supply <code>STL_lo</code> (0, −559, −928) → return the imager port</td>
 </tr>
 <tr>
-<td>Puroxia 2</td>
-<td>supply <code>STR_lo</code> (0, 3761, −928) → return <strong><code>FLO_in</code></strong>, a new 31 mm port through the FLO's rear wall at (−911, 994, 44), a 90 mm stub</td>
+<td>Unit 2</td>
+<td>supply <code>STR_lo</code> (0, 3761, −928) → return the FLO port</td>
 </tr>
 <tr>
-<td>Existing ports</td>
-<td>all eight plugged</td>
-</tr>
-<tr>
-<td>Blower, each unit</td>
-<td>10 m³/h, as delivered</td>
+<td>Blower</td>
+<td>10 m³/h each, as delivered</td>
 </tr>
 <tr>
 <td>Conditioning</td>
-<td><strong>2.5 mL/min per unit</strong>, 3000 s</td>
+<td>2.5 mL/min per unit, 3000 s</td>
 </tr>
 <tr>
 <td>Dwell</td>
-<td><strong>2.1 mL/min per unit</strong>, at least 5400 s</td>
+<td>2.1 mL/min per unit, at least 5400 s</td>
 </tr>
 <tr>
 <td>Solution, vaporiser</td>
@@ -812,40 +849,36 @@ connected to.</p>
 </tr>
 <tr>
 <td>Chamber</td>
-<td><strong>27 °C, start at 20% RH</strong></td>
-</tr>
-<tr>
-<td>Fans</td>
-<td>the same five as C5. Both feed fans stay — D6 shows the imager fan still earns its place even with the extraction behind it</td>
+<td>27 °C, start at 20% RH</td>
 </tr>
 <tr>
 <td>Cut-outs</td>
-<td>65% RH, 1000 ppm; the sensors settle at 519–528 ppm and 43% RH, so neither trips</td>
+<td>65% RH, 1000 ppm — sensors settle at 519–528 ppm and 43% RH, so neither trips</td>
 </tr>
 </tbody>
 </table>
-<p>Result at 30 minutes: <strong>12.1 of the machine's 5,109 litres are still below 300 ppm.</strong></p>
+<p><strong>Result after 30 minutes</strong></p>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>mean</th>
-<th>lowest cell</th>
-<th>below 300</th>
+<th>Sub-instrument</th>
+<th>Mean ppm</th>
+<th>Lowest cell</th>
+<th>Below 300</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Imager</td>
-<td><strong>532</strong></td>
+<td>532</td>
 <td>417</td>
-<td>none</td>
+<td>—</td>
 </tr>
 <tr>
 <td>IS RX</td>
 <td>401</td>
 <td>383</td>
-<td>none</td>
+<td>—</td>
 </tr>
 <tr>
 <td>IS FLO</td>
@@ -854,10 +887,16 @@ connected to.</p>
 <td>2.4%</td>
 </tr>
 <tr>
-<td>MW1 / MW2</td>
-<td>674 / 584</td>
-<td>641 / 552</td>
-<td>none</td>
+<td>MW1</td>
+<td>674</td>
+<td>641</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MW2</td>
+<td>584</td>
+<td>552</td>
+<td>—</td>
 </tr>
 <tr>
 <td>Incubator Side Chamber</td>
@@ -873,41 +912,41 @@ connected to.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Two things decide whether it works on the real machine.</strong></p>
-<p><strong>Seal the imager stub to the enclosure's back panel.</strong> The 120 mm run from the cabinet skin to the imager's panel has to be a sealed tube, not an open hole at each end. If it leaks into the bay, the unit extracts bay air instead of imager air and the arrangement becomes D3 — 266 ppm inside the imager and 53 L short, four times worse. The same applies to the FLO's 90 mm stub, although it is shorter and easier to seal.</p>
-<p><strong>Choose the liquid rate against aeration time.</strong> The rate does not change the flow field; it moves the machine along one line between coverage and film.</p>
+<p><strong>Total still short: 12.1 of 5,109 litres. Film: 96 g.</strong> Running 1.8 / 1.55 mL/min instead (D9) gives 49 g of film and 24.1 L short — imager 433, RX 325, FLO 411, MW1 548, side chamber 408 — which is the better setting if aeration time is the binding constraint.</p>
+<h2 id="72-option-2-no-drilling-experiment-c5">7.2 Option 2, no drilling — experiment C5</h2>
+<p><strong>Add or modify</strong></p>
 <table>
 <thead>
 <tr>
-<th>Rate per unit</th>
-<th>Litres still short</th>
-<th>Film after 30 min</th>
-<th>Use it when</th>
+<th>#</th>
+<th>Component</th>
+<th>Change</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>2.5 / 2.1 mL/min (D7)</strong></td>
-<td><strong>12.1 L</strong></td>
-<td>96 g</td>
-<td>coverage matters most — this is the recommendation</td>
+<td>1</td>
+<td>Puroxia units</td>
+<td><strong>four</strong>, not two</td>
 </tr>
 <tr>
-<td>1.8 / 1.55 mL/min (D9)</td>
-<td>24.1 L</td>
-<td>49 g</td>
-<td>aeration time is the binding constraint; everything still passes except 4.7% of the FLO and 9% of the Incubator Side Chamber</td>
+<td>2</td>
+<td>The 8 existing ports</td>
+<td>all in use, none plugged</td>
 </tr>
 <tr>
-<td>1.35 / 1.15 mL/min (D8)</td>
-<td>63.8 L</td>
-<td>22 g</td>
-<td>too dry — the IS RX drops to 265 ppm and fails almost entirely</td>
+<td>3</td>
+<td>Fans</td>
+<td>add the six fans of 7.5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FLO backpack fans, MW1 and MW2 rear fans</td>
+<td>leave running</td>
 </tr>
 </tbody>
 </table>
-<p>There is no setting that is both dry and complete: two units that condense nothing at all would inject 0.9 mL/min between them and hold the machine at 180 ppm (D4). The film is the price of the 10 m³/h blower, not of where the holes are.</p>
-<h2 id="the-four-unit-alternative-with-no-drilling-experiment-c5">The four-unit alternative, with no drilling — experiment C5</h2>
+<p><strong>Puroxia settings</strong></p>
 <table>
 <thead>
 <tr>
@@ -917,111 +956,206 @@ connected to.</p>
 </thead>
 <tbody>
 <tr>
-<td>Units</td>
-<td><strong>4</strong></td>
-</tr>
-<tr>
-<td>Puroxia 1</td>
+<td>Unit 1</td>
 <td>supply <code>RX_lo</code> (−1001, 2519, −321) → return <code>STR_hi</code> (0, 3761, 928)</td>
 </tr>
 <tr>
-<td>Puroxia 2</td>
+<td>Unit 2</td>
 <td>supply <code>FLO_lo</code> (−1001, 716, −321) → return <code>STL_hi</code> (0, −559, 928)</td>
 </tr>
 <tr>
-<td>Puroxia 3</td>
+<td>Unit 3</td>
 <td>supply <code>STL_lo</code> (0, −559, −928) → return <code>RX_hi</code> (−1001, 2519, 631)</td>
 </tr>
 <tr>
-<td>Puroxia 4</td>
+<td>Unit 4</td>
 <td>supply <code>STR_lo</code> (0, 3761, −928) → return <code>FLO_hi</code> (−1001, 716, 409)</td>
 </tr>
 <tr>
-<td>Ports plugged</td>
-<td>none — all eight are in use</td>
+<td>Blower</td>
+<td>10 m³/h each</td>
 </tr>
 <tr>
-<td>Blower, each unit</td>
-<td><strong>10 m³/h</strong>, as delivered</td>
-</tr>
-<tr>
-<td>Conditioning</td>
-<td>1.35 mL/min per unit, 3000 s</td>
-</tr>
-<tr>
-<td>Dwell</td>
-<td>1.15 mL/min per unit, at least 5400 s</td>
-</tr>
-<tr>
-<td>Solution, vaporiser</td>
-<td>35% H₂O₂, 125 °C</td>
+<td>Conditioning / dwell</td>
+<td>1.35 then 1.15 mL/min per unit</td>
 </tr>
 <tr>
 <td>Chamber</td>
-<td><strong>27 °C, start at 20% RH</strong></td>
-</tr>
-<tr>
-<td>Cut-outs</td>
-<td>65% RH, 1000 ppm (neither comes close: sensors settle at 693–765 ppm and 30% RH)</td>
+<td>27 °C, start at 20% RH</td>
 </tr>
 </tbody>
 </table>
-<p>Result: <strong>8.7 of the machine's 5,109 litres of air are still below 300 ppm</strong> — 8.5 L of that is one sealed slot, and the rest is a corner of MW1. The costs are two extra units, a drier and slightly warmer start, and a wet cycle — about 117 g of film per half hour of injection, so aeration will take longer than it does today. Run <code>RX_hi</code> and <code>FLO_hi</code> as <strong>returns</strong>, not supplies: feeding those two high bay pockets instead (case C3, abandoned) put the chamber at 125 ppm and 40 g on the walls within five minutes, because a supply port has to discharge somewhere the air is already moving.</p>
-<h2 id="two-units-with-no-drilling-experiment-c12">Two units with no drilling — experiment C12</h2>
-<p>If neither a third and fourth unit nor a drilled hole is possible: supply <code>STL_lo</code> → return <code>RX_hi</code> and supply <code>STR_lo</code> → return <code>FLO_hi</code>, four ports plugged, the same five fans, 2.5 / 2.1 mL/min per unit. <strong>34.9 litres stay below 300 ppm</strong> — about a quarter of the imager's interior, an eighth of the Incubator Side Chamber and 16 L of open chamber — with 98 g of film. Expect the imager and the side chamber to need indicator strips rather than trust.</p>
-<h2 id="if-the-blower-can-reach-50-m3h-experiment-b3">If the blower can reach 50 m³/h — experiment B3</h2>
+<p><strong>Result after 30 minutes</strong></p>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>Value</th>
+<th>Sub-instrument</th>
+<th>Mean ppm</th>
+<th>Lowest cell</th>
+<th>Below 300</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Units</td>
-<td><strong>2</strong></td>
+<td>Imager</td>
+<td>846</td>
+<td>666</td>
+<td>—</td>
 </tr>
 <tr>
-<td>Puroxia 1</td>
-<td>supply <code>RX_lo</code> (−1001, 2519, −321) → return <code>STR_hi</code> (0, 3761, 928)</td>
+<td>IS RX</td>
+<td>346</td>
+<td>321</td>
+<td>—</td>
 </tr>
 <tr>
-<td>Puroxia 2</td>
-<td>supply <code>FLO_lo</code> (−1001, 716, −321) → return <code>STL_hi</code> (0, −559, 928)</td>
+<td>IS FLO</td>
+<td>857</td>
+<td>595</td>
+<td>—</td>
 </tr>
 <tr>
-<td>Other four ports</td>
-<td>plugged</td>
+<td>MW1</td>
+<td>435</td>
+<td>196</td>
+<td>9.0%</td>
 </tr>
 <tr>
-<td>Blower, each unit</td>
-<td><strong>50 m³/h</strong></td>
+<td>MW2</td>
+<td>733</td>
+<td>717</td>
+<td>—</td>
 </tr>
 <tr>
-<td>Conditioning</td>
-<td>1.35 mL/min per unit, 3000 s</td>
+<td>Incubator Side Chamber</td>
+<td>773</td>
+<td>522</td>
+<td>—</td>
 </tr>
 <tr>
-<td>Dwell</td>
-<td>1.15 mL/min per unit, at least 5400 s</td>
-</tr>
-<tr>
-<td>Solution, vaporiser</td>
-<td>35% H₂O₂, 125 °C</td>
-</tr>
-<tr>
-<td>Chamber</td>
-<td>25 °C, start at 40% RH</td>
-</tr>
-<tr>
-<td>Cut-outs</td>
-<td>65% RH, 1000 ppm</td>
+<td>Open chamber</td>
+<td>751</td>
+<td>0</td>
+<td>0.2%</td>
 </tr>
 </tbody>
 </table>
-<p>Result: <strong>113 litres still below 300 ppm</strong>, 91 of them inside the FLO and 7 inside the imager. Simpler and drier than C5, but it treats much less of the machine.</p>
-<h2 id="fans">Fans</h2>
+<p><strong>Total still short: 8.7 of 5,109 litres — 8.5 L of it the blind slot behind the RX bay. Film: 117 g.</strong> The bay ports <code>RX_hi</code> and <code>FLO_hi</code> must be <strong>returns</strong>: feeding them instead (C3, abandoned) put the chamber at 125 ppm and 40 g on the walls within five minutes.</p>
+<h2 id="73-option-3-two-units-and-no-drilling-experiment-c12">7.3 Option 3, two units and no drilling — experiment C12</h2>
+<p>Five fans only, no new holes, all four spare ports plugged. Unit 1 supply <code>STL_lo</code> → return <code>RX_hi</code>; unit 2 supply <code>STR_lo</code> → return <code>FLO_hi</code>; 2.5 then 2.1 mL/min each, 27 °C from 20% RH.</p>
+<table>
+<thead>
+<tr>
+<th>Sub-instrument</th>
+<th>Mean ppm</th>
+<th>Lowest cell</th>
+<th>Below 300</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Imager</td>
+<td>334</td>
+<td>17</td>
+<td><strong>28.9%</strong></td>
+</tr>
+<tr>
+<td>IS RX</td>
+<td>390</td>
+<td>373</td>
+<td>—</td>
+</tr>
+<tr>
+<td>IS FLO</td>
+<td>499</td>
+<td>25</td>
+<td>3.0%</td>
+</tr>
+<tr>
+<td>MW1</td>
+<td>655</td>
+<td>632</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MW2</td>
+<td>633</td>
+<td>605</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Incubator Side Chamber</td>
+<td>398</td>
+<td>50</td>
+<td><strong>13.7%</strong></td>
+</tr>
+<tr>
+<td>Open chamber</td>
+<td>704</td>
+<td>0</td>
+<td>0.3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>34.9 litres short, 98 g of film. This does not pass</strong> — a quarter of the imager and an eighth of the side chamber stay under 300. Use it only if neither drilling nor two more units is possible, and test those two places with indicator strips.</p>
+<h2 id="74-option-4-if-the-blower-turns-out-to-reach-50-m3h-experiment-b3">7.4 Option 4, if the blower turns out to reach 50 m³/h — experiment B3</h2>
+<p>Two units, no new holes, supply <code>RX_lo</code> → return <code>STR_hi</code> and supply <code>FLO_lo</code> → return <code>STL_hi</code>, 1.35 then 1.15 mL/min, 25 °C from 40% RH, six fans.</p>
+<table>
+<thead>
+<tr>
+<th>Sub-instrument</th>
+<th>Mean ppm</th>
+<th>Lowest cell</th>
+<th>Below 300</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Imager</td>
+<td>332</td>
+<td>106</td>
+<td><strong>19.3%</strong></td>
+</tr>
+<tr>
+<td>IS RX</td>
+<td>364</td>
+<td>349</td>
+<td>—</td>
+</tr>
+<tr>
+<td>IS FLO</td>
+<td>318</td>
+<td>30</td>
+<td><strong>33.8%</strong></td>
+</tr>
+<tr>
+<td>MW1</td>
+<td>438</td>
+<td>407</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MW2</td>
+<td>397</td>
+<td>370</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Incubator Side Chamber</td>
+<td>365</td>
+<td>213</td>
+<td>4.6%</td>
+</tr>
+<tr>
+<td>Open chamber</td>
+<td>470</td>
+<td>113</td>
+<td>0.3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>113 litres short, 43 g of film. This does not pass either</strong>, but it is the driest cycle of the four and needs no change beyond the fans.</p>
+<h2 id="75-the-six-fans-to-add-the-same-in-every-option">7.5 The six fans to add — the same in every option</h2>
 <table>
 <thead>
 <tr>
@@ -1067,6 +1201,14 @@ connected to.</p>
 <td>156 m³/h</td>
 </tr>
 <tr>
+<td>Imager feed fan</td>
+<td>60 mm</td>
+<td>(−930, 2280, 298)</td>
+<td>+x, into the imager's rear slot</td>
+<td>5.0 m/s</td>
+<td>48 m³/h</td>
+</tr>
+<tr>
 <td>RX feed fan</td>
 <td>60 mm</td>
 <td>(−650, 2260, −122)</td>
@@ -1074,20 +1216,25 @@ connected to.</p>
 <td>2.5 m/s</td>
 <td>24 m³/h</td>
 </tr>
+</tbody>
+</table>
+<p><em>The centre is the middle of the fan's cell zone in model coordinates; "blows towards" is the direction the air leaves it. Below, the three fans the machine already has, which must keep running.</em></p>
+<table>
+<thead>
 <tr>
-<td><strong>Imager feed fan</strong></td>
-<td><strong>60 mm</strong></td>
-<td><strong>(−930, 2280, 298)</strong></td>
-<td><strong>+x, into the imager's rear slot</strong></td>
-<td><strong>5.0 m/s</strong></td>
-<td><strong>48 m³/h</strong></td>
+<th><em>Fan already in the machine</em></th>
+<th><em>Size</em></th>
+<th><em>Centre</em></th>
+<th><em>Blows towards</em></th>
+<th><em>Delivered</em></th>
 </tr>
+</thead>
+<tbody>
 <tr>
 <td><em>MW1 rear fan</em></td>
 <td><em>60 mm</em></td>
 <td><em>(−599, 1783, 540)</em></td>
 <td><em>+x, into MW1</em></td>
-<td><em>already in the machine</em></td>
 <td><em>16 m³/h</em></td>
 </tr>
 <tr>
@@ -1095,7 +1242,6 @@ connected to.</p>
 <td><em>60 mm</em></td>
 <td><em>(−599, 1970, 540)</em></td>
 <td><em>+x, into MW2</em></td>
-<td><em>already in the machine</em></td>
 <td><em>16 m³/h</em></td>
 </tr>
 <tr>
@@ -1103,19 +1249,16 @@ connected to.</p>
 <td><em>4 centrifugal</em></td>
 <td><em>(−878, 1070, 40)</em></td>
 <td><em>−x, out of the HEPA cut-out into cabinet 2</em></td>
-<td><em>0.30 m/s over 300 × 300 mm</em></td>
 <td><em>97 m³/h</em></td>
 </tr>
 </tbody>
 </table>
-<p><em>The five fans to add, and in italics the three the machine already has. The centre is the middle of the fan's cell zone in model coordinates; "blows towards" is the direction the air leaves it.</em></p>
-<p>Three things about the fans, each learned the hard way:</p>
+<p>Three rules about the fans, each learned the hard way:</p>
 <ul>
-<li><strong>There is no FLO feed fan.</strong> The one proposed in an earlier revision blew into the backpack, against the direction the FLO's own fans move air. Remove it.</li>
-<li><strong>There is an imager feed fan, and it must run at full speed, and it must be 60 mm.</strong> At half the flow the imager reaches only 187 ppm; with no fan at all, 1 ppm; and with an 80 mm fan in its place (C7) the jet covers the rear slot instead of entering it and the imager drops to 3 ppm.</li>
-<li><strong>The RX feed fan stays at 2.5 m/s.</strong> Raising it to 5.0 lifts the RX and MW1 but starves the imager, and lowering the imager fan does the reverse. The two draw on the same bay air.</li>
+<li><strong>No FLO feed fan.</strong> The one proposed in an earlier revision blew into the backpack, against the direction the FLO's own fans move air.</li>
+<li><strong>The imager feed fan must be 60 mm and run at full speed.</strong> At half the flow the imager reaches 187 ppm; with no fan, 1 ppm; with an 80 mm fan in its place the jet covers the rear slot instead of entering it and the imager drops to 3 ppm.</li>
+<li><strong>The RX feed fan stays at 2.5 m/s.</strong> Raising it to 5.0 lifts the RX and MW1 but starves the imager; the two draw on the same bay air.</li>
 </ul>
-<p><strong>Leave the FLO's backpack fans running</strong> through the cycle. The test plan says to switch the instrument fans off; for the FLO that is the wrong call, because those fans are the only thing ventilating its interior. Keep the MW1 and MW2 rear fans running too. STACK and RX instrument fans stay off and sealed, as in the present procedure.</p>
 <h1 id="8-what-is-still-below-300-ppm">8. What is still below 300 ppm</h1>
 <p>The machine holds <strong>5,109 litres</strong> of air. The clearest way to compare the setups is to ask how much of it is still short after 30 minutes:</p>
 <table>

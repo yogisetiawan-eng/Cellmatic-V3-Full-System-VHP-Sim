@@ -6,7 +6,8 @@ import {OrbitControls} from './lib/OrbitControls.js';
 
 const DATA = 'data/';
 const S = 0.001;                                   // millimetres -> scene metres
-const UNIT_COLOUR = [0xe8590c, 0x7048e8, 0x0b7285];   // Puroxia 1, 2, 3
+const UNIT_COLOUR = [0xe8590c, 0x7048e8, 0x0b7285, 0xc2255c];   // Puroxia 1, 2, 3, 4
+const unitColour = i => UNIT_COLOUR[i % UNIT_COLOUR.length];
 const ADDED = 0x12a150;                            // a fan the proposal adds
 const EXISTING = 0x1f5fa8;                         // a fan the machine already has
 const hex = c => '#' + c.toString(16).padStart(6, '0');
@@ -401,7 +402,7 @@ class Viewer {
     });
     for (const [name, p] of Object.entries(this.meta.ports)) {
       const r = used.get(name);
-      const col = r ? UNIT_COLOUR[r.unit] : 0x9aa7b4;
+      const col = r ? unitColour(r.unit) : 0x9aa7b4;
       const s = new THREE.Mesh(new THREE.SphereGeometry(r ? 0.038 : 0.022, 16, 12),
                                new THREE.MeshBasicMaterial({color: col}));
       s.position.set(p[0] * S, p[1] * S, p[2] * S);
@@ -437,7 +438,7 @@ class Viewer {
   }
 
   drawUnit(u, i) {
-    const col = UNIT_COLOUR[i];
+    const col = unitColour(i);
     const pin = this.meta.ports[u.supply].map(v => v * S);
     const pout = this.meta.ports[u['return']].map(v => v * S);
     const nin = outward(pin, this.lo.map(v => v * S), this.hi.map(v => v * S));
