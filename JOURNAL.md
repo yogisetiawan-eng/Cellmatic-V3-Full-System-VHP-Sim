@@ -9,7 +9,7 @@
 | Requirement | ≥ 300 ppm H₂O₂ everywhere, held ≥ 90 min |
 | Method | OpenFOAM steady airflow at 15 mm, then an H₂O₂ + water transport solver on that airflow |
 | Experiments | 40 in five series: **A1–A8** with the FLO's own fan off, as the test plan assumes; **B1–B5** with it running at the 97 m³/h the machine really moves; **C1–C15** with every Puroxia blower capped at the 10 m³/h it delivers today, C10–C15 asking how few units can do the job; **D1–D9**, which allow new ports to be drilled and ask whether two units can then treat the whole machine; and **E1–E3**, which close the last pocket and check the cycle against Puroxia's own profile limits. Each is one change from the last |
-| Answer | **2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO** (experiment E4), 2.5 then 2.2 mL/min each, supplies at the two stack end walls, four 150 mm circulation fans plus a 60 mm feed fan into the IS RX and a 60 mm fan low in the mouth of the side chamber (no imager feed fan — the drilled return replaces it), the FLO's backpack fan left running, chamber at 27 °C from 20% RH. Open chamber 707 ppm and **7.7 of the machine's 5,109 litres still below 300** — the imager's lowest cell is 420 ppm. Without drilling, the same result needs **4 units on all eight ports** (experiment C5, 8.7 L short) |
+| Answer | **2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO** (experiment E4, run as a full cycle in E17), 2.5 mL/min for 20 min then 1.9 for 90 min each — 221 mL per unit, one bottle — supplies at the two stack end walls, four 150 mm circulation fans plus a 60 mm feed fan into the IS RX and a 60 mm fan low in the mouth of the side chamber (no imager feed fan — the drilled return replaces it), the FLO's backpack fan left running, chamber at 27 °C from 20% RH. Open chamber 707 ppm and **7.7 of the machine's 5,109 litres still below 300** — the imager's lowest cell is 420 ppm. Without drilling, the same result needs **4 units on all eight ports** (experiment C5, 8.7 L short) |
 | Today's cycle | one unit, 10 m³/h: the whole machine settles at 183 ppm and stays there |
 | Code and data | [`scripts/`](scripts/), [`results/`](results/), [web version with the 3D view](https://yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim/) |
 
@@ -92,7 +92,7 @@ Labware storage also showed condensation at 1 mL/min, which is the same port-con
 1. **Geometry.** The STEP file is voxelised at 15 mm into 1,513,523 air cells (1,513,923 in series B, which opens the FLO's front window). The five instrument shells are hollowed and given their openings.
 2. **Airflow.** OpenFOAM `simpleFoam`, steady RANS with k-ω SST, 800 iterations. Each Puroxia is a pair of patches, supply and return. Each added fan is a small cell zone with a fixed velocity.
 3. **Vapour.** A transport solver carries H₂O₂ and water on that frozen airflow: wall decomposition as a sink, condensation wherever the mixture passes saturation, and each Puroxia metering liquid against the concentration at its own return port, exactly as the real controller does.
-4. **Reported** at 30 minutes of dwell, which is where the pattern has stopped changing.
+4. **Reported at 30 minutes into the cycle**, which is where the pattern has stopped changing. Note what that is and is not: 30 minutes is inside the *conditioning* phase, so every experiment in sections 4 to 6 runs at its conditioning rate throughout and none of them reaches the dwell. The full cycle — conditioning then dwell, end to end — is in section 6.10.
 5. **Fans the machine already has** — the two media-warmer rear fans and, in series B, the FLO's backpack fan — are in the model alongside the ones a proposal adds.
 
 **Five assumptions, stated plainly.** They are the reason to read the comparisons between experiments and not the absolute ppm.
@@ -425,7 +425,7 @@ A fan speed between the two, or a staged cycle that runs the RX feed hard for pa
 
 Four units treat the machine, but four units is four bottles, four blowers and four pairs of hoses. The next six runs ask the opposite question: **what is the fewest units that still reach 300 ppm everywhere?** Every one of them keeps C5's hardware — the four circulation fans, the RX feed fan, the imager feed fan, the FLO backpack at its real 97 m³/h — at 27 °C from 20% RH with every blower capped at 10 m³/h. Only the number of units, their ports and their liquid rate change.
 
-The single number to compare them on is **how many litres of the machine's 5,109 L of air are still below 300 ppm after 30 minutes.**
+The single number to compare them on is **how many litres of the machine's 5,109 L of air are still below 300 ppm 30 minutes into the cycle.**
 
 | | units | mL/min each | total liquid | litres still short | where |
 |---|---|---|---|---|---|
@@ -731,7 +731,7 @@ What stands: **32 m³/h is measured and sufficient**, and full duty on the real 
 
 ### 6.4 Experiment E3 — inside the profile's own flow limit
 
-**Problem.** Every profile in Puroxia's operating document caps **Max Flowrate at 2 mL/min** (1.5 for `stack_frame`). The recommendation runs each unit at 2.5 then 2.2. That limit is a profile field rather than a pump limit — the pump reaches 3.8 — but it has to be raised deliberately, and someone has to decide to do it.
+**Problem.** Every profile in Puroxia's operating document caps **Max Flowrate at 2 mL/min** (1.5 for `stack_frame`). The recommendation conditions at 2.5 for 20 minutes and then dwells at 1.9, which is inside the cap; only those first 20 minutes exceed it. That limit is a profile field rather than a pump limit — the pump reaches 3.8 — but it has to be raised deliberately, and someone has to decide to do it.
 
 **Change.** E1 exactly, at **2.0 then 1.8 mL/min** per unit.
 
@@ -881,6 +881,75 @@ stops. That makes these numbers pessimistic for the air behind the tower, which 
 that matters: placement A wins by more in the model than it will in the machine, but it still wins,
 because the argument is about which side of the tower the only opening is on.
 
+### 6.10 The whole cycle, conditioning and dwell
+
+Every experiment up to here was stopped 30 minutes in, which is inside the conditioning phase. That is
+enough to compare layouts — the pattern settles in about ten minutes and then holds — but it says
+nothing about what the machine does over a real cycle, and it hides the two things that only a long
+run shows: how much solution is used, and how much of it ends up as film.
+
+![The whole cycle](figs/cycle.png)
+
+*Fig. — H₂O₂ in each enclosure over the whole cycle, for three injection schedules. The dashed line is where the dwell rate takes over.*
+
+| | Conditioning | Dwell | Per unit | Machine short | Film | Peak RH | Verdict |
+|---|---|---|---|---|---|---|---|
+| E15 | 2.5 mL/min, 50 min | 2.2 mL/min, 90 min | **323 mL** | **7.7 L** | 503 g | 46% | passes, but needs a second bottle |
+| **E17 — use this** | 2.5 mL/min, 20 min | **1.9 mL/min, 90 min** | **221 mL** | **14.2 L** | 322 g | 51% | **passes, inside one bottle** |
+| E16 | 2.5 mL/min, 20 min | 1.5 mL/min, 100 min | 200 mL | 34.1 L | 273 g | 57% | **fails** — IS RX 278 ppm |
+
+**A longer cycle does not improve coverage, and it is not meant to.** E15 ends 7.7 litres short, the
+same figure the 30-minute run gave. Nothing new is reached after the first ten minutes; what the
+90-minute dwell buys is the **exposure time** the kill target asks for — 300 ppm held for 90 minutes —
+which the short run never delivered. Every enclosure holds right through it: imager 520 ppm, IS RX
+368, side chamber 542 with no cell below 300, MW1 597, MW2 594. Only the FLO's corridor-side corner
+stays short, the same 4.8 litres as before.
+
+**Humidity is not the limit.** The sensors peak at 46% RH against the profile's 70% ceiling for the
+instrument shelves, and neither unit ever reaches a cut-out.
+
+**Solution is the limit.** Over the full cycle each unit injects 323 mL against a **250 mL bottle**, so
+the schedule as written needs a bottle change in the middle of a cycle. And **503 g of what goes in
+condenses** — about four fifths of all the liquid injected. That is the 10 m³/h blower again (section
+7, lesson 2): the vapour leaving a 31 mm port is already supersaturated, so most of the liquid never
+becomes useful gas. At 30 minutes that film was 97 g and easy to miss.
+
+**Simply turning the dwell down does not work.** E16 fits one bottle at 1.5 mL/min, and the IS RX
+settles at 278 ppm and stays there for the whole dwell, 99% of it below target. The dwell rate is not
+a spare margin: it is what holds the level against the wall loss, and the IS RX is the enclosure with
+the least to spare.
+
+**The schedule that does fit is E17: 2.5 mL/min for 20 minutes, then 1.9 for 90.** That is **221 mL
+per unit**, inside a 250 mL bottle with room to spare, and a 110-minute cycle. Every enclosure holds
+for the whole dwell — imager 471 ppm with its lowest cell at 349, **IS RX 332 with its lowest at 317**,
+MW1 540, MW2 537, side chamber 489 with 0.1% below 300. The machine ends **14.2 litres short**
+against E15's 7.7, and the whole of that difference is margin, not new failure: 8.3 litres in the
+FLO's corridor-side corner and 5.9 in the open chamber, in the same places that were already short.
+The film falls from 503 g to 322 g.
+
+**A second, quieter gain: E17's dwell rate is inside the stock profile.** Every Puroxia profile caps
+Max Flowrate at 2 mL/min, and 1.9 is under it. Only the 20-minute conditioning at 2.5 needs that
+limit raised, instead of the whole 140 minutes — see check 7 in section 10.
+
+**Which to run.** Take E17 unless you are willing to change a bottle mid-cycle. E15 is the better
+cycle on paper and it is the one to use if a 500 mL supply per unit becomes available; E17 is the one
+the machine can run today, and it still clears 300 ppm in every enclosure.
+
+### 6.11 Could it be done with four fans instead of six?
+
+Section 6.7 showed that losing the second corridor fan or the RX bay fan on its own does not make the
+cycle fail — 12.6 and 15.5 litres short against 7.7. That invites the obvious question: if neither is
+critical, can both be left out?
+
+**No.** With those two gone the machine ends **31.9 litres short**, and almost all of it is in one
+place: the IS FLO, 19.8 litres with 7.3% of its interior below 300 ppm. Two enclosures actually
+improve — the IS RX reaches 562 ppm with no bay fan competing for the same air, and the side chamber
+601 — but cabinet 2 loses the circulation that carried vapour into the FLO's bay in the first place.
+
+This is the same lesson as the single-fan failures read the other way round. A fan that is not
+critical *on its own* is not thereby redundant: the fans share the work, and the one that takes over
+when another stops is itself doing a job the rest of the time. **Six fans.**
+
 ## 7. Why it fails today, and what fixed it
 
 1. **One unit cannot overcome the wall loss.** 52 m² of surface consumes peroxide as fast as 0.7 mL/min supplies it, which pins the machine at 183 ppm however long the dwell runs. A1 and A2.
@@ -895,7 +964,9 @@ because the argument is about which side of the tower the only opening is on.
 10. **Only one added fan is single-point critical, and it is the smallest.** Lose the 60 mm IS RX feed fan and that instrument reaches 130 ppm; lose either corridor fan or a bay fan and every enclosure still passes. E9 to E12.
 11. **A passive deflector cannot replace a fan in a dead pocket.** A vane redirects momentum that is already passing it; at the side chamber's mouth there is 0.12 m/s to redirect, and the vane also blocks part of the pocket's only opening. Both shapes tried left the bottom shelf worse than bare. E13, E14.
 12. **An obstacle matters by which side of the opening it is on, not by how much room it takes.** The autoport tower fills 304 of the side chamber's 375 mm either way, but standing at the back it leaves the fan in the chamber's only opening and the chamber reaches 570 ppm; standing forward it seals the fan behind itself and the floor falls to 165 ppm. 6.9.
-13. **No port position buys a dry cycle.** Two units that condense nothing deliver 0.9 mL/min between them and the machine settles at 180 ppm. The film is the price of the 10 m³/h blower, not of where the holes are. D4, D5, D8 and D9.
+13. **A longer cycle buys exposure time, not coverage.** The pattern settles in about ten minutes and the full cycle leaves the same places short. What binds a long cycle is solution and film, not distribution. 6.10.
+14. **A fan that is not critical on its own is not redundant.** Losing either the second corridor fan or the RX bay fan is survivable; losing both costs the IS FLO twenty litres. 6.7 and 6.11.
+15. **No port position buys a dry cycle.** Two units that condense nothing deliver 0.9 mL/min between them and the machine settles at 180 ppm. The film is the price of the 10 m³/h blower, not of where the holes are. D4, D5, D8 and D9.
 
 ## 8. The recommendation
 
@@ -930,8 +1001,10 @@ Four build options. **Option 1 is the recommendation.** Each block below is self
 | Unit 1 | supply `STL_lo` (0, −559, −928) → return the imager port |
 | Unit 2 | supply `STR_lo` (0, 3761, −928) → return the FLO port |
 | Blower | 10 m³/h each, as delivered |
-| Conditioning | 2.5 mL/min per unit, 3000 s — **above the 2 mL/min Max Flowrate written in every stock profile, so that limit has to be raised** (the pump reaches 3.8). At 2.0 / 1.8 the cycle still works: see experiment E3 |
-| Dwell | 2.2 mL/min per unit, at least 5400 s |
+| Conditioning | **2.5 mL/min per unit for 20 min (1200 s)** — above the 2 mL/min Max Flowrate written in every stock profile, so that limit has to be raised for these 20 minutes (the pump reaches 3.8). At 2.0 the cycle still works: see experiment E3 |
+| Dwell | **1.9 mL/min per unit for 90 min (5400 s)** — inside the profile's 2 mL/min cap |
+| Solution per unit | **221 mL — one 250 mL bottle per unit, no change mid-cycle.** Simulated end to end as experiment E17 (section 6.10) |
+| Cycle length | 110 min. The 90-minute dwell is what the kill target needs; coverage itself settles in the first ten minutes |
 | Solution, vaporiser | 35% H₂O₂, 125 °C |
 | Chamber | 27 °C, start at 20% RH |
 | Cut-outs | 65% RH, 1000 ppm — sensors settle at 519–528 ppm and 43% RH, so neither trips |
@@ -952,11 +1025,15 @@ Four build options. **Option 1 is the recommendation.** Each block below is self
 
 Two settings trade coverage against how wet the cycle is. Pick one deliberately:
 
-| | Litres short | Film | Where it is short |
-|---|---|---|---|
-| **2.5 / 2.2 mL/min** (recommended) | **7.7 L** | 97 g | 5 L in the FLO's corridor-side corner, 3 L open |
-| 2.0 / 1.8 mL/min (E3, inside the stock profile limit) | 20.1 L | 62 g | 15 L in the same FLO corner |
-| 1.8 / 1.55 mL/min (D9, without the side-chamber fan) | 24.1 L | 49 g | the FLO and the side chamber |
+| | Litres short | Film | Solution per unit | Where it is short |
+|---|---|---|---|---|
+| **2.5 for 20 min / 1.9 for 90 min** (recommended, E17, full cycle) | **14.2 L** | 322 g | **221 mL — one bottle** | 8 L in the FLO's corridor-side corner, 6 L open |
+| 2.5 for 50 min / 2.2 for 90 min (E15, full cycle) | 7.7 L | 503 g | 323 mL — two bottles | 5 L in the same FLO corner, 3 L open |
+| 2.5 / 1.5 (E16, full cycle) | 34.1 L | 273 g | 200 mL | **fails** — the IS RX sits at 278 ppm |
+| 2.0 / 1.8 (E3, 30 min, inside the stock profile limit) | 20.1 L | 62 g | — | 15 L in the same FLO corner |
+| 1.8 / 1.55 (D9, 30 min, without the side-chamber fan) | 24.1 L | 49 g | — | the FLO and the side chamber |
+
+The first three rows are full cycles; the last two were stopped 30 minutes in and are kept only to compare rates against each other.
 
 ### 8.2 Option 2, no drilling — experiment C5
 
@@ -1096,7 +1173,8 @@ Under B3 the same three places that series B ended with are still short: the FLO
 4. **What is inside the FLO.** The model treats its interior as one open volume. If there are partitions or large components in the corridor-side half, the 2.4% that is short under D7 will be worse, not better — and the FLO's return stub should be placed where it can actually draw from that half.
 5. **One calibration cycle.** A logged ppm trace from the sealed empty chamber would fix the wall-loss coefficient and turn these numbers from comparisons into predictions.
 6. **An indicator matched to the cycle**, rather than BT96.
-7. **Raise the profile's Max Flowrate, or accept a bigger cold corner.** Every stock profile caps it at 2 mL/min (1.5 for `stack_frame`) while the recommendation runs 2.5. It is a profile field, not a pump limit — the pump reaches 3.8 — but someone has to raise it deliberately. At 2.0 / 1.8 the cycle still passes on every mean and leaves 20.1 L short instead of 10.0, all of the difference in the FLO's corridor-side corner. Either way, put a biological indicator there.
+7. **Raise the profile's Max Flowrate for the conditioning phase.** Every stock profile caps it at 2 mL/min (1.5 for `stack_frame`) while the recommendation conditions at 2.5 for its first 20 minutes. The dwell at 1.9 is already inside the cap. It is a profile field, not a pump limit — the pump reaches 3.8 — but someone has to raise it deliberately. At 2.0 / 1.8 the cycle still passes on every mean and leaves more in the FLO's corridor-side corner. Either way, put a biological indicator there.
+7a. **Weigh what comes out, not just what goes in.** The full cycle condenses **322 g of film** (503 g on the longer schedule) — most of the liquid injected. Plan for where that liquid sits and how it is aerated out, and check the two supply ports for pooling.
 8. **Check there is wrench clearance for the new ports.** The chamber's ports are threaded camlock fittings turned with a 65 mm flat, not bare holes. The 31 mm bore is what the simulation models and that part is right, but the two drilled stubs need room for the same fitting at the imager's back panel and the FLO's rear wall.
 9. **The model is perfectly sealed and the real chamber is taped.** Nothing here can show a leak, so treat every number as the best case for a chamber that is taped properly.
 10. **Where does the autoport tower stand, and is the active door really shut?** The whole of 6.9 turns on the chamber having exactly one opening, its front face, with the tower on the far side of the fan. Confirm on the machine that the tower sits at the back against the door and that the door's gasket closes for the cycle; if the tower is forward instead, the fan has to move to the back slot and the chamber will not pass.

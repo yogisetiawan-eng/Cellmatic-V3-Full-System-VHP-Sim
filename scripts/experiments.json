@@ -312,7 +312,7 @@
  },
  {
   "case": "P3",
-  "label": "Experiment E4 (recommended)",
+  "label": "Experiment E4 \u2014 the first 30 minutes",
   "note": "The side-chamber fan pushed to one side of the mouth",
   "mesh": "b",
   "flow": "P3",
@@ -398,5 +398,23 @@
   "mesh": "V3",
   "flow": "V3",
   "floflow": "on"
+ },
+ {
+  "case": "E17",
+  "label": "Experiment E17 (recommended) \u2014 the whole cycle",
+  "note": "The same machine run end to end: 2.5 mL/min for 20 min, then 1.9 for 90",
+  "mesh": "b",
+  "flow": "P3",
+  "floflow": "on",
+  "anim": true
+ },
+ {
+  "case": "E15",
+  "label": "Experiment E15 \u2014 the whole cycle at the higher dwell",
+  "note": "2.5 mL/min for 50 min, then 2.2 for 90 \u2014 better, but 323 mL per unit",
+  "mesh": "b",
+  "flow": "P3",
+  "floflow": "on",
+  "anim": true
  }
 ]

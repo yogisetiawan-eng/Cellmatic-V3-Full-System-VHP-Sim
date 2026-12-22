@@ -23,7 +23,7 @@ and if not, what has to change?
 | | |
 |---|---|
 | Today (1 unit, 0.7 mL/min, blower ~10 m³/h) | the whole chamber settles near **183 ppm** and stays there however long the dwell runs |
-| **Recommended (experiment E4)** | **2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO** — a 120 mm sealed stub from the cabinet skin to the imager's back panel and a 90 mm stub into the FLO — supplies at the two stack end walls, 2.5 then 2.2 mL/min each, six added fans (four 150 mm circulation fans, the 60 mm IS RX feed fan and a 60 mm fan low in the mouth of the Incubator Side Chamber, offset 45 mm to one side, at 32 m³/h — the drilled return makes an imager feed fan unnecessary), chamber at 27 °C from 20% RH |
+| **Recommended (experiment E4)** | **2 Puroxia units at the 10 m³/h they deliver today, with one new 31 mm return port drilled into the imager and one into the FLO** — a 120 mm sealed stub from the cabinet skin to the imager's back panel and a 90 mm stub into the FLO — supplies at the two stack end walls, 2.5 mL/min for 20 min then 1.9 for 90 min each (221 mL per unit, one bottle), six added fans (four 150 mm circulation fans, the 60 mm IS RX feed fan and a 60 mm fan low in the mouth of the Incubator Side Chamber, offset 45 mm to one side, at 32 m³/h — the drilled return makes an imager feed fan unnecessary), chamber at 27 °C from 20% RH |
 | Result at 30 min | imager **567 ppm**, IS RX 418, IS FLO 460, MW1 648, MW2 642, Incubator Side Chamber 570, open chamber 703; **10.0 of 5,109 litres still below 300 ppm** and the imager's lowest cell is 439. 98 g of film, or run 2.0 / 1.8 mL/min — inside the stock profile's Max Flowrate — for 62 g and 20 L short |
 | Without drilling (experiment C5) | **4 Puroxia units on all eight ports, blowers at the 10 m³/h they deliver today**, 1.35 / 1.15 mL/min each, chamber at 27 °C from 20% RH, four 150 mm circulation fans, a 60 mm feed fan into the RX and a 60 mm feed fan at full speed into the imager, and **the FLO's own backpack fans left running** |
 | Result at 30 min | open chamber **751 ppm** mean; of the machine's 5,109 litres of air, **8.7 L are still below 300 ppm** — 8.5 L of that one sealed slot behind the RX bay |
@@ -52,6 +52,9 @@ Eight findings drive it:
    1.35 inject nearly the same liquid, and the four-unit cycle leaves four times less air below
    300 ppm (8.7 L against 34.9 L). The best two-unit cycle at 10 m³/h is C12, 34.9 L short; one
    unit cannot cover the FLO and the imager at once, at any rate (C13 to C15).
+13. **A longer cycle does not improve coverage — it buys exposure time.** The full 110-minute cycle leaves the same places short as the first 30 minutes did; the pattern settles in about ten minutes. What binds instead is solution: at the originally written rates each unit needs 323 mL against a 250 mL bottle, and about four fifths of everything injected condenses as film. At 2.5 mL/min for 20 min then 1.9 for 90 the cycle fits one bottle at 221 mL and every enclosure still holds above 300 ppm (E15, E16, E17).
+14. **Six fans, not four.** Dropping the second corridor fan and the RX bay fan together costs the IS FLO twenty litres — 31.9 against 7.7 machine-wide — even though neither is critical on its own.
+
 
 The experiments come in three series: **A1–A8** have the FLO's fan off, as the test plan assumes, and
 their instrument-interior numbers are not valid for the real machine; **B1–B5** have it running at
