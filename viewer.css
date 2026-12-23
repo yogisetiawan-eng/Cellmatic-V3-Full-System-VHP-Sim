@@ -32,3 +32,5 @@
 .v3-chart{padding:6px 10px 2px;border-top:1px solid var(--line);background:#fbfcfd}
 .v3-svg{width:100%;max-width:760px;display:block;margin:0 auto}
 .v3-svg path{opacity:.95}
+.v3-pf{position:absolute;left:10px;bottom:34px;background:rgba(255,255,255,.92);border:1px solid #d5dde5;
+ border-radius:4px;padding:4px 9px;font-size:.84em;color:#1f2d3d;pointer-events:none}

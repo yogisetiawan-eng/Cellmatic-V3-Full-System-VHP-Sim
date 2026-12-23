@@ -4,10 +4,14 @@ Simulation of hydrogen peroxide vapour distribution through the **whole CCS10** 
 STACK frame plus Instrument Shelf FLO and Instrument Shelf RX — treated as one open chamber,
 as in the "Integrated VHP" test plan.
 
-**Read the journal: [JOURNAL.md](JOURNAL.md) — or as a web page at
-[yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim](https://yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim/),
-which adds a 3D view of every experiment that can be turned and sliced along x, y and z, with the
-Puroxia units, their hoses and every added fan drawn in place.**
+**Start here: [the short version](https://yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim/)**
+— the answer, what to build, and how to check it, on one page, with a 3D view you can turn and slice.
+
+Everything behind it, run by run, is in
+**[the full journal](https://yogisetiawan-eng.github.io/Cellmatic-V3-Full-System-VHP-Sim/journal.html)**
+([JOURNAL.md](JOURNAL.md) in this repository; the short version is [BRIEF.md](BRIEF.md)).
+
+![](figs/hero.png)
 
 This is a separate study from the single-cabinet IS RX work in
 [VHP-Vapor-Distribution-Simulation-](https://github.com/yogisetiawan-eng/VHP-Vapor-Distribution-Simulation-);

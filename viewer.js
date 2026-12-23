@@ -165,6 +165,12 @@ class Viewer {
     const airP = fetchBytes(bust(DATA + 'air.bin.gz'));
     const [meta, air] = await Promise.all([metaP, airP, loadThree()]);
     this.meta = meta;
+    // A page may ask for a short list of cases (the brief front page does).
+    const only = (this.host.dataset.cases || '').split(',').map(s => s.trim()).filter(Boolean);
+    if (only.length) {
+      const keep = meta.cases.filter(c => only.includes(c.case));
+      if (keep.length) meta.cases = only.map(k => keep.find(c => c.case === k)).filter(Boolean);
+    }
     const rec = meta.cases.filter(c => /recommended/i.test(c.label || '')).at(-1);
     const first = this.wanted || (rec ? rec.case : meta.cases.at(-1).case);
     this.volume(first, this.field);                 // start the download now
@@ -225,10 +231,11 @@ class Viewer {
       <div class="v3-stage"><canvas></canvas>
         <div class="v3-legend"></div>
         <div class="v3-hint">drag to turn &middot; scroll to zoom &middot; right-drag to pan</div>
+        <div class="v3-pf"><b>Red and amber fail</b> &mdash; under the 300&nbsp;ppm requirement. <b>Green passes.</b></div>
       </div>
       <div class="v3-bar v3-tools">
         <span class="v3-group v3-mode">
-          <button data-m="cut" class="on">cut-away block</button><button data-m="slices">flat cuts</button><button data-m="fail">only below 300 ppm</button>
+          <button data-m="cut" class="on">look inside</button><button data-m="slices">slice it</button><button data-m="fail">show me what fails</button>
         </span>
         <span class="v3-group v3-field">
           <button data-f="ppm" class="on">H&#8322;O&#8322;</button><button data-f="spd">air speed</button>
