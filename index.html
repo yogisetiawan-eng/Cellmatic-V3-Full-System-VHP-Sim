@@ -38,272 +38,338 @@ button.see3d:hover{background:var(--acc);color:#fff}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
 </style></head><body><div class=wrap><aside><b>Contents</b>
 <a class="l1" href="#1-the-answer">1. The answer</a>
-<a class="l1" href="#2-what-to-build">2. What to build</a>
-<a class="l1" href="#3-the-options-people-ask-for">3. The options people ask for</a>
-<a class="l1" href="#4-see-it-in-3d">4. See it in 3D</a>
-<a class="l1" href="#5-before-you-trust-these-numbers">5. Before you trust these numbers</a>
-<a class="l1" href="#6-where-the-detail-is">6. Where the detail is</a></aside>
+<a class="l2" href="#words-used-on-this-page">Words used on this page</a>
+<a class="l1" href="#2-why-todays-cycle-fails-and-what-fixes-it">2. Why today&#x27;s cycle fails, and what fixes it</a>
+<a class="l1" href="#3-what-to-build">3. What to build</a>
+<a class="l1" href="#4-decide-these-before-cutting-or-mounting">4. Decide these before cutting or mounting</a>
+<a class="l1" href="#5-other-options">5. Other options</a>
+<a class="l1" href="#6-see-it-in-3d">6. See it in 3D</a>
+<a class="l1" href="#7-check-these-on-the-real-machine">7. Check these on the real machine</a>
+<a class="l1" href="#8-where-to-find-the-details">8. Where to find the details</a></aside>
 <main>
 <h1 class="pagetitle">Cellmatic V3 (CCS10) full-system VHP — the short version</h1>
-<p><em>Research journal &middot; rev 16 · 23 December 2026</em></p><p class="jump">This is the short version &mdash; the answer, what to build and how to check it. Every run behind it is in the <a href="journal.html">full journal</a>.</p>
+<p><em>Research journal &middot; rev 17 · 23 December 2026</em></p><p class="jump">This is the short version, in plain words: the answer, what to build and what to check. Every simulation run behind it is in the <a href="journal.html">full journal</a>.</p>
 <h1 id="1-the-answer">1. The answer</h1>
-<p><strong>The cycle the machine runs today does not sterilise it.</strong> One Puroxia unit at the 10 m³/h its
-blower delivers puts the whole machine at 183 ppm and holds it there. Nothing — not the corridor,
-not one instrument — reaches the 300 ppm the kill needs.</p>
-<p><strong>Two units, two drilled return ports and six added fans put every part of it above 300 ppm.</strong></p>
+<p><strong>What to build:</strong> 2 Puroxia units, 6 added fans and 2 new drilled holes, one in the imager and one
+in the IS FLO.</p>
+<p><strong>What to decide first:</strong> whether both holes may be drilled. Then three positions need an answer:
+the IS FLO hole, the FLO bay fan and the IS RX feed fan (<a href="#4-decide-these-before-cutting-or-mounting">section 4</a>).</p>
+<p><strong>Result:</strong> in the simulation, every enclosed space averages above the 300 ppm target for the whole
+110-minute cycle. A small part, 14.2 of 5,109 litres of air, stays below it.</p>
+<p><strong>If drilling is not allowed:</strong> use 4 Puroxia units on the 8 existing ports. Two units without both
+holes do not pass.</p>
 <a href="figs/hero.png"><img src="figs/hero.png" alt="" loading="lazy"></a>
-<p><em>Fig. 1 — every named part of the machine, 30 minutes into the cycle. Green is at or above the
-300 ppm requirement. Left, the cycle as it runs now; right, the recommendation. The "today" column
-was run with the IS FLO's own backpack fan off, as the test plan assumes, so treat its instrument
-interiors as indicative; the chamber-wide 183 ppm is the solid number.</em></p>
-<p>Three facts carry the whole study:</p>
+<p><em>Fig. 1 — ppm in each part of the machine after 30 minutes. Green passes, red and orange fail. Left:
+the cycle as it runs today. Right: the recommended setup. In the "today" run the IS FLO's own fan was
+off, so its numbers inside the instruments are only a guide. The 183 ppm for the open chamber is
+solid.</em></p>
+<h2 id="words-used-on-this-page">Words used on this page</h2>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VHP</strong></td>
+<td>hydrogen peroxide vapour, the gas that kills the germs</td>
+</tr>
+<tr>
+<td><strong>Puroxia</strong></td>
+<td>the machine that makes the vapour and blows it into the chamber</td>
+</tr>
+<tr>
+<td><strong>ppm</strong></td>
+<td>parts per million: how much of that gas is in the air. The target is at least 300 ppm everywhere for 90 minutes</td>
+</tr>
+<tr>
+<td><strong>Litres short</strong></td>
+<td>how much of the machine's 5,109 litres of air is still below 300 ppm. Lower is better</td>
+</tr>
+<tr>
+<td><strong>IS FLO, IS RX</strong></td>
+<td>the two instrument shelves, in cabinets 2 and 3</td>
+</tr>
+<tr>
+<td><strong>Imager</strong></td>
+<td>a closed box in the IS RX bay</td>
+</tr>
+<tr>
+<td><strong>INC side chamber</strong></td>
+<td>the space beside the incubator that holds its active door and the autoport tower, the lift that hands over plates. The figures call it "Incubator Side Chamber"</td>
+</tr>
+<tr>
+<td><strong>STACK corridor</strong></td>
+<td>the long open space where the STACK arm moves, through all four cabinets</td>
+</tr>
+<tr>
+<td><strong>Supply, return</strong></td>
+<td>gas enters through a supply port and goes back to the Puroxia through a return port</td>
+</tr>
+</tbody>
+</table>
+<h1 id="2-why-todays-cycle-fails-and-what-fixes-it">2. Why today's cycle fails, and what fixes it</h1>
+<p>Today one Puroxia unit runs the whole machine. The open chamber settles at 183 ppm and stays there.
+No part of it reaches 300 ppm.</p>
 <ol>
-<li><strong>One unit cannot win against the walls.</strong> 52 m² of surface absorbs peroxide as fast as a single
-   unit supplies it. More time does not help; more feed points do.</li>
-<li><strong>A closed instrument is only reached through a hole in it.</strong> The imager and the IS FLO are boxes
-   inside the chamber. Vapour swirling past their openings does not ventilate them; a port drilled
-   through their own wall, used as the Puroxia's <em>return</em>, makes their whole interior the flow path.</li>
-<li><strong>Coverage is set in the first ten minutes.</strong> The 90-minute dwell buys the exposure time the kill
-   needs, not better reach. What limits a long cycle is the 250 mL bottle and the condensed film.</li>
+<li><strong>One unit is not enough.</strong> The walls (52 m²) absorb the gas as fast as one unit makes it. Running
+   longer does not help. Feeding the gas in at more places does.</li>
+<li><strong>The gas does not get inside closed boxes by itself.</strong> The imager and the IS FLO are boxes inside
+   the chamber. Drilling a hole in each box and using it as the return pulls fresh gas through the
+   whole box.</li>
+<li><strong>The gas spreads in the first ten minutes.</strong> The next 90 minutes give it time to kill, not more
+   reach. What limits a longer cycle is the 250 mL bottle and the liquid film that forms.</li>
 </ol>
-<h1 id="2-what-to-build">2. What to build</h1>
+<h1 id="3-what-to-build">3. What to build</h1>
 <table>
 <thead>
 <tr>
 <th>#</th>
 <th>Part</th>
-<th>Change</th>
+<th>What to do</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td><strong>Imager enclosure</strong></td>
-<td>one 31 mm port through its back panel at (−881, 2314, 344), with a <strong>sealed</strong> 120 mm stub out through the cabinet skin. This is the single most important change, and the one that must not leak</td>
+<td><strong>Imager</strong></td>
+<td>Drill one 31 mm hole through the back panel at (−881, 2314, 344). Run a <strong>sealed</strong> 120 mm tube from it out through the cabinet skin. This is the most important change, and the tube must not leak</td>
 </tr>
 <tr>
 <td>2</td>
-<td><strong>IS FLO enclosure</strong></td>
-<td>one 31 mm port through its rear wall at (−911, 994, 44), 90 mm sealed stub</td>
+<td><strong>IS FLO</strong></td>
+<td>One 31 mm hole through the rear wall, with a 90 mm sealed tube. Simulated at (−911, 994, 44). <strong>Do not drill there yet</strong>, see section 4</td>
 </tr>
 <tr>
 <td>3</td>
 <td><strong>Existing ports</strong></td>
-<td>keep <code>STL_lo</code> and <code>STR_lo</code>, the two stack end walls, as the supplies. Plug the other six</td>
+<td>Keep <code>STL_lo</code> and <code>STR_lo</code>, low on the two end walls, as the supplies. Plug the other six</td>
 </tr>
 <tr>
 <td>4</td>
-<td><strong>Four 150 mm circulation fans</strong></td>
-<td>two in the STACK corridor, one into each bay — see the fan table in the <a href="journal.html#85-the-fans-where-each-one-goes-and-which-way-it-blows">full journal</a></td>
+<td><strong>Four 150 mm fans</strong></td>
+<td>Two in the STACK corridor, one blowing into each instrument bay. Positions are in the <a href="journal.html#85-the-fans-where-each-one-goes-and-which-way-it-blows">fan table</a></td>
 </tr>
 <tr>
 <td>5</td>
-<td><strong>One 60 mm feed fan into the IS RX</strong></td>
-<td>the only added fan that is critical on its own</td>
+<td><strong>One 60 mm fan for the IS RX</strong></td>
+<td>If this fan stops, the IS RX fails. It is the only added fan like that, so make the cycle stop when it stops</td>
 </tr>
 <tr>
 <td>6</td>
-<td><strong>One 60 mm fan in the Incubator Side Chamber</strong></td>
-<td>in the mouth, in the lowest 90 mm, offset ~45 mm to the FLO side, 32 m³/h, blowing up the slot the autoport tower leaves. Not behind the tower</td>
+<td><strong>One 60 mm fan in the INC side chamber</strong></td>
+<td>In the mouth, in the lowest 90 mm, blowing up, 32 m³/h. It goes in front of the autoport tower, not behind it</td>
 </tr>
 <tr>
 <td>7</td>
-<td><strong>Leave running</strong></td>
-<td>the FLO's backpack fans and the two media-warmer rear fans. STACK and RX instrument fans off and sealed, as today</td>
+<td><strong>Fans already in the machine</strong></td>
+<td>Keep the FLO backpack fans and the two media warmer fans running. Switch off and seal the STACK and IS RX instrument fans, as today</td>
 </tr>
 </tbody>
 </table>
-<p><strong>No imager feed fan.</strong> The drilled return pulls air through the imager's rear slot far harder than
-that fan ever did.</p>
+<p>The imager does not need its own fan. The drilled hole does that job.</p>
 <table>
 <thead>
 <tr>
-<th>Puroxia</th>
+<th>Puroxia setting</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Units</td>
-<td>2, each at the 10 m³/h blower it has today</td>
+<td>2, each with its blower at 10 m³/h, as today</td>
 </tr>
 <tr>
 <td>Unit 1</td>
-<td>supply <code>STL_lo</code> → return the imager port</td>
+<td>supply <code>STL_lo</code>, return from the imager hole</td>
 </tr>
 <tr>
 <td>Unit 2</td>
-<td>supply <code>STR_lo</code> → return the FLO port</td>
+<td>supply <code>STR_lo</code>, return from the IS FLO hole</td>
 </tr>
 <tr>
-<td>Conditioning</td>
-<td><strong>2.5 mL/min per unit for 20 min</strong> — above the 2 mL/min written in every stock profile, so that field has to be raised for these 20 minutes (the pump reaches 3.8)</td>
+<td>Step 1, fill the chamber</td>
+<td><strong>2.5 mL/min per unit for 20 min</strong>. The profile limit is 2 mL/min, so raise it for this step. The pump can reach 3.8</td>
 </tr>
 <tr>
-<td>Dwell</td>
-<td><strong>1.9 mL/min per unit for 90 min</strong> — inside the stock cap</td>
+<td>Step 2, hold the level</td>
+<td><strong>1.9 mL/min per unit for 90 min</strong>. This is inside the limit</td>
 </tr>
 <tr>
-<td>Solution</td>
-<td><strong>221 mL per unit: one 250 mL bottle, no change mid-cycle</strong></td>
+<td>Liquid used</td>
+<td><strong>221 mL per unit</strong>, so one 250 mL bottle each and no change during the cycle</td>
 </tr>
 <tr>
-<td>Cycle</td>
-<td>110 min, 35% H₂O₂, vaporiser 125 °C, chamber 27 °C from 20% RH</td>
+<td>Total time</td>
+<td>110 min</td>
 </tr>
 <tr>
-<td>Cut-outs</td>
-<td>65% RH and 1000 ppm are never approached — the sensors settle near 520 ppm at 43% RH</td>
+<td>Other settings</td>
+<td>35% H₂O₂, vaporiser at 125 °C, chamber at 27 °C, starting from 20% humidity</td>
+</tr>
+<tr>
+<td>Safety limits</td>
+<td>65% humidity and 1000 ppm. The simulation stays below both</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Result:</strong> open chamber 707 ppm, every named enclosure above 300, and <strong>7.7 of the machine's 5,109
-litres still below 300 ppm</strong> — a corner of the IS FLO. Run end to end as a full cycle it is 14.2 L.
-Condensed film 322 g.</p>
-<h1 id="3-the-options-people-ask-for">3. The options people ask for</h1>
+<p><strong>Where the 14.2 litres are:</strong> 8.3 in the lower corner of the IS FLO on the corridor side, and 5.9 in
+the open chamber. About 322 g of the vapour turns back into liquid film.</p>
+<p><strong>What this run leaves out:</strong> the autoport tower. With the tower, only the first 30 minutes have been
+simulated. They leave 13.4 litres short.</p>
+<h1 id="4-decide-these-before-cutting-or-mounting">4. Decide these before cutting or mounting</h1>
+<ol>
+<li><strong>May both the imager and the IS FLO be drilled?</strong> If not, plan for four Puroxia units.</li>
+<li><strong>Where can the IS FLO hole go?</strong> The simulated position is inside the FLO's filtered air outlet
+   (HEPA). It needs a new position and a new simulation.</li>
+<li><strong>Which fan fits the FLO bay?</strong> The 150 mm fan is too big for the gap, which is about 110 mm wide.
+   Use a narrower fan with the same 104 m³/h, or find a new position and simulate it again.</li>
+<li><strong>Where does the IS RX feed fan go, and which way does it blow?</strong> The simulated position is inside
+   the IS RX body, and from there it blows out of the front slot, not into it.</li>
+</ol>
+<h1 id="5-other-options">5. Other options</h1>
+<p>These numbers are after 30 minutes, so compare them with each other and not with the 14.2 litres of
+the full cycle.</p>
 <table>
 <thead>
 <tr>
-<th></th>
+<th>Option</th>
 <th>Units</th>
-<th>Drilling</th>
-<th>Still below 300 ppm</th>
-<th></th>
+<th>Holes drilled</th>
+<th>Litres short</th>
+<th>Verdict</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>The recommendation</strong></td>
+<td><strong>Recommended</strong></td>
 <td><strong>2</strong></td>
-<td>imager + IS FLO</td>
-<td><strong>7.7 L</strong></td>
+<td>imager and IS FLO</td>
+<td><strong>7.7</strong></td>
 <td><strong>build this</strong></td>
 </tr>
 <tr>
-<td>No drilling at all</td>
+<td>No drilling</td>
 <td>4</td>
 <td>none</td>
-<td>8.7 L</td>
-<td>works, costs two more units</td>
+<td>8.7</td>
+<td>works, but needs two more units</td>
 </tr>
 <tr>
-<td>One hole only</td>
+<td>One hole</td>
 <td>2</td>
-<td>imager</td>
-<td>23.6 L</td>
-<td>the IS FLO is then short</td>
-</tr>
-<tr>
-<td>Only the STACK frame drilled</td>
-<td>2</td>
-<td>two roof ports</td>
-<td>34.6 L</td>
-<td>no better than drilling nothing</td>
-</tr>
-<tr>
-<td>Two units, nothing drilled</td>
-<td>2</td>
-<td>none</td>
-<td>34.9 L</td>
-<td>does not pass</td>
+<td>imager only</td>
+<td>23.6</td>
+<td>the IS FLO stays short</td>
 </tr>
 <tr>
 <td>Four fans instead of six</td>
 <td>2</td>
-<td>imager + IS FLO</td>
-<td>31.9 L</td>
+<td>imager and IS FLO</td>
+<td>31.9</td>
+<td>does not pass</td>
+</tr>
+<tr>
+<td>Drill only the STACK frame</td>
+<td>2</td>
+<td>two in the roof</td>
+<td>34.6</td>
+<td>no better than no holes</td>
+</tr>
+<tr>
+<td>Two units, no drilling</td>
+<td>2</td>
+<td>none</td>
+<td>34.9</td>
 <td>does not pass</td>
 </tr>
 </tbody>
 </table>
-<p>The choice is really <strong>two units and two holes, or four units and no holes.</strong> There is nothing in
-between: every port the chamber can carry opens into air that already passes, and none of them
-reaches inside the imager. <a href="journal.html#612-two-units-without-drilling-the-instrument-shelves">Why, in detail</a>.</p>
-<h1 id="4-see-it-in-3d">4. See it in 3D</h1>
+<p>So the choice is <strong>two units with two holes, or four units with no holes.</strong> The other ports all open
+into air that already passes. None of them reaches inside the imager.
+<a href="journal.html#612-two-units-without-drilling-the-instrument-shelves">More detail</a>.</p>
+<h1 id="6-see-it-in-3d">6. See it in 3D</h1>
+<p>Start with <strong>Experiment E17</strong>, the recommended setup over the whole cycle. <strong>Experiment A1</strong> is today's
+cycle. <strong>Experiment C5</strong> is four units with no drilling.</p>
 <div class="viewer"><div class="viewer3d" id="explore" data-cases="A,C12a,S3,S7,C2b,P3,E17"></div></div>
-<p class="hint"><b>Pick an experiment along the top, then look at it three ways.</b>
-<b>Look inside</b> cuts a corner off the block of air with the three sliders.
-<b>Slice it</b> puts the same data on three movable planes.
-<b>Show me what fails</b> deletes everything that passes, so what is left is exactly the air still
-below 300 ppm &mdash; the quickest way to see whether a setup works.
-Colour runs with the concentration: <b>red and amber below the 300 ppm requirement, green above
-it</b>. On the experiments that carry a whole cycle, <b>play the cycle</b> fills the machine up in
-front of you and the chart underneath tracks every area.
-Each Puroxia has a colour of its own &mdash; unit 1 orange, unit 2 violet &mdash; shared by its two
-hoses and the two ports it uses, marked IN and OUT; grey balls are plugged ports. Fans are
-<b>green where the proposal adds them</b> and <b>blue where the machine already has them</b>.
-Drag to turn, scroll to zoom.</p>
-<p><em>Fig. 2 &mdash; every experiment in 3D, with the cycle played out in time.</em></p>
+<p class="hint">Pick a run at the top. <b>Red and amber fail, green passes.</b>
+<b>Look inside</b> cuts the machine open with three sliders. <b>Slice it</b> shows flat cuts.
+<b>Show me what fails</b> keeps only the air that is still below 300 ppm.
+<b>Play the cycle</b>, where a run has it, shows the gas filling the machine over time.
+Unit 1 is orange and unit 2 is violet, with their hoses and ports. Green fans are new, blue fans are
+already in the machine, and grey balls are plugged ports. Drag to turn, scroll to zoom.</p>
+<p><em>Fig. 2 &mdash; the machine in 3D, for the main options.</em></p>
 
-<h1 id="5-before-you-trust-these-numbers">5. Before you trust these numbers</h1>
-<p>Five things decide whether the simulation matches the machine. The other seven are in the
-<a href="journal.html#10-what-to-check-on-the-real-machine">full journal</a>.</p>
+<h1 id="7-check-these-on-the-real-machine">7. Check these on the real machine</h1>
+<p>The simulation is a best case. It has no leaks, and the rate at which the walls absorb the gas has
+not been measured. Trust the comparison between setups more than the exact ppm.</p>
 <ol>
-<li><strong>Measure what the Puroxia blower actually moves.</strong> Nothing else in the study rests on an
-   unmeasured number as heavily.</li>
-<li><strong>Prove the imager stub is sealed.</strong> With the unit running, air should visibly move <em>into</em> the
-   enclosure at its rear slot. If it leaks to the bay, the imager quietly falls from 532 to 266 ppm
-   with nothing to see from outside.</li>
-<li><strong>Weigh the bottle, and look for film at the supply ports.</strong> The cycle condenses about 322 g.</li>
-<li><strong>Put an indicator at the back of the side-chamber floor, behind the autoport tower</strong> — the
-   coldest spot in every run — and confirm the tower really stands at the back with the door shut.</li>
-<li><strong>Use an indicator matched to this cycle.</strong> BT96 is made for 1,500 ppm at 50 °C; at 300 ppm and
-   27 °C the same kill takes about an hour, which is a likely reason strips and BIs have disagreed.</li>
+<li><strong>Measure the Puroxia blower airflow.</strong> The simulation assumes 10 m³/h, and everything depends
+   on it.</li>
+<li><strong>Check that the imager tube does not leak.</strong> Air at the imager's rear slot must move into the box.
+   With a leak, the imager drops from 532 to 266 ppm and nothing shows from outside.</li>
+<li><strong>Weigh the bottle, and look for liquid at the supply ports.</strong> Expect about 322 g of film.</li>
+<li><strong>Put an indicator (a test strip or spore sample) behind the autoport tower,</strong> on the floor of the
+   INC side chamber. It is the coldest spot. Also confirm that the tower stands at the back and the
+   door is shut.</li>
+<li><strong>Use an indicator made for this cycle.</strong> BT96 is made for 1,500 ppm at 50 °C. At 300 ppm and 27 °C
+   the same kill takes about an hour. That may be why strips and spore tests have disagreed.</li>
 </ol>
-<p>The model is perfectly sealed and the real chamber is taped, so every number here is the best case
-for a chamber taped properly. The wall-loss coefficient has never been calibrated against a real
-cycle, so comparisons between runs are solid and absolute ppm are not.</p>
-<h1 id="6-where-the-detail-is">6. Where the detail is</h1>
+<p>The other seven checks are in the <a href="journal.html#10-what-to-check-on-the-real-machine">full journal</a>.</p>
+<h1 id="8-where-to-find-the-details">8. Where to find the details</h1>
 <table>
 <thead>
 <tr>
-<th>Go here for</th>
-<th>Section</th>
+<th>To learn about</th>
+<th>Read</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>What 300 ppm is based on, and the warning about BT96</td>
+<td>Why the target is 300 ppm</td>
 <td><a href="journal.html#1-what-has-to-be-achieved">1. What has to be achieved</a></td>
 </tr>
 <tr>
-<td>The machine, its eight ports, the FLO's own airflow</td>
+<td>The machine and its eight ports</td>
 <td><a href="journal.html#2-the-machine">2. The machine</a></td>
 </tr>
 <tr>
-<td>Mesh, solver, assumptions, how to read the figures</td>
+<td>How the simulation works</td>
 <td><a href="journal.html#3-how-the-simulation-works">3. How the simulation works</a></td>
 </tr>
 <tr>
-<td>All 40 runs, one change at a time</td>
+<td>Every run, one change at a time</td>
 <td><a href="journal.html#4-the-experiments">4. The experiments</a></td>
 </tr>
 <tr>
-<td>What new drilled ports buy</td>
+<td>What new holes add</td>
 <td><a href="journal.html#5-series-d-what-new-ports-buy">5. Series D</a></td>
 </tr>
 <tr>
-<td>The side chamber, the whole cycle, fan count, drilling limits</td>
+<td>The INC side chamber, the full cycle, the number of fans</td>
 <td><a href="journal.html#6-series-e-the-side-chamber-and-the-rate-the-machine-allows">6. Series E</a></td>
 </tr>
 <tr>
-<td><strong>The sixteen lessons, in one list</strong></td>
+<td>The sixteen lessons in one list</td>
 <td><a href="journal.html#7-why-it-fails-today-and-what-fixed-it">7. Why it fails, and what fixed it</a></td>
 </tr>
 <tr>
-<td>All four build options in full, and the fan table</td>
+<td>All build options and the fan table</td>
 <td><a href="journal.html#8-the-recommendation">8. The recommendation</a></td>
 </tr>
 <tr>
-<td>What is still short, and why</td>
+<td>Which spots are still short</td>
 <td><a href="journal.html#9-what-is-still-below-300-ppm">9. What is still below 300 ppm</a></td>
 </tr>
 <tr>
-<td>All twelve checks</td>
+<td>All the checks</td>
 <td><a href="journal.html#10-what-to-check-on-the-real-machine">10. What to check</a></td>
 </tr>
 <tr>
-<td>Scripts, cases, how to re-run it</td>
+<td>The scripts</td>
 <td><a href="journal.html#11-reproducing-it">11. Reproducing it</a></td>
 </tr>
 </tbody>
