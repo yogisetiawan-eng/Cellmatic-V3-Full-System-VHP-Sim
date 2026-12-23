@@ -97,6 +97,7 @@ button.see3d:hover{background:var(--acc);color:#fff}
 <a class="l2" href="#69-the-fan-position-with-the-autoport-tower-in-the-way">6.9 The fan position with the autoport tower in the way</a>
 <a class="l2" href="#610-the-whole-cycle-conditioning-and-dwell">6.10 The whole cycle, conditioning and dwell</a>
 <a class="l2" href="#611-could-it-be-done-with-four-fans-instead-of-six">6.11 Could it be done with four fans instead of six?</a>
+<a class="l2" href="#612-two-units-without-drilling-the-instrument-shelves">6.12 Two units without drilling the instrument shelves</a>
 <a class="l1" href="#7-why-it-fails-today-and-what-fixed-it">7. Why it fails today, and what fixed it</a>
 <a class="l1" href="#8-the-recommendation">8. The recommendation</a>
 <a class="l2" href="#81-option-1-recommended-experiment-e4">8.1 Option 1 (recommended) — experiment E4</a>
@@ -108,7 +109,7 @@ button.see3d:hover{background:var(--acc);color:#fff}
 <a class="l1" href="#10-what-to-check-on-the-real-machine">10. What to check on the real machine</a>
 <a class="l1" href="#11-reproducing-it">11. Reproducing it</a></aside>
 <main>
-<p><em>Research journal &middot; rev 14 · 22 December 2026</em></p>
+<p><em>Research journal &middot; rev 15 · 23 December 2026</em></p>
 <table>
 <thead>
 <tr>
@@ -1240,6 +1241,107 @@ improve — the IS RX reaches 562 ppm with no bay fan competing for the same air
 <p>This is the same lesson as the single-fan failures read the other way round. A fan that is not
 critical <em>on its own</em> is not thereby redundant: the fans share the work, and the one that takes over
 when another stops is itself doing a job the rest of the time. <strong>Six fans.</strong></p>
+<h2 id="612-two-units-without-drilling-the-instrument-shelves">6.12 Two units without drilling the instrument shelves</h2>
+<p>The recommendation drills two holes, one through the imager's back panel and one through the IS FLO's
+wall. That is the part of it people most want to avoid, so the question was put plainly: can two
+Puroxia units do the whole machine if the <strong>only</strong> part allowed to be drilled is the STACK frame, with
+the eight existing ports — the IS FLO's two, the IS RX's two and the frame's four — free to be used
+however helps?</p>
+<p>Six configurations were run, all on the same mesh, the same six added fans plus the imager feed fan
+where there is no drilled imager return, and the same first 30 minutes of the cycle.</p>
+<table>
+<thead>
+<tr>
+<th>What is drilled</th>
+<th>Ports used</th>
+<th>Below 300 ppm</th>
+<th>Where it is short</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing</td>
+<td>supply at the frame, return low in each bay (S1)</td>
+<td>60.2 L</td>
+<td>imager 37.3, open 15.2, FLO 7.7</td>
+</tr>
+<tr>
+<td>Nothing</td>
+<td>return high in each bay (S5)</td>
+<td>55.0 L</td>
+<td>imager 36.9, open 15.8, FLO 2.3</td>
+</tr>
+<tr>
+<td>Nothing</td>
+<td>supply into each bay, return at the frame (S2)</td>
+<td>47.0 L</td>
+<td>imager 37.0, open 6.2, FLO 3.8</td>
+</tr>
+<tr>
+<td>Nothing</td>
+<td>the published two-unit option, C12</td>
+<td>34.9 L</td>
+<td>open 16.1, imager 10.8, FLO 8.0</td>
+</tr>
+<tr>
+<td><strong>STACK frame</strong></td>
+<td>two new roof ports into the top plenum (S3)</td>
+<td><strong>34.6 L</strong></td>
+<td>imager 20.0, open 8.9, FLO 5.7</td>
+</tr>
+<tr>
+<td>Imager only</td>
+<td>one hole, the IS FLO left intact (S7)</td>
+<td>23.6 L</td>
+<td>FLO 17.3, open 6.3</td>
+</tr>
+<tr>
+<td>Imager and IS FLO</td>
+<td>the recommendation, E4</td>
+<td>7.7 L</td>
+<td>FLO 4.8, open 2.9</td>
+</tr>
+<tr>
+<td>Nothing, four units</td>
+<td>C5</td>
+<td>8.7 L</td>
+<td>open 8.5</td>
+</tr>
+</tbody>
+</table>
+<a href="figs/stackframe.png"><img src="figs/stackframe.png" alt="" loading="lazy"></a>
+<p><em>Fig. 46 — Top: a plan cut at the imager's height after 30 minutes, with the imager's outline dashed.
+Bottom: how much air is still below 300 ppm in each configuration, split by where it sits.</em></p>
+<p><strong>The answer is no, and the reason is geometric.</strong> Every one of the eight existing ports, and every
+hole that can be put in the STACK frame, opens into air that is <em>already</em> above 600 ppm — the
+corridor, the bays, the top or bottom plenum. None of them can open into the imager, because the
+imager is a closed box standing inside the IS RX's bay, and the STACK frame does not touch it. Moving
+the ports about therefore redistributes vapour between places that already pass, and the imager stays
+where it was.</p>
+<p>That is why the new roof ports were worth so little. Drilling the roof puts a supply directly above
+cabinet 2 and cabinet 3 and sends a draught down through each bay, which is the best thing a port can
+do for the imager from outside: the imager rises from 137 ppm to 273. It is still short, and the whole
+machine ends 34.6 litres below 300 — the same as the published no-drilling option, 34.9 litres,
+reached a different way. <strong>Drilling the STACK frame buys nothing.</strong></p>
+<p><strong>The imager's feed is also fragile enough to cost you the side chamber.</strong> The published two-unit
+option gets the imager to 334 ppm with a 60 mm feed fan blowing at its rear slot, but it has no fan in
+the Incubator Side Chamber, which is then 5.9 litres short. Add that fan (S5) and the imager collapses
+from 334 to 145 ppm. Without a hole of its own, the imager survives only as long as nothing else in
+the machine competes for air — which is not a condition a cycle should depend on.</p>
+<p><strong>If one hole is allowed, make it the imager's.</strong> With the imager drilled and the IS FLO left
+untouched, the machine is 23.6 litres short and the imager itself is done — 438 ppm, 0.03 litres below
+300. The remaining shortfall moves wholly into the IS FLO, 17.3 litres. So of the recommendation's two
+holes, the imager's is the one that cannot be substituted and the FLO's is worth about 16 litres.</p>
+<p><strong>If no hole at all is allowed, the answer is four units, not two.</strong> Four units on the eight existing
+ports (C5) end 8.7 litres short with every named enclosure above 300 ppm — as good as the
+two-unit-plus-two-holes recommendation's 7.7 litres. The trade is therefore one of hardware against
+sheet metal, and it is a clean one:</p>
+<ul>
+<li><strong>Two units and two 31 mm holes</strong> — 7.7 L short, 221 mL of solution per unit.</li>
+<li><strong>Four units and no holes</strong> — 8.7 L short, and four bottles, four blowers and four port pairs to set up.</li>
+</ul>
+<p>There is no third answer in between. Two units and no holes does not exist at any port arrangement
+tried here.</p>
 <h1 id="7-why-it-fails-today-and-what-fixed-it">7. Why it fails today, and what fixed it</h1>
 <ol>
 <li><strong>One unit cannot overcome the wall loss.</strong> 52 m² of surface consumes peroxide as fast as 0.7 mL/min supplies it, which pins the machine at 183 ppm however long the dwell runs. A1 and A2.</li>
@@ -1257,9 +1359,10 @@ when another stops is itself doing a job the rest of the time. <strong>Six fans.
 <li><strong>A longer cycle buys exposure time, not coverage.</strong> The pattern settles in about ten minutes and the full cycle leaves the same places short. What binds a long cycle is solution and film, not distribution. 6.10.</li>
 <li><strong>A fan that is not critical on its own is not redundant.</strong> Losing either the second corridor fan or the RX bay fan is survivable; losing both costs the IS FLO twenty litres. 6.7 and 6.11.</li>
 <li><strong>No port position buys a dry cycle.</strong> Two units that condense nothing deliver 0.9 mL/min between them and the machine settles at 180 ppm. The film is the price of the 10 m³/h blower, not of where the holes are. D4, D5, D8 and D9.</li>
+<li><strong>A port can only help where a port can reach.</strong> Every existing port, and every hole the STACK frame can take, opens into air that already passes. The imager is a closed box inside the IS RX's bay that the frame does not touch, so no rearrangement of ports reaches it: four layouts on the existing ports and two new roof ports all leave the machine 35 to 60 litres short, against 7.7 for the recommendation. The choice is two units with two holes, or four units with none. 6.12.</li>
 </ol>
 <h1 id="8-the-recommendation">8. The recommendation</h1>
-<p>Four build options. <strong>Option 1 is the recommendation.</strong> Each block below is self-contained: what to change on the machine, what to set on the Puroxia, and what every sub-instrument ends up at. The added fans are listed once in 8.5.</p>
+<p>Four build options, and two near-misses kept in the table because they are the ones people ask for. <strong>Option 1 is the recommendation.</strong> Each block below is self-contained: what to change on the machine, what to set on the Puroxia, and what every sub-instrument ends up at. The added fans are listed once in 8.5.</p>
 <table>
 <thead>
 <tr>
@@ -1287,6 +1390,18 @@ when another stops is itself doing a job the rest of the time. <strong>Six fans.
 <td>2</td>
 <td>6 fans only</td>
 <td>34.9 L — does not pass</td>
+</tr>
+<tr>
+<td>3a. S3 — only the STACK frame drilled, 2 units</td>
+<td>2</td>
+<td>2 new ports through the roof into the top plenum, + 7 fans</td>
+<td>34.6 L — does not pass (6.12)</td>
+</tr>
+<tr>
+<td>3b. S7 — one hole, in the imager only</td>
+<td>2</td>
+<td>1 new port in the imager, the IS FLO left intact, + 6 fans</td>
+<td>23.6 L — does not pass (6.12)</td>
 </tr>
 <tr>
 <td>4. B3 — only if the blower reaches 50 m³/h</td>

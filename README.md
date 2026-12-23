@@ -54,6 +54,7 @@ Eight findings drive it:
    unit cannot cover the FLO and the imager at once, at any rate (C13 to C15).
 13. **A longer cycle does not improve coverage — it buys exposure time.** The full 110-minute cycle leaves the same places short as the first 30 minutes did; the pattern settles in about ten minutes. What binds instead is solution: at the originally written rates each unit needs 323 mL against a 250 mL bottle, and about four fifths of everything injected condenses as film. At 2.5 mL/min for 20 min then 1.9 for 90 the cycle fits one bottle at 221 mL and every enclosure still holds above 300 ppm (E15, E16, E17).
 14. **Six fans, not four.** Dropping the second corridor fan and the RX bay fan together costs the IS FLO twenty litres — 31.9 against 7.7 machine-wide — even though neither is critical on its own.
+15. **Two Puroxia units without drilling the instrument shelves is not available.** Four port layouts on the eight existing ports, and two new ports drilled through the STACK frame's roof into the top plenum, all leave the machine 35 to 60 litres below 300 ppm, against 7.7 for the recommendation. Every port a frame can carry opens into air that already passes; the imager is a closed box the frame does not touch. If one hole is allowed, make it the imager's (23.6 L). If none is, the answer is four units, not two (8.7 L) (6.12).
 
 
 The experiments come in three series: **A1–A8** have the FLO's fan off, as the test plan assumes, and

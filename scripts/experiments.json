@@ -416,5 +416,21 @@
   "flow": "P3",
   "floflow": "on",
   "anim": true
+ },
+ {
+  "case": "S3",
+  "label": "Experiment S3 \u2014 two units, only the STACK frame drilled",
+  "note": "Two new ports through the roof into the top plenum; 34.6 L still below 300 ppm",
+  "mesh": "b",
+  "flow": "S3",
+  "floflow": "on"
+ },
+ {
+  "case": "S7",
+  "label": "Experiment S7 \u2014 two units, one hole in the imager",
+  "note": "The IS FLO left intact; 23.6 L still below 300 ppm, all of it in the FLO",
+  "mesh": "b",
+  "flow": "S7",
+  "floflow": "on"
  }
 ]

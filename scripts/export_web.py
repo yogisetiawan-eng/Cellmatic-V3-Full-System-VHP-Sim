@@ -137,6 +137,7 @@ print('grid', N2, 'written to', OUT)
 import re
 
 PORTS = json.load(open('case/mesh4/ports.json'))
+PORTS.update(json.load(open('case/mesh_RF/ports.json')))   # the two roof ports of 6.12
 XOVER = {'IMG_in': -881.0, 'FLO_in': -911.0}   # ports that open on an interior wall
 HI = LO + np.array(N) * P
 port_xyz = {}
@@ -145,6 +146,8 @@ for k, (ax, a, z) in PORTS.items():
         port_xyz[k] = [XOVER.get(k, LO[0]), a, z]
     elif ax == 'y-':
         port_xyz[k] = [a, LO[1], z]
+    elif ax == 'z+':
+        port_xyz[k] = [0.0, a, 1071.0]
     else:
         port_xyz[k] = [a, HI[1], z]
 
