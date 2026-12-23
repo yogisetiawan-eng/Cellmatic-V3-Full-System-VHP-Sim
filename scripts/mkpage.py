@@ -20,7 +20,7 @@ SRC = ROOT / "JOURNAL.md"
 OUT = ROOT / "index.html"
 BRIEF_SRC = ROOT / "BRIEF.md"
 FULL_OUT = ROOT / "journal.html"
-REV = "rev 15 · 23 December 2026"
+REV = "rev 16 · 23 December 2026"
 # bumped whenever viewer.js or viewer.css changes, so browsers do not serve a cached copy
 import subprocess as _sp, hashlib as _hl, pathlib as _pl
 ASSETV = _hl.sha1(b"".join(_pl.Path(ROOT, f).read_bytes() for f in ("viewer.js", "viewer.css"))).hexdigest()[:8]
