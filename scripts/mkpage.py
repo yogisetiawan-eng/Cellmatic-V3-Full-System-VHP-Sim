@@ -20,7 +20,7 @@ SRC = ROOT / "JOURNAL.md"
 OUT = ROOT / "index.html"
 BRIEF_SRC = ROOT / "BRIEF.md"
 FULL_OUT = ROOT / "journal.html"
-REV = "rev 16 · 23 December 2026"
+REV = "rev 17 · 23 December 2026"
 # bumped whenever viewer.js or viewer.css changes, so browsers do not serve a cached copy
 import subprocess as _sp, hashlib as _hl, pathlib as _pl
 ASSETV = _hl.sha1(b"".join(_pl.Path(ROOT, f).read_bytes() for f in ("viewer.js", "viewer.css"))).hexdigest()[:8]
@@ -82,13 +82,24 @@ Drag to turn, scroll to zoom.</p>
 <p><em>Fig. 2 &mdash; every experiment in 3D, with the cycle played out in time.</em></p>"""
 
 
+# The short page is read by people who have not seen the study, so its hint is plainer.
+HINT_BRIEF = """<p class="hint">Pick a run at the top. <b>Red and amber fail, green passes.</b>
+<b>Look inside</b> cuts the machine open with three sliders. <b>Slice it</b> shows flat cuts.
+<b>Show me what fails</b> keeps only the air that is still below 300 ppm.
+<b>Play the cycle</b>, where a run has it, shows the gas filling the machine over time.
+Unit 1 is orange and unit 2 is violet, with their hoses and ports. Green fans are new, blue fans are
+already in the machine, and grey balls are plugged ports. Drag to turn, scroll to zoom.</p>
+<p><em>Fig. 2 &mdash; the machine in 3D, for the main options.</em></p>"""
+VIEWER_BRIEF_BLOCK = VIEWER_BRIEF + "\n" + HINT_BRIEF
+
+
 import json as _json
 EXP = _json.load(open("scripts/experiments.json"))
 CASES = [e["case"] for e in EXP]
 # "Experiment B3" -> its case directory, from the labels in experiments.json
 BYLABEL = {e["label"].split()[1]: e["case"] for e in EXP}
 
-def build(src, out, banner, viewer_div=VIEWER_FULL):
+def build(src, out, banner, viewer=VIEWER):
     text = src.read_text(encoding="utf-8")
     lines = text.split("\n")
     title = lines[0].lstrip("# ").strip()
@@ -107,7 +118,7 @@ def build(src, out, banner, viewer_div=VIEWER_FULL):
     body = body.replace("<H1", "<h1").replace("</H1>", "</h1>")
     body = body.replace("<H2", "<h2").replace("</H2>", "</h2>")
 
-    body = body.replace("<!--VIEWER-->", VIEWER.replace(VIEWER_FULL, viewer_div))
+    body = body.replace("<!--VIEWER-->", viewer)
 
     # Fig. 1 is the region map and already captioned in the markdown; Fig. 2 is the
     # 3D view; the experiment figures run on from 3.
@@ -177,11 +188,11 @@ def build(src, out, banner, viewer_div=VIEWER_FULL):
 
 
 BANNER_BRIEF = (f'<p><em>Research journal &middot; {REV}</em></p>'
-                '<p class="jump">This is the short version &mdash; the answer, what to build and how to '
-                'check it. Every run behind it is in the <a href="journal.html">full journal</a>.</p>')
+                '<p class="jump">This is the short version, in plain words: the answer, what to build and what '
+                'to check. Every simulation run behind it is in the <a href="journal.html">full journal</a>.</p>')
 BANNER_FULL = (f'<p><em>Research journal &middot; {REV}</em></p>'
                '<p class="jump">The full detail, experiment by experiment. '
                '<a href="index.html">&larr; back to the short version</a></p>')
 
-build(BRIEF_SRC, OUT, BANNER_BRIEF, VIEWER_BRIEF)
+build(BRIEF_SRC, OUT, BANNER_BRIEF, VIEWER_BRIEF_BLOCK)
 build(SRC, FULL_OUT, BANNER_FULL)
